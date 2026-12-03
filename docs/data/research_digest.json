@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-01T21:05:40Z",
+  "generatedAt": "2026-12-03T02:18:26Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
     {
-      "id": "github:opendatalab/MinerU:464885584",
-      "title": "MinerU · MinerU 4.3.0",
+      "id": "github:docling-project/docling:466119303",
+      "title": "docling · v2.156.0",
       "kind": "release",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.3.0-released",
-      "published": "2026-12-01T14:18:54Z",
-      "updated": "2026-12-01T14:19:10Z",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.156.0",
+      "published": "2026-12-02T10:11:54Z",
+      "updated": "2026-12-02T10:11:54Z",
       "topics": [
         "layout",
         "ocr",
         "table"
       ],
-      "sourceFingerprint": "870a6570459b5865e1df8db5e0be71e198cb38fcbf615da11a1bc7b7e2f4defc",
+      "sourceFingerprint": "c15d7255ac31d3379e8dad985c19a47ea0dc9e640ed0496472505815bcf239c5",
       "sourceBasis": "official-release-notes",
-      "summary": "## 4.3.0 - **增强 Flash 原生 PDF 解析**：基于逐页伪置信度自动回落，样本中约 7% 的页面使用布局模型，以较小的额外性能开销显著提升困难页面的解析精度。 - **PDF 小页面自适应渲染**：根据页面尺寸自动提高渲染分辨率，改善小幅面文档的识别效果。 - **改善表格解析**：优化表格结构与单元格文本恢复，自动处理换行文本拼接，支持保留原生粗体、斜体样式。 - **优化 WebUI**：新增原文与解析结果的双向滚动联动，支持启动时配置转换并发数。 - **新增命令行更新提示**：后台检查并提示新稳定版，不阻塞命令执行，支持按需关闭。 **依赖更新**：DocVortex 最低版本提升至 `0.7.2`。 --- ## 4.3.0 - **Improve Flash native PDF parsing**: Automati",
+      "summary": "### Feature * Use Granite Docling V2 500m as default VLM preset (#5693) (`d7d3c58`) ### Fix * **mineru:** Normalize equation delimiters before export (#5223) (`086c8d1`) * Adapt backends and groun",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "870a6570459b5865e1df8db5e0be71e198cb38fcbf615da11a1bc7b7e2f4defc",
+      "summarySourceFingerprint": "c15d7255ac31d3379e8dad985c19a47ea0dc9e640ed0496472505815bcf239c5",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -72,6 +72,69 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.02779",
+      "title": "Performance Analysis of Tesseract and EasyOCR for Bangla Optical Character Recognition on the Novel Bangla CrossHair Dataset",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.02779",
+      "published": "2026-12-01T21:11:42Z",
+      "updated": "2026-12-01T21:11:42Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "ca42c505788729aafa5147f07be2438c75386506e32a79d959ef66bbf4d53f8f",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "This paper presents a comparative study of key metrics for OCR engines in Bangla language processing. PyTesseract (a Python wrapper for Tesseract OCR) and EasyOCR were benchmarked on a novel dataset, \"Bangla-CrossHair,\" created for testing OCR engines. This dataset combines samples from \"Bangla Text Detection and Recognition,\" \"Bangla Handwritten Characters,\" and \"Bangla Handwr",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "ca42c505788729aafa5147f07be2438c75386506e32a79d959ef66bbf4d53f8f",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.02690",
+      "title": "MultiChartNet: Task-Aware Data Generation for Multi-Panel Chart Understanding",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.02690",
+      "published": "2026-12-01T19:59:45Z",
+      "updated": "2026-12-01T19:59:45Z",
+      "topics": [
+        "table"
+      ],
+      "sourceFingerprint": "3b609d24eeb0c5ae880be11a504e5a6a7555fd2d5d51bbacba95d94642844733",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Understanding multi-panel charts requires vision-language models (VLMs) to integrate information across related views and perform complex reasoning beyond individual chart interpretation. However, large-scale, grounded supervision aligned with cross-panel reasoning tasks remains limited. We introduce MultiChartNet, a large-scale dataset for multi-panel chart understanding, cons",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "3b609d24eeb0c5ae880be11a504e5a6a7555fd2d5d51bbacba95d94642844733",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2611.36856",
+      "title": "OpenTableRAG: Open-Domain Table Question Answering over Enterprise-Scale Database through Interactive Reasoning",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2611.36856",
+      "published": "2026-11-27T03:48:49Z",
+      "updated": "2026-12-01T07:17:14Z",
+      "topics": [
+        "table"
+      ],
+      "sourceFingerprint": "56fe8a398cce3fbd7a77d8e4fb63acd28f5d04043dcb33f51a57dbac4e48c34d",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "The applicability of existing open-domain table question answering (OTQA) methods to large production databases remains uncertain. We investigate OTQA in a financial data platform where full-table exports are prohibited, and SQL execution is resource-constrained. We propose OpenTableRAG, extending TableRAG from closed-domain to open-domain table question answering under platfor",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "56fe8a398cce3fbd7a77d8e4fb63acd28f5d04043dcb33f51a57dbac4e48c34d",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2611.39900",
       "title": "PRISM: Pan-Script Table Structure Recognition by Invariant Spatial Modeling",
       "kind": "paper",
@@ -93,6 +156,27 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.02850",
+      "title": "Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.02850",
+      "published": "2026-12-01T22:23:32Z",
+      "updated": "2026-12-01T22:23:32Z",
+      "topics": [
+        "docrag"
+      ],
+      "sourceFingerprint": "534c13e74ba1305751365d910fdef1366cf2e2e482d0c1b58ecd0f380ab721ec",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "We present Nemotron 3 Embed and Nemotron 3.5 Embed and Rerank, a family of open-weight retrieval models spanning multilingual text retrieval, visual document retrieval, and reranking. The family provides embedding and reranking models at 8B and 1B scales. Nemotron 3 Embed establishes multilingual text representations through backbone adaptation and retrieval training. Nemotron ",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "534c13e74ba1305751365d910fdef1366cf2e2e482d0c1b58ecd0f380ab721ec",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2611.39588",
       "title": "Changing the Script Is Not Recovering the Answer: Donor-Content Controls for Multilingual OCR-VQA",
       "kind": "paper",
@@ -108,90 +192,6 @@
       "contributions": [],
       "summaryKind": "source-excerpt",
       "summarySourceFingerprint": "ed7f8de318fd542ecdfccf7160efcdff7cc716e62658096626523d44d290a9eb",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2608.03884",
-      "title": "BanglaWild: An In-the-Wild Bengali Scene Text Recognition Benchmark for OCR and Vision-Language Models",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2608.03884",
-      "published": "2026-08-04T16:20:53Z",
-      "updated": "2026-11-28T07:10:43Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "3162cec05fee7c65e623566bdb2c606d1674d5e48b2f148d228f52a350cd71b3",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "In-the-wild Bengali scene text recognition is largely unmeasured: existing resources target handwritten documents or constrained signboard parsing, report only aggregate edit-distance metrics, and evaluate either conventional OCR or VLMs, never both on the same in-the-wild data. We introduce BanglaWild, a benchmark of 2,535 Bengali scene text images, each paired with a verbatim",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "3162cec05fee7c65e623566bdb2c606d1674d5e48b2f148d228f52a350cd71b3",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2611.38849",
-      "title": "TerraArt: Reading without Binding in Map and Chart Understanding",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2611.38849",
-      "published": "2026-11-28T14:21:10Z",
-      "updated": "2026-11-28T14:21:10Z",
-      "topics": [
-        "table"
-      ],
-      "sourceFingerprint": "fd469aa01e9e669ccc249fbc445ec1f324797e7438a68ee5aba5f97a0307fc9c",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "We ask whether vision-language models (VLMs) can understand maps and charts. We take understanding to mean binding each printed number to the geometric element it labels, a line, a point or a region, and reasoning from that binding; reading the number alone is not enough. Our label-placement probes test this binding with contour plots in which every printed value stays on its o",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "fd469aa01e9e669ccc249fbc445ec1f324797e7438a68ee5aba5f97a0307fc9c",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2611.36856",
-      "title": "OpenTableRAG: Open-Domain Table Question Answering over Enterprise-Scale Database through Interactive Reasoning",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2611.36856",
-      "published": "2026-11-27T03:48:49Z",
-      "updated": "2026-11-27T03:48:49Z",
-      "topics": [
-        "table"
-      ],
-      "sourceFingerprint": "ac1a8eb323bc7a39a951e31a1c7eb8470231172ececd1a1a6db86c4f8cd7cd11",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "The applicability of existing open-domain table question answering (OTQA) methods to large production databases remains uncertain. We investigate OTQA in a financial data platform where full-table exports are prohibited, and SQL execution is resource-constrained. We propose OpenTableRAG, extending TableRAG from closed-domain to open-domain table question answering under platfor",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "ac1a8eb323bc7a39a951e31a1c7eb8470231172ececd1a1a6db86c4f8cd7cd11",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2611.34420",
-      "title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2611.34420",
-      "published": "2026-11-25T14:11:06Z",
-      "updated": "2026-11-25T14:11:06Z",
-      "topics": [
-        "docqa"
-      ],
-      "sourceFingerprint": "1e897ef5569790f52ae6a7363adfe69046554197f67c5947941d20ba465f2778",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Multi-page document vision-language models encode each page independently, creating a feature-level discontinuity at page boundaries: visual tokens are formed without access to content on adjacent pages, and the language model must reason over these page representations formed in isolation. We introduce DocSEAM (Document Selective Enrichment via Anchored Masking), a lightweight",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "1e897ef5569790f52ae6a7363adfe69046554197f67c5947941d20ba465f2778",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -221,8 +221,8 @@
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 238,
-  "sourceLastAttempt": "2026-12-01T21:05:16Z",
+  "pendingCount": 244,
+  "sourceLastAttempt": "2026-12-03T02:17:58Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -238,7 +238,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-01",
+    "day": "2026-12-03",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
