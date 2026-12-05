@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-04T04:18:08Z",
+  "generatedAt": "2026-12-05T11:58:19Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -223,7 +223,7 @@
     }
   ],
   "pendingCount": 252,
-  "sourceLastAttempt": "2026-12-04T04:17:43Z",
+  "sourceLastAttempt": "2026-12-05T11:57:55Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -239,7 +239,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-04",
+    "day": "2026-12-05",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
