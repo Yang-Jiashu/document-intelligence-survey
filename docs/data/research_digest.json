@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-05T11:58:19Z",
+  "generatedAt": "2026-12-06T11:55:16Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -29,28 +29,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2611.41129",
-      "title": "AdaNav: Query-Adaptive Multi-Granularity Navigation for Long Document Understanding",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2611.41129",
-      "published": "2026-11-30T13:05:50Z",
-      "updated": "2026-11-30T13:05:50Z",
-      "topics": [
-        "docqa",
-        "docrag"
-      ],
-      "sourceFingerprint": "a68725af5450e5a2bcde46d7c0a7728e3611677e7f8ca7cf7f8a2e10a7a9cf6b",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Long document understanding remains challenging for Vision-Language Models (VLMs) due to the need to locate relevant information across dozens of pages with diverse content types like text, tables, and figures. Existing embedding-based retrieval methods can miss relevant pages when the query-evidence relation is compositional. Embedding-free approaches avoid this by feeding all",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "a68725af5450e5a2bcde46d7c0a7728e3611677e7f8ca7cf7f8a2e10a7a9cf6b",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2308.13769",
       "title": "Bengali Document Layout Analysis with Detectron2",
       "kind": "paper",
@@ -67,6 +45,49 @@
       "contributions": [],
       "summaryKind": "source-excerpt",
       "summarySourceFingerprint": "f6db2c78996cba63bebe103075a2635cf759c7e79fe0f2eddd14b665abe1547e",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.03124",
+      "title": "ChartAlign: Decoder-Free Visual Adaptation for Pictorial Chart Understanding in Large MLLMs",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.03124",
+      "published": "2026-12-02T04:24:17Z",
+      "updated": "2026-12-02T04:24:17Z",
+      "topics": [
+        "table"
+      ],
+      "sourceFingerprint": "23e032cc3b9494b35add5d69126eec9ea2cfb9542175b9d2676ff10f6eed4508",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Despite significant advances in Multimodal Large Language Models (MLLMs) for standard chart understanding, existing models experience substantial performance degradation when presented with semantically equivalent variants of the standard chart, such as standard charts without numerical data labels or pictorial charts with complex visual elements. This suggests that existing ML",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "23e032cc3b9494b35add5d69126eec9ea2cfb9542175b9d2676ff10f6eed4508",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2611.41129",
+      "title": "AdaNav: Query-Adaptive Multi-Granularity Navigation for Long Document Understanding",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2611.41129",
+      "published": "2026-11-30T13:05:50Z",
+      "updated": "2026-11-30T13:05:50Z",
+      "topics": [
+        "docqa",
+        "docrag"
+      ],
+      "sourceFingerprint": "a68725af5450e5a2bcde46d7c0a7728e3611677e7f8ca7cf7f8a2e10a7a9cf6b",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Long document understanding remains challenging for Vision-Language Models (VLMs) due to the need to locate relevant information across dozens of pages with diverse content types like text, tables, and figures. Existing embedding-based retrieval methods can miss relevant pages when the query-evidence relation is compositional. Embedding-free approaches avoid this by feeding all",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "a68725af5450e5a2bcde46d7c0a7728e3611677e7f8ca7cf7f8a2e10a7a9cf6b",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -138,27 +159,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.03124",
-      "title": "ChartAlign: Decoder-Free Visual Adaptation for Pictorial Chart Understanding in Large MLLMs",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.03124",
-      "published": "2026-12-02T04:24:17Z",
-      "updated": "2026-12-02T04:24:17Z",
-      "topics": [
-        "table"
-      ],
-      "sourceFingerprint": "23e032cc3b9494b35add5d69126eec9ea2cfb9542175b9d2676ff10f6eed4508",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Despite significant advances in Multimodal Large Language Models (MLLMs) for standard chart understanding, existing models experience substantial performance degradation when presented with semantically equivalent variants of the standard chart, such as standard charts without numerical data labels or pictorial charts with complex visual elements. This suggests that existing ML",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "23e032cc3b9494b35add5d69126eec9ea2cfb9542175b9d2676ff10f6eed4508",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2612.03484",
       "title": "Nuqta OCR: Open Vision-Language Models for Arabic Document OCR with Faithful Diacritics (Tashkeel)",
       "kind": "paper",
@@ -180,42 +180,44 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.02779",
-      "title": "Performance Analysis of Tesseract and EasyOCR for Bangla Optical Character Recognition on the Novel Bangla CrossHair Dataset",
+      "id": "arxiv:2611.34420",
+      "title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.02779",
-      "published": "2026-12-01T21:11:42Z",
-      "updated": "2026-12-01T21:11:42Z",
+      "url": "https://arxiv.org/abs/2611.34420",
+      "published": "2026-11-25T14:11:06Z",
+      "updated": "2026-11-25T14:11:06Z",
       "topics": [
-        "ocr"
+        "docqa"
       ],
-      "sourceFingerprint": "ca42c505788729aafa5147f07be2438c75386506e32a79d959ef66bbf4d53f8f",
+      "sourceFingerprint": "1e897ef5569790f52ae6a7363adfe69046554197f67c5947941d20ba465f2778",
       "sourceBasis": "arxiv-abstract",
-      "summary": "This paper presents a comparative study of key metrics for OCR engines in Bangla language processing. PyTesseract (a Python wrapper for Tesseract OCR) and EasyOCR were benchmarked on a novel dataset, \"Bangla-CrossHair,\" created for testing OCR engines. This dataset combines samples from \"Bangla Text Detection and Recognition,\" \"Bangla Handwritten Characters,\" and \"Bangla Handwr",
+      "summary": "Multi-page document vision-language models encode each page independently, creating a feature-level discontinuity at page boundaries: visual tokens are formed without access to content on adjacent pages, and the language model must reason over these page representations formed in isolation. We introduce DocSEAM (Document Selective Enrichment via Anchored Masking), a lightweight",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "ca42c505788729aafa5147f07be2438c75386506e32a79d959ef66bbf4d53f8f",
+      "summarySourceFingerprint": "1e897ef5569790f52ae6a7363adfe69046554197f67c5947941d20ba465f2778",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.02690",
-      "title": "MultiChartNet: Task-Aware Data Generation for Multi-Panel Chart Understanding",
+      "id": "arxiv:2611.32446",
+      "title": "When Ink Meets Pixel: Intent-Aware OCR with VLMs for Human-Corrected Financial Documents",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.02690",
-      "published": "2026-12-01T19:59:45Z",
-      "updated": "2026-12-01T19:59:45Z",
+      "url": "https://arxiv.org/abs/2611.32446",
+      "published": "2026-11-24T11:43:26Z",
+      "updated": "2026-12-02T11:00:55Z",
       "topics": [
-        "table"
+        "docqa",
+        "eval",
+        "ocr"
       ],
-      "sourceFingerprint": "3b609d24eeb0c5ae880be11a504e5a6a7555fd2d5d51bbacba95d94642844733",
+      "sourceFingerprint": "7907d1dd4c7b4f31ffc46bab7f15e98c41b0d8d8b56a8380f8fba0f85c0450c8",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Understanding multi-panel charts requires vision-language models (VLMs) to integrate information across related views and perform complex reasoning beyond individual chart interpretation. However, large-scale, grounded supervision aligned with cross-panel reasoning tasks remains limited. We introduce MultiChartNet, a large-scale dataset for multi-panel chart understanding, cons",
+      "summary": "Human annotations on documents (such as arrows, carets, strikethroughs, and insertions) express corrective intent yet existing OCR and document understanding systems treat these marks as visual noise rather than semantic edit operations. We introduce intent-aware OCR, the task of generating corrected transcriptions by jointly reasoning over original document content and visual ",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "3b609d24eeb0c5ae880be11a504e5a6a7555fd2d5d51bbacba95d94642844733",
+      "summarySourceFingerprint": "7907d1dd4c7b4f31ffc46bab7f15e98c41b0d8d8b56a8380f8fba0f85c0450c8",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -223,7 +225,7 @@
     }
   ],
   "pendingCount": 252,
-  "sourceLastAttempt": "2026-12-05T11:57:55Z",
+  "sourceLastAttempt": "2026-12-06T11:54:51Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -239,7 +241,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-05",
+    "day": "2026-12-06",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
