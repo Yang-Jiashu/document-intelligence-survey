@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-11-29T23:55:01Z",
+  "lastRun": "2026-12-07T00:02:50Z",
   "provider": "free-compatibility",
   "mode": "free-only",
   "freeOnly": true,
@@ -28,7 +28,7 @@
       "status": "local_snapshot",
       "updater": "scripts/update_research.py",
       "snapshotStatus": "refreshed",
-      "snapshotLastSuccessfulCheck": "2026-11-29T11:57:08Z",
+      "snapshotLastSuccessfulCheck": "2026-12-06T11:54:51Z",
       "metadataUpdated": 0,
       "reason": "Daily free arXiv/GitHub collection owns new and revised discovery; this compatibility job only copies newer existing arXiv metadata."
     }
