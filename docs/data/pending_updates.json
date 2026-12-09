@@ -1,4 +1,16 @@
 {
-  "lastChecked": "2026-12-08",
-  "items": []
+  "lastChecked": "2026-12-09",
+  "items": [
+    {
+      "adapter": "LLMStatsMMLongBenchDocAdapter",
+      "benchmarkIds": [
+        "mmlongbench-doc"
+      ],
+      "sourceUrl": "https://llm-stats.com/benchmarks/mmlongbench-doc",
+      "errorKind": "structure",
+      "status": "needs-review",
+      "message": "mmlongbench-doc: initialBenchmarkData marker not found",
+      "date": "2026-12-09"
+    }
+  ]
 }
