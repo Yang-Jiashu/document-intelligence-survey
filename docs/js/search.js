@@ -191,7 +191,7 @@ function renderResults() {
                     </div>
                 </div>
                 <div class="paper-actions search-result-actions">
-                    ${arxivLink ? `<a href="${arxivLink}" target="_blank" class="paper-btn primary">arXiv</a>` : ''}
+                    ${arxivLink ? `<a href="${arxivLink}" target="_blank" rel="noreferrer" class="paper-btn primary">arXiv</a>` : ''}
                     ${githubLink ? `<a href="${escapeHtml(githubLink)}" target="_blank" rel="noreferrer" class="paper-btn primary">GitHub</a>` : ''}
                     ${wechatMentions.map(mention => `
                         <a href="${escapeHtml(mention.url)}" target="_blank" rel="noreferrer" class="paper-btn secondary" title="${escapeHtml(mention.articleTitle || '')}">

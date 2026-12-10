@@ -7,14 +7,15 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Paper Search - Document Intelligence Survey</title>
-<link rel="stylesheet" href="css/style.css?v=20260712-1">
+<link rel="stylesheet" href="css/style.css?v=20261210-1">
 </head>
-<body>
+<body class="search-page">
 
 <header class="header">
 <div class="header-inner">
 <a href="index.html" class="logo"><div class="logo-icon">DI</div><span>DocIntel Survey</span></a>
-<nav class="nav-links">
+<button class="nav-toggle" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">Menu <span aria-hidden="true">☰</span></button>
+<nav class="nav-links" id="mainNav" aria-label="Main navigation">
 <a href="index.html#taxonomy">Taxonomy</a>
 <a href="index.html#timeline">Timeline</a>
 <a href="index.html#papers">Papers</a>
@@ -23,7 +24,7 @@
 <a href="index.html#sota">SOTA</a>
 <a href="research.html">文档智能进展</a>
 <a href="index.html#feedback">Feedback</a>
-<a href="https://github.com/Yang-Jiashu/document-intelligence-survey" target="_blank" class="github-btn">GitHub</a>
+<a href="https://github.com/Yang-Jiashu/document-intelligence-survey" target="_blank" rel="noreferrer" class="github-btn">GitHub</a>
 </nav>
 </div>
 </header>
@@ -60,7 +61,8 @@
 <div class="pagination" id="pagination"></div>
 </main>
 
+<script src="js/home.js?v=20261109-1"></script>
 <script src="js/semantic-search.js?v=20261109-1"></script>
-<script src="js/search.js?v=20261109-1"></script>
+<script src="js/search.js?v=20261210-1"></script>
 </body>
 </html>
