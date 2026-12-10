@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "scope": "document-intelligence",
-  "lastAttempt": "2026-12-10T16:33:12Z",
-  "lastSuccessfulCheck": "2026-12-10T16:33:12Z",
+  "lastAttempt": "2026-12-10T18:12:09Z",
+  "lastSuccessfulCheck": "2026-12-10T18:12:09Z",
   "status": "refreshed",
   "nextScheduledCheck": "2026-12-11",
   "updateCadence": "daily",
@@ -13,7 +13,7 @@
       "id": "ocr",
       "title": "OCR / 解析",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22optical+character+recognition%22+OR+abs%3A%22optical+character+recognition%22+OR+ti%3A%22optical-character-recognition%22+OR+abs%3A%22optical-character-recognition%22+OR+ti%3A%22OCR%22+OR+abs%3A%22OCR%22+OR+ti%3A%22document+parsing%22+OR+abs%3A%22document+parsing%22+OR+ti%3A%22document-parsing%22+OR+abs%3A%22document-parsing%22+OR+ti%3A%22document+extraction%22+OR+abs%3A%22document+extraction%22+OR+ti%3A%22document-extraction%22+OR+abs%3A%22document-extraction%22+OR+ti%3A%22document+digitization%22+OR+abs%3A%22document+digitization%22+OR+ti%3A%22document-digitization%22+OR+abs%3A%22document-digitization%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 52,
@@ -25,7 +25,7 @@
       "id": "layout",
       "title": "版面",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22document+layout%22+OR+abs%3A%22document+layout%22+OR+ti%3A%22document-layout%22+OR+abs%3A%22document-layout%22+OR+ti%3A%22layout+analysis%22+OR+abs%3A%22layout+analysis%22+OR+ti%3A%22layout-analysis%22+OR+abs%3A%22layout-analysis%22+OR+ti%3A%22reading+order%22+OR+abs%3A%22reading+order%22+OR+ti%3A%22reading-order%22+OR+abs%3A%22reading-order%22+OR+ti%3A%22document+structure%22+OR+abs%3A%22document+structure%22+OR+ti%3A%22document-structure%22+OR+abs%3A%22document-structure%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 9,
@@ -37,7 +37,7 @@
       "id": "table",
       "title": "表格 / 图表",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22table+structure+recognition%22+OR+abs%3A%22table+structure+recognition%22+OR+ti%3A%22table-structure-recognition%22+OR+abs%3A%22table-structure-recognition%22+OR+ti%3A%22table+extraction%22+OR+abs%3A%22table+extraction%22+OR+ti%3A%22table-extraction%22+OR+abs%3A%22table-extraction%22+OR+ti%3A%22table+question+answering%22+OR+abs%3A%22table+question+answering%22+OR+ti%3A%22table-question-answering%22+OR+abs%3A%22table-question-answering%22+OR+ti%3A%22chart+question+answering%22+OR+abs%3A%22chart+question+answering%22+OR+ti%3A%22chart-question-answering%22+OR+abs%3A%22chart-question-answering%22+OR+ti%3A%22chart+understanding%22+OR+abs%3A%22chart+understanding%22+OR+ti%3A%22chart-understanding%22+OR+abs%3A%22chart-understanding%22+OR+ti%3A%22table+recognition%22+OR+abs%3A%22table+recognition%22+OR+ti%3A%22table-recognition%22+OR+abs%3A%22table-recognition%22+OR+ti%3A%22table+detection%22+OR+abs%3A%22table+detection%22+OR+ti%3A%22table-detection%22+OR+abs%3A%22table-detection%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 23,
@@ -49,7 +49,7 @@
       "id": "docqa",
       "title": "文档问答",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22document+visual+question+answering%22+OR+abs%3A%22document+visual+question+answering%22+OR+ti%3A%22document-visual-question-answering%22+OR+abs%3A%22document-visual-question-answering%22+OR+ti%3A%22DocVQA%22+OR+abs%3A%22DocVQA%22+OR+ti%3A%22InfographicVQA%22+OR+abs%3A%22InfographicVQA%22+OR+ti%3A%22document+question+answering%22+OR+abs%3A%22document+question+answering%22+OR+ti%3A%22document-question-answering%22+OR+abs%3A%22document-question-answering%22+OR+ti%3A%22multi+page+document%22+OR+abs%3A%22multi+page+document%22+OR+ti%3A%22multi-page-document%22+OR+abs%3A%22multi-page-document%22+OR+ti%3A%22document+understanding%22+OR+abs%3A%22document+understanding%22+OR+ti%3A%22document-understanding%22+OR+abs%3A%22document-understanding%22+OR+ti%3A%22visually+rich+document%22+OR+abs%3A%22visually+rich+document%22+OR+ti%3A%22visually-rich-document%22+OR+abs%3A%22visually-rich-document%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 29,
@@ -61,7 +61,7 @@
       "id": "docrag",
       "title": "文档 RAG",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22document+retrieval%22+OR+abs%3A%22document+retrieval%22+OR+ti%3A%22document-retrieval%22+OR+abs%3A%22document-retrieval%22+OR+ti%3A%22multimodal+document+retrieval%22+OR+abs%3A%22multimodal+document+retrieval%22+OR+ti%3A%22multimodal-document-retrieval%22+OR+abs%3A%22multimodal-document-retrieval%22+OR+ti%3A%22document+RAG%22+OR+abs%3A%22document+RAG%22+OR+ti%3A%22document-RAG%22+OR+abs%3A%22document-RAG%22+OR+ti%3A%22PDF+question+answering%22+OR+abs%3A%22PDF+question+answering%22+OR+ti%3A%22PDF-question-answering%22+OR+abs%3A%22PDF-question-answering%22+OR+ti%3A%22long+document+understanding%22+OR+abs%3A%22long+document+understanding%22+OR+ti%3A%22long-document-understanding%22+OR+abs%3A%22long-document-understanding%22+OR+ti%3A%22visually+rich+document+retrieval%22+OR+abs%3A%22visually+rich+document+retrieval%22+OR+ti%3A%22visually-rich-document-retrieval%22+OR+abs%3A%22visually-rich-document-retrieval%22+OR+ti%3A%22ColPali%22+OR+abs%3A%22ColPali%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 7,
@@ -73,7 +73,7 @@
       "id": "eval",
       "title": "评测",
       "sourceUrl": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CV+OR+cat%3Acs.CL+OR+cat%3Acs.AI+OR+cat%3Acs.IR+OR+cat%3Acs.LG+OR+cat%3Acs.DL+OR+cat%3Acs.HC%29+AND+%28ti%3A%22document+benchmark%22+OR+abs%3A%22document+benchmark%22+OR+ti%3A%22document-benchmark%22+OR+abs%3A%22document-benchmark%22+OR+ti%3A%22document+evaluation%22+OR+abs%3A%22document+evaluation%22+OR+ti%3A%22document-evaluation%22+OR+abs%3A%22document-evaluation%22+OR+ti%3A%22DocVQA%22+OR+abs%3A%22DocVQA%22+OR+ti%3A%22OmniDocBench%22+OR+abs%3A%22OmniDocBench%22+OR+ti%3A%22OCRBench%22+OR+abs%3A%22OCRBench%22+OR+ti%3A%22document+parsing+benchmark%22+OR+abs%3A%22document+parsing+benchmark%22+OR+ti%3A%22document-parsing-benchmark%22+OR+abs%3A%22document-parsing-benchmark%22%29&sortBy=lastUpdatedDate&sortOrder=descending&start=0&max_results=100",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 100,
       "matchedCount": 17,
@@ -88,7 +88,7 @@
       "title": "PaddlePaddle/PaddleOCR",
       "repo": "PaddlePaddle/PaddleOCR",
       "sourceUrl": "https://github.com/PaddlePaddle/PaddleOCR/releases",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 20,
       "matchedCount": 1,
@@ -100,7 +100,7 @@
       "title": "opendatalab/MinerU",
       "repo": "opendatalab/MinerU",
       "sourceUrl": "https://github.com/opendatalab/MinerU/releases",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 20,
       "matchedCount": 8,
@@ -112,7 +112,7 @@
       "title": "docling-project/docling",
       "repo": "docling-project/docling",
       "sourceUrl": "https://github.com/docling-project/docling/releases",
-      "lastChecked": "2026-12-10T16:33:12Z",
+      "lastChecked": "2026-12-10T18:12:09Z",
       "status": "fresh",
       "fetchedCount": 20,
       "matchedCount": 10,
@@ -145,13 +145,13 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-10T16:33:12Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录"
       ],
-      "rankScore": 0.99985
+      "rankScore": 0.99829
     },
     {
       "id": "github:opendatalab/MinerU:476648218",
@@ -177,14 +177,14 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-10T16:33:12Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.92629
+      "rankScore": 0.92475
     },
     {
       "id": "arxiv:2605.22829",
@@ -223,7 +223,7 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
@@ -231,7 +231,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.8371
+      "rankScore": 0.83595
     },
     {
       "id": "github:opendatalab/MinerU:476216461",
@@ -257,14 +257,14 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-10T16:33:12Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.80967
+      "rankScore": 0.80816
     },
     {
       "id": "github:docling-project/docling:473325382",
@@ -290,14 +290,14 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.69925
+      "rankScore": 0.69793
     },
     {
       "id": "github:opendatalab/MinerU:474947957",
@@ -323,14 +323,14 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-09T16:45:27Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.68181
+      "rankScore": 0.68038
     },
     {
       "id": "arxiv:2608.07917",
@@ -368,7 +368,7 @@
         ]
       },
       "firstSeen": "2026-12-10T16:33:12Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
@@ -376,7 +376,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.65208
+      "rankScore": 0.65064
     },
     {
       "id": "github:opendatalab/MinerU:473418093",
@@ -402,14 +402,14 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "近 7 天有更新",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.62067
+      "rankScore": 0.61934
     },
     {
       "id": "arxiv:2612.12515",
@@ -451,7 +451,7 @@
         ]
       },
       "firstSeen": "2026-12-09T16:45:27Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.89,
       "rankReasons": [
         "文档主题匹配",
@@ -459,7 +459,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.59259
+      "rankScore": 0.59127
     },
     {
       "id": "github:PaddlePaddle/PaddleOCR:467317770",
@@ -485,12 +485,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.57815
+      "rankScore": 0.57722
     },
     {
       "id": "arxiv:2612.07027",
@@ -530,14 +530,14 @@
         ]
       },
       "firstSeen": "2026-12-07T13:27:14Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "近 7 天有更新",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.54118
+      "rankScore": 0.54018
     },
     {
       "id": "arxiv:2612.09931",
@@ -568,7 +568,7 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
@@ -576,7 +576,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.51377
+      "rankScore": 0.51259
     },
     {
       "id": "github:docling-project/docling:466119303",
@@ -602,12 +602,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.48732
+      "rankScore": 0.48646
     },
     {
       "id": "arxiv:2612.08174",
@@ -644,7 +644,7 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
@@ -652,7 +652,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.48166
+      "rankScore": 0.48067
     },
     {
       "id": "github:opendatalab/MinerU:464885584",
@@ -678,12 +678,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.43714
+      "rankScore": 0.43632
     },
     {
       "id": "arxiv:2612.08145",
@@ -723,14 +723,14 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.43623
+      "rankScore": 0.43543
     },
     {
       "id": "github:docling-project/docling:463309053",
@@ -756,12 +756,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.42453
+      "rankScore": 0.42377
     },
     {
       "id": "arxiv:2612.14922",
@@ -802,7 +802,7 @@
         ]
       },
       "firstSeen": "2026-12-10T16:33:12Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.62,
       "rankReasons": [
         "文档主题匹配",
@@ -810,7 +810,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.41676
+      "rankScore": 0.41532
     },
     {
       "id": "arxiv:2612.07483",
@@ -850,14 +850,14 @@
         ]
       },
       "firstSeen": "2026-12-07T13:27:14Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "近 7 天有更新",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.40474
+      "rankScore": 0.40372
     },
     {
       "id": "arxiv:2603.28130",
@@ -900,14 +900,14 @@
         ]
       },
       "firstSeen": "2026-12-07T13:27:14Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "近 7 天有更新",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.39917
+      "rankScore": 0.39818
     },
     {
       "id": "github:docling-project/docling:459659139",
@@ -933,12 +933,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-27T12:21:08Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.38769
+      "rankScore": 0.38712
     },
     {
       "id": "arxiv:2308.13769",
@@ -976,13 +976,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.38672
+      "rankScore": 0.3858
     },
     {
       "id": "arxiv:2612.03383",
@@ -1023,13 +1023,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.38385
+      "rankScore": 0.38291
     },
     {
       "id": "github:docling-project/docling:458309851",
@@ -1055,12 +1055,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-26T12:34:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37928
+      "rankScore": 0.37874
     },
     {
       "id": "arxiv:2612.04209",
@@ -1106,13 +1106,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37924
+      "rankScore": 0.37835
     },
     {
       "id": "arxiv:2611.41129",
@@ -1150,13 +1150,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.92,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37705
+      "rankScore": 0.37629
     },
     {
       "id": "arxiv:2611.32446",
@@ -1196,13 +1196,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37576
+      "rankScore": 0.37489
     },
     {
       "id": "arxiv:2609.03445",
@@ -1240,13 +1240,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37491
+      "rankScore": 0.37404
     },
     {
       "id": "arxiv:2612.03124",
@@ -1280,13 +1280,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.37229
+      "rankScore": 0.37144
     },
     {
       "id": "arxiv:2612.03484",
@@ -1318,13 +1318,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36898
+      "rankScore": 0.36811
     },
     {
       "id": "arxiv:2612.13226",
@@ -1358,7 +1358,7 @@
         ]
       },
       "firstSeen": "2026-12-09T16:45:27Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
@@ -1366,7 +1366,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36741
+      "rankScore": 0.36606
     },
     {
       "id": "arxiv:2612.13160",
@@ -1398,7 +1398,7 @@
         ]
       },
       "firstSeen": "2026-12-09T16:45:27Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
@@ -1406,7 +1406,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36682
+      "rankScore": 0.36548
     },
     {
       "id": "github:docling-project/docling:455466942",
@@ -1432,12 +1432,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-24T13:44:08Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36416
+      "rankScore": 0.36369
     },
     {
       "id": "arxiv:2612.02779",
@@ -1474,13 +1474,13 @@
         ]
       },
       "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36259
+      "rankScore": 0.36176
     },
     {
       "id": "arxiv:2612.02690",
@@ -1516,13 +1516,13 @@
         ]
       },
       "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.36198
+      "rankScore": 0.36115
     },
     {
       "id": "arxiv:2612.12446",
@@ -1562,7 +1562,7 @@
         ]
       },
       "firstSeen": "2026-12-09T16:45:27Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
@@ -1570,7 +1570,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.35946
+      "rankScore": 0.35815
     },
     {
       "id": "arxiv:2611.36856",
@@ -1603,13 +1603,13 @@
         ]
       },
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.35568
+      "rankScore": 0.35487
     },
     {
       "id": "arxiv:2604.05271",
@@ -1643,7 +1643,7 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
@@ -1651,7 +1651,7 @@
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.3455
+      "rankScore": 0.34426
     },
     {
       "id": "arxiv:2611.39900",
@@ -1685,13 +1685,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.3442
+      "rankScore": 0.34349
     },
     {
       "id": "github:docling-project/docling:451535386",
@@ -1717,12 +1717,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-20T11:40:30Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.34117
+      "rankScore": 0.34082
     },
     {
       "id": "github:docling-project/docling:451153240",
@@ -1748,12 +1748,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-19T11:40:46Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.34002
+      "rankScore": 0.33967
     },
     {
       "id": "arxiv:2611.39588",
@@ -1787,13 +1787,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.33588
+      "rankScore": 0.33517
     },
     {
       "id": "github:opendatalab/MinerU:447410870",
@@ -1819,12 +1819,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.32792
+      "rankScore": 0.32764
     },
     {
       "id": "arxiv:2611.34420",
@@ -1856,13 +1856,13 @@
         ]
       },
       "firstSeen": "2026-11-26T12:34:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.91,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.32484
+      "rankScore": 0.3243
     },
     {
       "id": "arxiv:2608.03884",
@@ -1895,13 +1895,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.32406
+      "rankScore": 0.32342
     },
     {
       "id": "arxiv:2611.38849",
@@ -1932,13 +1932,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.32091
+      "rankScore": 0.32025
     },
     {
       "id": "github:docling-project/docling:445094657",
@@ -1964,12 +1964,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-14T10:26:41Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.31857
+      "rankScore": 0.31833
     },
     {
       "id": "github:opendatalab/MinerU:444299792",
@@ -1995,12 +1995,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-14T10:26:41Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.3162
+      "rankScore": 0.31598
     },
     {
       "id": "arxiv:2611.29760",
@@ -2035,13 +2035,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.31157
+      "rankScore": 0.31098
     },
     {
       "id": "github:opendatalab/MinerU:441761839",
@@ -2067,12 +2067,12 @@
       },
       "relevanceScore": 1.0,
       "firstSeen": "2026-11-12T11:11:44Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "rankReasons": [
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.31
+      "rankScore": 0.30981
     },
     {
       "id": "arxiv:2607.01420",
@@ -2112,13 +2112,13 @@
         ]
       },
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.30917
+      "rankScore": 0.30857
     },
     {
       "id": "github:opendatalab/MinerU:440291834",
@@ -2149,7 +2149,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.30701
+      "rankScore": 0.30683
     },
     {
       "id": "github:docling-project/docling:440079052",
@@ -2180,7 +2180,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.30659
+      "rankScore": 0.30641
     },
     {
       "id": "github:docling-project/docling:438122166",
@@ -2211,7 +2211,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.30177
+      "rankScore": 0.30161
     },
     {
       "id": "arxiv:2611.33791",
@@ -2244,13 +2244,13 @@
         ]
       },
       "firstSeen": "2026-11-26T12:34:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29798
+      "rankScore": 0.29747
     },
     {
       "id": "github:docling-project/docling:435467388",
@@ -2281,7 +2281,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29629
+      "rankScore": 0.29616
     },
     {
       "id": "arxiv:2611.27494",
@@ -2322,13 +2322,13 @@
         ]
       },
       "firstSeen": "2026-11-23T12:42:23Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.89,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29614
+      "rankScore": 0.29569
     },
     {
       "id": "github:docling-project/docling:434036114",
@@ -2359,7 +2359,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29431
+      "rankScore": 0.29419
     },
     {
       "id": "github:opendatalab/MinerU:433901302",
@@ -2390,7 +2390,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29417
+      "rankScore": 0.29406
     },
     {
       "id": "arxiv:2611.32617",
@@ -2424,13 +2424,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29321
+      "rankScore": 0.29271
     },
     {
       "id": "github:opendatalab/MinerU:432645485",
@@ -2461,7 +2461,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29247
+      "rankScore": 0.29236
     },
     {
       "id": "github:opendatalab/MinerU:432374295",
@@ -2492,7 +2492,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29214
+      "rankScore": 0.29204
     },
     {
       "id": "github:docling-project/docling:432354383",
@@ -2523,7 +2523,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29211
+      "rankScore": 0.292
     },
     {
       "id": "github:opendatalab/MinerU:431502262",
@@ -2554,7 +2554,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.29102
+      "rankScore": 0.29091
     },
     {
       "id": "arxiv:2608.26949",
@@ -2584,13 +2584,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28769
+      "rankScore": 0.28719
     },
     {
       "id": "github:opendatalab/MinerU:428913222",
@@ -2621,7 +2621,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28682
+      "rankScore": 0.28674
     },
     {
       "id": "github:opendatalab/MinerU:428167074",
@@ -2652,7 +2652,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28596
+      "rankScore": 0.28589
     },
     {
       "id": "github:opendatalab/MinerU:428051170",
@@ -2683,7 +2683,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28591
+      "rankScore": 0.28583
     },
     {
       "id": "github:docling-project/docling:427986395",
@@ -2714,7 +2714,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28584
+      "rankScore": 0.28577
     },
     {
       "id": "github:opendatalab/MinerU:427762028",
@@ -2745,7 +2745,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28568
+      "rankScore": 0.2856
     },
     {
       "id": "arxiv:2611.27319",
@@ -2788,13 +2788,44 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.9,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28498
+      "rankScore": 0.28461
+    },
+    {
+      "id": "github:docling-project/docling:426615904",
+      "kind": "release",
+      "repo": "docling-project/docling",
+      "title": "docling · v2.144.0",
+      "abstract": "### Feature * **pdf:** Run the heading style signal without generate_parsed_pages and add --heading-hierarchy ([#5071](https://github.com/docling-project/docling/issues/5071)) ([`6a12963`](https://github.com/docling-project/docling/commit/6a12963a4388edef851a0369367bd12b714284f3)) * **ocr:** Replace broken PDF text layers with OCR ([#4654](https://github.com/docling-project/docling/issues/4654)) ([`b3b2cd9`](https://github.com/docling-project/docling/commit/b3b2cd976c5a0db3c82738a0297a838e73818a",
+      "authors": [],
+      "published": "2026-10-28T12:03:10Z",
+      "updated": "2026-10-28T12:03:10Z",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.144.0",
+      "tag": "v2.144.0",
+      "sourceName": "GitHub · docling-project/docling",
+      "topics": [
+        "ocr",
+        "layout",
+        "table"
+      ],
+      "matchedTerms": {
+        "ocr": [
+          "官方文档解析项目"
+        ]
+      },
+      "relevanceScore": 1.0,
+      "firstSeen": "2026-10-29T09:59:00Z",
+      "lastSeen": "2026-11-26T12:34:58Z",
+      "rankReasons": [
+        "官方文档工具发布",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.28456
     },
     {
       "id": "arxiv:2611.32006",
@@ -2827,44 +2858,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28487
-    },
-    {
-      "id": "github:docling-project/docling:426615904",
-      "kind": "release",
-      "repo": "docling-project/docling",
-      "title": "docling · v2.144.0",
-      "abstract": "### Feature * **pdf:** Run the heading style signal without generate_parsed_pages and add --heading-hierarchy ([#5071](https://github.com/docling-project/docling/issues/5071)) ([`6a12963`](https://github.com/docling-project/docling/commit/6a12963a4388edef851a0369367bd12b714284f3)) * **ocr:** Replace broken PDF text layers with OCR ([#4654](https://github.com/docling-project/docling/issues/4654)) ([`b3b2cd9`](https://github.com/docling-project/docling/commit/b3b2cd976c5a0db3c82738a0297a838e73818a",
-      "authors": [],
-      "published": "2026-10-28T12:03:10Z",
-      "updated": "2026-10-28T12:03:10Z",
-      "url": "https://github.com/docling-project/docling/releases/tag/v2.144.0",
-      "tag": "v2.144.0",
-      "sourceName": "GitHub · docling-project/docling",
-      "topics": [
-        "ocr",
-        "layout",
-        "table"
-      ],
-      "matchedTerms": {
-        "ocr": [
-          "官方文档解析项目"
-        ]
-      },
-      "relevanceScore": 1.0,
-      "firstSeen": "2026-10-29T09:59:00Z",
-      "lastSeen": "2026-11-26T12:34:58Z",
-      "rankReasons": [
-        "官方文档工具发布",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.28464
+      "rankScore": 0.28439
     },
     {
       "id": "github:docling-project/docling:425760117",
@@ -2895,7 +2895,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28384
+      "rankScore": 0.28377
     },
     {
       "id": "github:docling-project/docling:424894279",
@@ -2926,7 +2926,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28315
+      "rankScore": 0.28308
     },
     {
       "id": "arxiv:2611.29874",
@@ -2957,13 +2957,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28276
+      "rankScore": 0.28231
     },
     {
       "id": "github:docling-project/docling:421598813",
@@ -2994,7 +2994,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.28013
+      "rankScore": 0.28008
     },
     {
       "id": "github:docling-project/docling:420824203",
@@ -3025,7 +3025,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.2796
+      "rankScore": 0.27956
     },
     {
       "id": "github:docling-project/docling:418897384",
@@ -3056,7 +3056,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.2785
+      "rankScore": 0.27846
     },
     {
       "id": "arxiv:2611.30119",
@@ -3086,13 +3086,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27818
+      "rankScore": 0.27773
     },
     {
       "id": "github:docling-project/docling:414745219",
@@ -3123,7 +3123,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27616
+      "rankScore": 0.27613
     },
     {
       "id": "github:docling-project/docling:412682585",
@@ -3154,7 +3154,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27539
+      "rankScore": 0.27536
     },
     {
       "id": "github:docling-project/docling:410246933",
@@ -3185,7 +3185,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27459
+      "rankScore": 0.27457
     },
     {
       "id": "github:opendatalab/MinerU:409343850",
@@ -3216,7 +3216,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27422
+      "rankScore": 0.2742
     },
     {
       "id": "github:docling-project/docling:407981657",
@@ -3247,7 +3247,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27379
+      "rankScore": 0.27377
     },
     {
       "id": "github:docling-project/docling:407877825",
@@ -3278,7 +3278,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27377
+      "rankScore": 0.27375
     },
     {
       "id": "github:opendatalab/MinerU:407136872",
@@ -3309,7 +3309,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27358
+      "rankScore": 0.27356
     },
     {
       "id": "github:docling-project/docling:405653272",
@@ -3340,7 +3340,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27325
+      "rankScore": 0.27324
     },
     {
       "id": "github:docling-project/docling:404329764",
@@ -3371,7 +3371,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27298
+      "rankScore": 0.27296
     },
     {
       "id": "github:docling-project/docling:402480593",
@@ -3402,7 +3402,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27245
+      "rankScore": 0.27244
     },
     {
       "id": "github:docling-project/docling:400827827",
@@ -3433,7 +3433,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27211
+      "rankScore": 0.2721
     },
     {
       "id": "github:docling-project/docling:398929330",
@@ -3464,7 +3464,7 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27182
+      "rankScore": 0.27181
     },
     {
       "id": "github:opendatalab/MinerU:398902715",
@@ -3495,7 +3495,38 @@
         "官方文档工具发布",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27182
+      "rankScore": 0.27181
+    },
+    {
+      "id": "github:opendatalab/MinerU:398394476",
+      "kind": "release",
+      "repo": "opendatalab/MinerU",
+      "title": "MinerU · MinerU 4.0.9",
+      "abstract": "## 更新内容 / What's Changed **优化 / Improvements** - PDF 原生文本提取：重建词间空格，修复空格丢失导致的英文单词黏连，并保护代码 span 与相邻文本的间距 / Native PDF text extraction: rebuild inter-word spacing to fix lost spaces merging English words, with code-span spacing protection - PDF render 子进程支持非独占复用，并发任务不再排队等待 render worker / PDF render subprocess now supports non-exclusive reuse, so concurrent tasks no longer wait for an available render worker **依赖 / Dependencies** - docvortex 提升至 0.5.4（0.5.2 → 0.5.4）/ Require docvortex>=0.5.4 (0.5.2",
+      "authors": [],
+      "published": "2026-09-28T15:44:06Z",
+      "updated": "2026-09-28T15:53:40Z",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.0.9-released",
+      "tag": "mineru-4.0.9-released",
+      "sourceName": "GitHub · opendatalab/MinerU",
+      "topics": [
+        "ocr",
+        "layout",
+        "table"
+      ],
+      "matchedTerms": {
+        "ocr": [
+          "官方文档解析项目"
+        ]
+      },
+      "relevanceScore": 1.0,
+      "firstSeen": "2026-10-28T01:15:31Z",
+      "lastSeen": "2026-10-28T09:40:56Z",
+      "rankReasons": [
+        "官方文档工具发布",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.27173
     },
     {
       "id": "arxiv:2611.25506",
@@ -3530,44 +3561,13 @@
         ]
       },
       "firstSeen": "2026-11-20T11:40:30Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.27178
-    },
-    {
-      "id": "github:opendatalab/MinerU:398394476",
-      "kind": "release",
-      "repo": "opendatalab/MinerU",
-      "title": "MinerU · MinerU 4.0.9",
-      "abstract": "## 更新内容 / What's Changed **优化 / Improvements** - PDF 原生文本提取：重建词间空格，修复空格丢失导致的英文单词黏连，并保护代码 span 与相邻文本的间距 / Native PDF text extraction: rebuild inter-word spacing to fix lost spaces merging English words, with code-span spacing protection - PDF render 子进程支持非独占复用，并发任务不再排队等待 render worker / PDF render subprocess now supports non-exclusive reuse, so concurrent tasks no longer wait for an available render worker **依赖 / Dependencies** - docvortex 提升至 0.5.4（0.5.2 → 0.5.4）/ Require docvortex>=0.5.4 (0.5.2",
-      "authors": [],
-      "published": "2026-09-28T15:44:06Z",
-      "updated": "2026-09-28T15:53:40Z",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.0.9-released",
-      "tag": "mineru-4.0.9-released",
-      "sourceName": "GitHub · opendatalab/MinerU",
-      "topics": [
-        "ocr",
-        "layout",
-        "table"
-      ],
-      "matchedTerms": {
-        "ocr": [
-          "官方文档解析项目"
-        ]
-      },
-      "relevanceScore": 1.0,
-      "firstSeen": "2026-10-28T01:15:31Z",
-      "lastSeen": "2026-10-28T09:40:56Z",
-      "rankReasons": [
-        "官方文档工具发布",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.27174
+      "rankScore": 0.27142
     },
     {
       "id": "arxiv:2610.36444",
@@ -3609,7 +3609,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.26918
+      "rankScore": 0.26911
     },
     {
       "id": "arxiv:2611.25853",
@@ -3640,13 +3640,13 @@
         ]
       },
       "firstSeen": "2026-11-20T11:40:30Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.26204
+      "rankScore": 0.2617
     },
     {
       "id": "arxiv:2610.15728",
@@ -3687,13 +3687,13 @@
         ]
       },
       "firstSeen": "2026-10-28T01:15:31Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.89,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.2618
+      "rankScore": 0.26152
     },
     {
       "id": "arxiv:2611.17853",
@@ -3733,13 +3733,13 @@
         ]
       },
       "firstSeen": "2026-11-16T11:18:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.91,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.2613
+      "rankScore": 0.26108
     },
     {
       "id": "arxiv:2609.02486",
@@ -3784,13 +3784,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.89,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.26106
+      "rankScore": 0.26078
     },
     {
       "id": "arxiv:2604.22774",
@@ -3827,13 +3827,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25802
+      "rankScore": 0.25772
     },
     {
       "id": "arxiv:2602.10138",
@@ -3868,13 +3868,13 @@
         ]
       },
       "firstSeen": "2026-11-19T11:40:46Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25661
+      "rankScore": 0.25629
     },
     {
       "id": "arxiv:2611.23900",
@@ -3910,13 +3910,50 @@
         ]
       },
       "firstSeen": "2026-11-19T11:40:46Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.2564
+      "rankScore": 0.25609
+    },
+    {
+      "id": "arxiv:2611.21303",
+      "arxiv": "2611.21303",
+      "version": 1,
+      "title": "Syllable- and Word-Level Evaluation of Tibetan OCR",
+      "abstract": "Optical character recognition (OCR) for Tibetan is evaluated predominantly by character error rate (CER). Tibetan marks syllable boundaries but does not mark word boundaries, so a word error rate requires a segmenter. This study evaluates nine recognizer configurations on typeset, woodblock and two handwritten script styles, alone and in combination, and reports syllable- and word-level error rates, to our knowledge the first for Tibetan OCR. The configurations span CTC models, TrOCR encoder-decoders with and without post-training quantization, and a vision-language model, and each is scored under CER, the syllable error rate (SER) and three segmented word error rates (SWER). CER ranks systems largely as the higher-level rates do (Kendall $τ\\geq 0.833$), with one pair ordered oppositely. On the effect of joint training, CER and SER record significant changes of opposite sign in 7 of 64 comparisons. SER needs no segmenter and ranks systems as SWER does under two of the three segmenters ($τ\\geq 0.889$). The output of each configuration is also tagged for part of speech, annotated for named entities and machine translated, and each result is compared with that obtained on the reference text. As rough guidance, translation chrF of 60 is reached at SER of 0.047 or below and part-of-speech preservation of 0.8 at 0.078 or below, while no error rate separates the systems that reach entity preservation of 0.6 from those that do not.",
+      "authors": [
+        "Jacob Moore",
+        "Paula Lauren"
+      ],
+      "published": "2026-11-16T16:03:52Z",
+      "updated": "2026-11-16T16:03:52Z",
+      "url": "https://arxiv.org/abs/2611.21303",
+      "pdfUrl": "https://arxiv.org/pdf/2611.21303",
+      "arxivCategories": [
+        "cs.CL"
+      ],
+      "sourceName": "arXiv",
+      "kind": "paper",
+      "topics": [
+        "ocr"
+      ],
+      "matchedTerms": {
+        "ocr": [
+          "optical character recognition",
+          "OCR"
+        ]
+      },
+      "firstSeen": "2026-11-17T11:53:28Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
+      "relevanceScore": 0.88,
+      "rankReasons": [
+        "文档主题匹配",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.25526
     },
     {
       "id": "arxiv:2612.08144",
@@ -3950,51 +3987,14 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25603
-    },
-    {
-      "id": "arxiv:2611.21303",
-      "arxiv": "2611.21303",
-      "version": 1,
-      "title": "Syllable- and Word-Level Evaluation of Tibetan OCR",
-      "abstract": "Optical character recognition (OCR) for Tibetan is evaluated predominantly by character error rate (CER). Tibetan marks syllable boundaries but does not mark word boundaries, so a word error rate requires a segmenter. This study evaluates nine recognizer configurations on typeset, woodblock and two handwritten script styles, alone and in combination, and reports syllable- and word-level error rates, to our knowledge the first for Tibetan OCR. The configurations span CTC models, TrOCR encoder-decoders with and without post-training quantization, and a vision-language model, and each is scored under CER, the syllable error rate (SER) and three segmented word error rates (SWER). CER ranks systems largely as the higher-level rates do (Kendall $τ\\geq 0.833$), with one pair ordered oppositely. On the effect of joint training, CER and SER record significant changes of opposite sign in 7 of 64 comparisons. SER needs no segmenter and ranks systems as SWER does under two of the three segmenters ($τ\\geq 0.889$). The output of each configuration is also tagged for part of speech, annotated for named entities and machine translated, and each result is compared with that obtained on the reference text. As rough guidance, translation chrF of 60 is reached at SER of 0.047 or below and part-of-speech preservation of 0.8 at 0.078 or below, while no error rate separates the systems that reach entity preservation of 0.6 from those that do not.",
-      "authors": [
-        "Jacob Moore",
-        "Paula Lauren"
-      ],
-      "published": "2026-11-16T16:03:52Z",
-      "updated": "2026-11-16T16:03:52Z",
-      "url": "https://arxiv.org/abs/2611.21303",
-      "pdfUrl": "https://arxiv.org/pdf/2611.21303",
-      "arxivCategories": [
-        "cs.CL"
-      ],
-      "sourceName": "arXiv",
-      "kind": "paper",
-      "topics": [
-        "ocr"
-      ],
-      "matchedTerms": {
-        "ocr": [
-          "optical character recognition",
-          "OCR"
-        ]
-      },
-      "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
-      "relevanceScore": 0.88,
-      "rankReasons": [
-        "文档主题匹配",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.25555
+      "rankScore": 0.25523
     },
     {
       "id": "arxiv:2607.24651",
@@ -4027,13 +4027,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25393
+      "rankScore": 0.25362
     },
     {
       "id": "arxiv:2612.08137",
@@ -4064,14 +4064,14 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25358
+      "rankScore": 0.25279
     },
     {
       "id": "arxiv:2612.08134",
@@ -4106,14 +4106,14 @@
         ]
       },
       "firstSeen": "2026-12-08T14:27:00Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "新收录",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.25232
+      "rankScore": 0.25153
     },
     {
       "id": "arxiv:2611.22310",
@@ -4148,51 +4148,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.86,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.24618
-    },
-    {
-      "id": "arxiv:2612.02064",
-      "arxiv": "2612.02064",
-      "version": 3,
-      "title": "Select Sentences, Not Reasoning Chains: Efficient Evidence Completion via Selective Feedback Retrieval",
-      "abstract": "Multi-document question answering requires retrieving a complete set of supporting documents, yet initial retrieval can return many relevant documents while missing a critical bridging piece, leaving the evidence set incomplete. Simply retrieving more documents with the unchanged question rarely fills this gap, as a missing document may share little overlap with the question. Existing dense pseudo-relevance feedback (PRF) methods refine queries using retrieved passages for general relevance rather than missing evidence, whereas large language model (LLM) agents guide iterative search but incur multi-second generation latency. We propose Selective Feedback Retrieval (SFR), a lightweight two-pass framework over a frozen encoder and document index. SFR selects a few informative sentences from first-pass results, encodes them with the question, and applies a small query-vector adjustment for one supplemental search. Across HotpotQA, 2WikiMultiHopQA, and MuSiQue on two dense encoders (BGE and MPNet), SFR improves evidence completeness by 7.4 % to 25.1 % with BGE over one-pass retrieval. SFR (BGE) matches or exceeds Search-R1 in under 42 ms per query, running over 60x faster than LLM agents and 8 to 12x faster than EfficientRAG. We will publicly release our source code and evaluation scripts.",
-      "authors": [
-        "Hui Huang",
-        "Haotian Zhu",
-        "Velcin Julien"
-      ],
-      "published": "2026-12-01T15:39:21Z",
-      "updated": "2026-12-06T02:55:04Z",
-      "url": "https://arxiv.org/abs/2612.02064",
-      "pdfUrl": "https://arxiv.org/pdf/2612.02064",
-      "arxivCategories": [
-        "cs.IR"
-      ],
-      "sourceName": "arXiv",
-      "kind": "paper",
-      "topics": [
-        "docqa"
-      ],
-      "matchedTerms": {
-        "docqa": [
-          "document question answering"
-        ]
-      },
-      "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
-      "relevanceScore": 0.57,
-      "rankReasons": [
-        "文档主题匹配",
-        "近 7 天有更新",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.24291
+      "rankScore": 0.24589
     },
     {
       "id": "arxiv:2606.28780",
@@ -4230,7 +4192,45 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.24199
+      "rankScore": 0.24186
+    },
+    {
+      "id": "arxiv:2612.02064",
+      "arxiv": "2612.02064",
+      "version": 3,
+      "title": "Select Sentences, Not Reasoning Chains: Efficient Evidence Completion via Selective Feedback Retrieval",
+      "abstract": "Multi-document question answering requires retrieving a complete set of supporting documents, yet initial retrieval can return many relevant documents while missing a critical bridging piece, leaving the evidence set incomplete. Simply retrieving more documents with the unchanged question rarely fills this gap, as a missing document may share little overlap with the question. Existing dense pseudo-relevance feedback (PRF) methods refine queries using retrieved passages for general relevance rather than missing evidence, whereas large language model (LLM) agents guide iterative search but incur multi-second generation latency. We propose Selective Feedback Retrieval (SFR), a lightweight two-pass framework over a frozen encoder and document index. SFR selects a few informative sentences from first-pass results, encodes them with the question, and applies a small query-vector adjustment for one supplemental search. Across HotpotQA, 2WikiMultiHopQA, and MuSiQue on two dense encoders (BGE and MPNet), SFR improves evidence completeness by 7.4 % to 25.1 % with BGE over one-pass retrieval. SFR (BGE) matches or exceeds Search-R1 in under 42 ms per query, running over 60x faster than LLM agents and 8 to 12x faster than EfficientRAG. We will publicly release our source code and evaluation scripts.",
+      "authors": [
+        "Hui Huang",
+        "Haotian Zhu",
+        "Velcin Julien"
+      ],
+      "published": "2026-12-01T15:39:21Z",
+      "updated": "2026-12-06T02:55:04Z",
+      "url": "https://arxiv.org/abs/2612.02064",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02064",
+      "arxivCategories": [
+        "cs.IR"
+      ],
+      "sourceName": "arXiv",
+      "kind": "paper",
+      "topics": [
+        "docqa"
+      ],
+      "matchedTerms": {
+        "docqa": [
+          "document question answering"
+        ]
+      },
+      "firstSeen": "2026-12-03T02:17:58Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
+      "relevanceScore": 0.57,
+      "rankReasons": [
+        "文档主题匹配",
+        "近 7 天有更新",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.24178
     },
     {
       "id": "arxiv:2610.20335",
@@ -4279,13 +4279,13 @@
         ]
       },
       "firstSeen": "2026-10-28T01:15:31Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.88,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.24108
+      "rankScore": 0.24086
     },
     {
       "id": "arxiv:2611.06449",
@@ -4334,7 +4334,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.24019
+      "rankScore": 0.24007
     },
     {
       "id": "arxiv:2611.18865",
@@ -4366,13 +4366,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23888
+      "rankScore": 0.23865
     },
     {
       "id": "arxiv:2611.11886",
@@ -4414,7 +4414,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23778
+      "rankScore": 0.23762
     },
     {
       "id": "arxiv:2611.17400",
@@ -4454,13 +4454,13 @@
         ]
       },
       "firstSeen": "2026-11-16T11:18:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23561
+      "rankScore": 0.2354
     },
     {
       "id": "arxiv:2611.10679",
@@ -4501,7 +4501,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23388
+      "rankScore": 0.23374
     },
     {
       "id": "arxiv:2608.07943",
@@ -4545,7 +4545,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23367
+      "rankScore": 0.23364
     },
     {
       "id": "arxiv:2611.15418",
@@ -4578,13 +4578,13 @@
         ]
       },
       "firstSeen": "2026-11-13T10:59:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23187
+      "rankScore": 0.23168
     },
     {
       "id": "arxiv:2611.14758",
@@ -4619,13 +4619,13 @@
         ]
       },
       "firstSeen": "2026-11-13T10:59:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.87,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.23011
+      "rankScore": 0.22992
     },
     {
       "id": "arxiv:2611.13752",
@@ -4666,7 +4666,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22869
+      "rankScore": 0.22851
     },
     {
       "id": "arxiv:2611.13609",
@@ -4705,7 +4705,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22834
+      "rankScore": 0.22816
     },
     {
       "id": "arxiv:2608.28572",
@@ -4750,7 +4750,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22583
+      "rankScore": 0.2257
     },
     {
       "id": "arxiv:2509.17481",
@@ -4792,7 +4792,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22226
+      "rankScore": 0.22211
     },
     {
       "id": "arxiv:2610.33004",
@@ -4837,7 +4837,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22204
+      "rankScore": 0.22192
     },
     {
       "id": "arxiv:2611.10642",
@@ -4881,7 +4881,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22176
+      "rankScore": 0.22162
     },
     {
       "id": "arxiv:2611.12957",
@@ -4925,7 +4925,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22148
+      "rankScore": 0.22133
     },
     {
       "id": "arxiv:2606.09788",
@@ -4970,7 +4970,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22116
+      "rankScore": 0.22105
     },
     {
       "id": "arxiv:2512.10888",
@@ -5015,45 +5015,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22113
-    },
-    {
-      "id": "arxiv:2612.07856",
-      "arxiv": "2612.07856",
-      "version": 1,
-      "title": "Beyond Character Recognition: A Multi-Featured Handwriting Dataset for Demographic Attribute Analysis",
-      "abstract": "Demographic inference from handwriting is a challenging and relatively underexplored research direction that extends beyond conventional character recognition. Most existing handwriting datasets are primarily designed for optical character recognition and provide limited demographic information, restricting their utility for studying writer-specific attributes. To address this gap, we introduce the Multi-Featured Handwritten Dataset (MFHD), a large-scale handwriting resource designed to support both character recognition and demographic attribute inference. Its core subset, MFHD-D, contains 200,000 handwritten digit samples collected from 20,000 individuals and is balanced across gender and education levels, enabling the novel task of inferring writer demographics from individual handwritten digits. We further introduce MFHD-TR, the first large-scale publicly available Turkish handwriting dataset, comprising 1,160,000 samples of lowercase and uppercase Turkish characters. Extensive experiments with state-of-the-art convolutional neural networks and Vision Transformer architectures demonstrate the effectiveness of MFHD for handwriting recognition, with MFHD-D achieving up to 98.97% recognition accuracy. Beyond recognition performance, our findings demonstrate that even isolated handwritten digits contain discriminative demographic cues, establishing MFHD as a benchmark for investigating handwriting-based demographic attribute inference. By jointly supporting character recognition and demographic analysis at scale, MFHD provides a foundation for future research in biometrics, forensics, education, and social computing. The MFHD dataset is publicly available at https://github.com/mtutar/MFHD.",
-      "authors": [
-        "Mehmet Tutar",
-        "Serdar Ciftci"
-      ],
-      "published": "2026-12-04T17:35:19Z",
-      "updated": "2026-12-04T17:35:19Z",
-      "url": "https://arxiv.org/abs/2612.07856",
-      "pdfUrl": "https://arxiv.org/pdf/2612.07856",
-      "arxivCategories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "sourceName": "arXiv",
-      "kind": "paper",
-      "topics": [
-        "ocr"
-      ],
-      "matchedTerms": {
-        "ocr": [
-          "optical character recognition"
-        ]
-      },
-      "firstSeen": "2026-12-07T13:27:14Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
-      "relevanceScore": 0.57,
-      "rankReasons": [
-        "文档主题匹配",
-        "近 7 天有更新",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.2211
+      "rankScore": 0.22102
     },
     {
       "id": "arxiv:2611.04874",
@@ -5102,7 +5064,45 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.22056
+      "rankScore": 0.22045
+    },
+    {
+      "id": "arxiv:2612.07856",
+      "arxiv": "2612.07856",
+      "version": 1,
+      "title": "Beyond Character Recognition: A Multi-Featured Handwriting Dataset for Demographic Attribute Analysis",
+      "abstract": "Demographic inference from handwriting is a challenging and relatively underexplored research direction that extends beyond conventional character recognition. Most existing handwriting datasets are primarily designed for optical character recognition and provide limited demographic information, restricting their utility for studying writer-specific attributes. To address this gap, we introduce the Multi-Featured Handwritten Dataset (MFHD), a large-scale handwriting resource designed to support both character recognition and demographic attribute inference. Its core subset, MFHD-D, contains 200,000 handwritten digit samples collected from 20,000 individuals and is balanced across gender and education levels, enabling the novel task of inferring writer demographics from individual handwritten digits. We further introduce MFHD-TR, the first large-scale publicly available Turkish handwriting dataset, comprising 1,160,000 samples of lowercase and uppercase Turkish characters. Extensive experiments with state-of-the-art convolutional neural networks and Vision Transformer architectures demonstrate the effectiveness of MFHD for handwriting recognition, with MFHD-D achieving up to 98.97% recognition accuracy. Beyond recognition performance, our findings demonstrate that even isolated handwritten digits contain discriminative demographic cues, establishing MFHD as a benchmark for investigating handwriting-based demographic attribute inference. By jointly supporting character recognition and demographic analysis at scale, MFHD provides a foundation for future research in biometrics, forensics, education, and social computing. The MFHD dataset is publicly available at https://github.com/mtutar/MFHD.",
+      "authors": [
+        "Mehmet Tutar",
+        "Serdar Ciftci"
+      ],
+      "published": "2026-12-04T17:35:19Z",
+      "updated": "2026-12-04T17:35:19Z",
+      "url": "https://arxiv.org/abs/2612.07856",
+      "pdfUrl": "https://arxiv.org/pdf/2612.07856",
+      "arxivCategories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "sourceName": "arXiv",
+      "kind": "paper",
+      "topics": [
+        "ocr"
+      ],
+      "matchedTerms": {
+        "ocr": [
+          "optical character recognition"
+        ]
+      },
+      "firstSeen": "2026-12-07T13:27:14Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
+      "relevanceScore": 0.57,
+      "rankReasons": [
+        "文档主题匹配",
+        "近 7 天有更新",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.22008
     },
     {
       "id": "arxiv:2609.18823",
@@ -5145,7 +5145,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21918
+      "rankScore": 0.21908
     },
     {
       "id": "arxiv:2611.05539",
@@ -5181,7 +5181,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21497
+      "rankScore": 0.21486
     },
     {
       "id": "arxiv:2610.39308",
@@ -5231,7 +5231,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21443
+      "rankScore": 0.21435
     },
     {
       "id": "arxiv:2610.31385",
@@ -5280,7 +5280,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21362
+      "rankScore": 0.21357
     },
     {
       "id": "arxiv:2610.11818",
@@ -5324,7 +5324,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21351
+      "rankScore": 0.21349
     },
     {
       "id": "arxiv:2611.03023",
@@ -5366,7 +5366,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21294
+      "rankScore": 0.21283
     },
     {
       "id": "arxiv:2609.37712",
@@ -5432,7 +5432,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21186
+      "rankScore": 0.21185
     },
     {
       "id": "arxiv:2611.00078",
@@ -5471,7 +5471,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21109
+      "rankScore": 0.21105
     },
     {
       "id": "arxiv:2610.35240",
@@ -5511,7 +5511,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.21066
+      "rankScore": 0.2106
     },
     {
       "id": "arxiv:2610.34148",
@@ -5549,7 +5549,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20969
+      "rankScore": 0.20963
     },
     {
       "id": "arxiv:2603.12718",
@@ -5591,7 +5591,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20757
+      "rankScore": 0.20752
     },
     {
       "id": "arxiv:2610.11148",
@@ -5639,7 +5639,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20742
+      "rankScore": 0.2074
     },
     {
       "id": "arxiv:2610.28171",
@@ -5683,7 +5683,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20629
+      "rankScore": 0.20625
     },
     {
       "id": "arxiv:2609.36136",
@@ -5772,7 +5772,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20554
+      "rankScore": 0.20547
     },
     {
       "id": "arxiv:2610.36759",
@@ -5815,7 +5815,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20543
+      "rankScore": 0.20537
     },
     {
       "id": "arxiv:2610.25440",
@@ -5858,7 +5858,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20529
+      "rankScore": 0.20526
     },
     {
       "id": "arxiv:2610.25235",
@@ -5900,7 +5900,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20518
+      "rankScore": 0.20515
     },
     {
       "id": "arxiv:2610.34879",
@@ -5937,7 +5937,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20446
+      "rankScore": 0.2044
     },
     {
       "id": "arxiv:2610.22726",
@@ -5980,7 +5980,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20397
+      "rankScore": 0.20394
     },
     {
       "id": "arxiv:2610.21318",
@@ -6024,7 +6024,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20368
+      "rankScore": 0.20365
     },
     {
       "id": "arxiv:2610.34094",
@@ -6062,7 +6062,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20363
+      "rankScore": 0.20357
     },
     {
       "id": "arxiv:2606.28916",
@@ -6102,7 +6102,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20164
+      "rankScore": 0.2016
     },
     {
       "id": "arxiv:2605.12882",
@@ -6149,7 +6149,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20145
+      "rankScore": 0.20144
     },
     {
       "id": "arxiv:2610.07760",
@@ -6187,7 +6187,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20056
+      "rankScore": 0.20052
     },
     {
       "id": "arxiv:2610.14531",
@@ -6228,7 +6228,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.20019
+      "rankScore": 0.20015
     },
     {
       "id": "arxiv:2609.38282",
@@ -6271,7 +6271,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19987
+      "rankScore": 0.19986
     },
     {
       "id": "arxiv:2610.37701",
@@ -6311,7 +6311,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19789
+      "rankScore": 0.19783
     },
     {
       "id": "arxiv:2610.21979",
@@ -6353,7 +6353,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19783
+      "rankScore": 0.1978
     },
     {
       "id": "arxiv:2610.21327",
@@ -6395,7 +6395,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19768
+      "rankScore": 0.19766
     },
     {
       "id": "arxiv:2610.20461",
@@ -6433,7 +6433,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19746
+      "rankScore": 0.19743
     },
     {
       "id": "arxiv:2609.15205",
@@ -6475,7 +6475,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19723
+      "rankScore": 0.19721
     },
     {
       "id": "arxiv:2610.12363",
@@ -6518,7 +6518,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19556
+      "rankScore": 0.19555
     },
     {
       "id": "arxiv:2610.28957",
@@ -6561,7 +6561,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19452
+      "rankScore": 0.19448
     },
     {
       "id": "arxiv:2610.26313",
@@ -6598,7 +6598,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19372
+      "rankScore": 0.19368
     },
     {
       "id": "arxiv:2609.05141",
@@ -6648,7 +6648,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19369
+      "rankScore": 0.19368
     },
     {
       "id": "arxiv:2605.11960",
@@ -6701,7 +6701,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19368
+      "rankScore": 0.19367
     },
     {
       "id": "arxiv:2609.27678",
@@ -6749,7 +6749,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.19008
+      "rankScore": 0.19006
     },
     {
       "id": "arxiv:2612.03322",
@@ -6788,13 +6788,13 @@
         ]
       },
       "firstSeen": "2026-12-04T04:17:43Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.18791
+      "rankScore": 0.18705
     },
     {
       "id": "arxiv:2612.02850",
@@ -6831,13 +6831,13 @@
         ]
       },
       "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.1832
+      "rankScore": 0.18236
     },
     {
       "id": "arxiv:2612.01569",
@@ -6868,13 +6868,13 @@
         ]
       },
       "firstSeen": "2026-12-03T02:17:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.17769
+      "rankScore": 0.17688
     },
     {
       "id": "arxiv:2611.41210",
@@ -6906,13 +6906,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.1674
+      "rankScore": 0.16664
     },
     {
       "id": "arxiv:2611.40623",
@@ -6944,13 +6944,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.16465
+      "rankScore": 0.1639
     },
     {
       "id": "arxiv:2610.03002",
@@ -6985,13 +6985,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.16458
+      "rankScore": 0.16383
     },
     {
       "id": "arxiv:2511.15090",
@@ -7030,13 +7030,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.62,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.16423
+      "rankScore": 0.16363
     },
     {
       "id": "arxiv:2611.40413",
@@ -7078,13 +7078,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.16313
+      "rankScore": 0.16239
     },
     {
       "id": "arxiv:2611.40353",
@@ -7121,13 +7121,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.16278
+      "rankScore": 0.16204
     },
     {
       "id": "arxiv:2611.39927",
@@ -7161,13 +7161,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.15847
+      "rankScore": 0.15775
     },
     {
       "id": "arxiv:2611.39858",
@@ -7203,13 +7203,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.15796
+      "rankScore": 0.15725
     },
     {
       "id": "arxiv:2611.39207",
@@ -7241,13 +7241,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.15139
+      "rankScore": 0.15071
     },
     {
       "id": "arxiv:2611.38663",
@@ -7282,13 +7282,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.14476
+      "rankScore": 0.14411
     },
     {
       "id": "arxiv:2611.37351",
@@ -7325,13 +7325,13 @@
         ]
       },
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.13689
+      "rankScore": 0.13627
     },
     {
       "id": "arxiv:2607.00570",
@@ -7365,13 +7365,13 @@
         ]
       },
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.13596
+      "rankScore": 0.13535
     },
     {
       "id": "arxiv:2611.36635",
@@ -7403,13 +7403,13 @@
         ]
       },
       "firstSeen": "2026-11-30T13:41:58Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.1312
+      "rankScore": 0.13061
     },
     {
       "id": "arxiv:2610.41561",
@@ -7438,13 +7438,13 @@
         ]
       },
       "firstSeen": "2026-11-02T11:08:50Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.12184
+      "rankScore": 0.1213
     },
     {
       "id": "arxiv:2611.32211",
@@ -7481,13 +7481,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.11176
+      "rankScore": 0.11127
     },
     {
       "id": "arxiv:2611.32176",
@@ -7524,13 +7524,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.11163
+      "rankScore": 0.11114
     },
     {
       "id": "arxiv:2611.38018",
@@ -7565,13 +7565,13 @@
         ]
       },
       "firstSeen": "2026-12-01T21:05:16Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.10903
+      "rankScore": 0.10856
     },
     {
       "id": "arxiv:2611.29419",
@@ -7604,13 +7604,13 @@
         ]
       },
       "firstSeen": "2026-11-25T12:56:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.09926
+      "rankScore": 0.09883
     },
     {
       "id": "arxiv:2605.17093",
@@ -7645,13 +7645,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.62,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.09622
+      "rankScore": 0.09595
     },
     {
       "id": "arxiv:2603.04614",
@@ -7689,13 +7689,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.09331
+      "rankScore": 0.09291
     },
     {
       "id": "arxiv:2607.03836",
@@ -7730,13 +7730,13 @@
         ]
       },
       "firstSeen": "2026-11-16T11:18:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0912
+      "rankScore": 0.09081
     },
     {
       "id": "arxiv:2611.27858",
@@ -7768,13 +7768,13 @@
         ]
       },
       "firstSeen": "2026-11-23T12:42:23Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08882
+      "rankScore": 0.08844
     },
     {
       "id": "arxiv:2611.24353",
@@ -7815,13 +7815,13 @@
         ]
       },
       "firstSeen": "2026-11-19T11:40:46Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0877
+      "rankScore": 0.08733
     },
     {
       "id": "arxiv:2604.23813",
@@ -7866,7 +7866,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08585
+      "rankScore": 0.08578
     },
     {
       "id": "arxiv:2611.26020",
@@ -7896,13 +7896,13 @@
         ]
       },
       "firstSeen": "2026-11-20T11:40:30Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08256
+      "rankScore": 0.08222
     },
     {
       "id": "arxiv:2610.10592",
@@ -7932,13 +7932,13 @@
         ]
       },
       "firstSeen": "2026-10-28T01:15:31Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08203
+      "rankScore": 0.08169
     },
     {
       "id": "arxiv:2611.25672",
@@ -7974,13 +7974,13 @@
         ]
       },
       "firstSeen": "2026-11-20T11:40:30Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08157
+      "rankScore": 0.08123
     },
     {
       "id": "arxiv:2610.33066",
@@ -8036,7 +8036,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.08027
+      "rankScore": 0.08023
     },
     {
       "id": "arxiv:2607.27084",
@@ -8075,13 +8075,13 @@
         ]
       },
       "firstSeen": "2026-11-19T11:40:46Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.07699
+      "rankScore": 0.07667
     },
     {
       "id": "arxiv:2611.23209",
@@ -8117,13 +8117,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.07432
+      "rankScore": 0.07401
     },
     {
       "id": "arxiv:2611.22577",
@@ -8160,13 +8160,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.07289
+      "rankScore": 0.07259
     },
     {
       "id": "arxiv:2611.22161",
@@ -8199,13 +8199,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.07159
+      "rankScore": 0.0713
     },
     {
       "id": "arxiv:2611.21706",
@@ -8238,13 +8238,13 @@
         ]
       },
       "firstSeen": "2026-11-18T11:43:33Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.06959
+      "rankScore": 0.06931
     },
     {
       "id": "arxiv:2611.20398",
@@ -8274,13 +8274,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.06717
+      "rankScore": 0.0669
     },
     {
       "id": "arxiv:2605.11301",
@@ -8316,13 +8316,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.06513
+      "rankScore": 0.06487
     },
     {
       "id": "arxiv:2601.05009",
@@ -8355,13 +8355,13 @@
         ]
       },
       "firstSeen": "2026-11-17T11:53:28Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.05908
+      "rankScore": 0.05885
     },
     {
       "id": "arxiv:2610.35542",
@@ -8408,7 +8408,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.05565
+      "rankScore": 0.05558
     },
     {
       "id": "arxiv:2609.20455",
@@ -8443,13 +8443,13 @@
         ]
       },
       "firstSeen": "2026-11-13T10:59:20Z",
-      "lastSeen": "2026-12-10T16:33:12Z",
+      "lastSeen": "2026-12-10T18:12:09Z",
       "relevanceScore": 0.57,
       "rankReasons": [
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.05456
+      "rankScore": 0.05435
     },
     {
       "id": "arxiv:2605.13831",
@@ -8503,7 +8503,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04926
+      "rankScore": 0.04922
     },
     {
       "id": "arxiv:2605.25379",
@@ -8547,7 +8547,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04915
+      "rankScore": 0.04897
     },
     {
       "id": "arxiv:2610.36991",
@@ -8591,7 +8591,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04889
+      "rankScore": 0.04871
     },
     {
       "id": "arxiv:2606.02357",
@@ -8639,7 +8639,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0483
+      "rankScore": 0.04812
     },
     {
       "id": "arxiv:2609.02401",
@@ -8685,7 +8685,48 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04726
+      "rankScore": 0.04723
+    },
+    {
+      "id": "arxiv:2610.18238",
+      "arxiv": "2610.18238",
+      "version": 1,
+      "title": "Heading Hierarchy Reconstruction for Complex and Long Documents with Level-Wise Multimodal Memory",
+      "abstract": "Vision-language models (VLMs) have been widely adopted for document parsing and optical character recognition (OCR), as they can accurately extract page-level elements. However, downstream applications such as retrieval-augmented generation (RAG) also require coherent document-level structure. Although these models indicate heading levels using different numbers of preceding ``\\#'' symbols, page-by-page prediction often lacks document-level consistency. In practice, input-resolution and context-length constraints make it infeasible for a VLM to jointly process all page images in documents containing tens or hundreds of pages. To address this limitation, we propose a VLM-based framework that incrementally reconstructs heading hierarchies with a \\emph{level-wise multimodal memory}. The memory retains a compact subset of all previously processed pages, selected by anchors. Our framework supports flexible anchor selection, and in this work we select the most recent node at each level, allowing the VLM to observe the visual, textual, and layout patterns of headings at every level. For comprehensive evaluation, we also introduce the Complex and Long Document Heading Hierarchy Reconstruction Benchmark (CLDoc-HHRBench), comprising 250 documents and 11,212 pages with expert-verified annotations. Experiments on CLDoc-HHRBench and three existing benchmarks demonstrate the effectiveness of our method.",
+      "authors": [
+        "Qian Chen",
+        "Xianyin Zhang",
+        "Lifan Guo",
+        "Chi Zhang"
+      ],
+      "published": "2026-10-13T12:06:28Z",
+      "updated": "2026-10-13T12:06:28Z",
+      "url": "https://arxiv.org/abs/2610.18238",
+      "pdfUrl": "https://arxiv.org/pdf/2610.18238",
+      "arxivCategories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "sourceName": "arXiv",
+      "kind": "paper",
+      "topics": [
+        "ocr"
+      ],
+      "matchedTerms": {
+        "ocr": [
+          "optical character recognition",
+          "OCR",
+          "document parsing"
+        ]
+      },
+      "firstSeen": "2026-10-28T01:15:31Z",
+      "lastSeen": "2026-11-12T11:11:44Z",
+      "relevanceScore": 0.62,
+      "rankReasons": [
+        "文档主题匹配",
+        "兼顾主题与来源多样性"
+      ],
+      "rankScore": 0.04699
     },
     {
       "id": "arxiv:2611.00092",
@@ -8727,48 +8768,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04715
-    },
-    {
-      "id": "arxiv:2610.18238",
-      "arxiv": "2610.18238",
-      "version": 1,
-      "title": "Heading Hierarchy Reconstruction for Complex and Long Documents with Level-Wise Multimodal Memory",
-      "abstract": "Vision-language models (VLMs) have been widely adopted for document parsing and optical character recognition (OCR), as they can accurately extract page-level elements. However, downstream applications such as retrieval-augmented generation (RAG) also require coherent document-level structure. Although these models indicate heading levels using different numbers of preceding ``\\#'' symbols, page-by-page prediction often lacks document-level consistency. In practice, input-resolution and context-length constraints make it infeasible for a VLM to jointly process all page images in documents containing tens or hundreds of pages. To address this limitation, we propose a VLM-based framework that incrementally reconstructs heading hierarchies with a \\emph{level-wise multimodal memory}. The memory retains a compact subset of all previously processed pages, selected by anchors. Our framework supports flexible anchor selection, and in this work we select the most recent node at each level, allowing the VLM to observe the visual, textual, and layout patterns of headings at every level. For comprehensive evaluation, we also introduce the Complex and Long Document Heading Hierarchy Reconstruction Benchmark (CLDoc-HHRBench), comprising 250 documents and 11,212 pages with expert-verified annotations. Experiments on CLDoc-HHRBench and three existing benchmarks demonstrate the effectiveness of our method.",
-      "authors": [
-        "Qian Chen",
-        "Xianyin Zhang",
-        "Lifan Guo",
-        "Chi Zhang"
-      ],
-      "published": "2026-10-13T12:06:28Z",
-      "updated": "2026-10-13T12:06:28Z",
-      "url": "https://arxiv.org/abs/2610.18238",
-      "pdfUrl": "https://arxiv.org/pdf/2610.18238",
-      "arxivCategories": [
-        "cs.AI",
-        "cs.CV"
-      ],
-      "sourceName": "arXiv",
-      "kind": "paper",
-      "topics": [
-        "ocr"
-      ],
-      "matchedTerms": {
-        "ocr": [
-          "optical character recognition",
-          "OCR",
-          "document parsing"
-        ]
-      },
-      "firstSeen": "2026-10-28T01:15:31Z",
-      "lastSeen": "2026-11-12T11:11:44Z",
-      "relevanceScore": 0.62,
-      "rankReasons": [
-        "文档主题匹配",
-        "兼顾主题与来源多样性"
-      ],
-      "rankScore": 0.04701
+      "rankScore": 0.04697
     },
     {
       "id": "arxiv:2609.35304",
@@ -8810,7 +8810,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.04373
+      "rankScore": 0.04372
     },
     {
       "id": "arxiv:2611.11030",
@@ -8851,7 +8851,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.043
+      "rankScore": 0.04285
     },
     {
       "id": "arxiv:2510.18413",
@@ -8892,7 +8892,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.03968
+      "rankScore": 0.03954
     },
     {
       "id": "arxiv:2611.01967",
@@ -8932,7 +8932,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.03165
+      "rankScore": 0.03156
     },
     {
       "id": "arxiv:2610.38356",
@@ -8992,7 +8992,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.03137
+      "rankScore": 0.03128
     },
     {
       "id": "arxiv:2611.00638",
@@ -9042,7 +9042,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02976
+      "rankScore": 0.02968
     },
     {
       "id": "arxiv:2611.00242",
@@ -9078,7 +9078,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02921
+      "rankScore": 0.02912
     },
     {
       "id": "arxiv:2606.26439",
@@ -9115,7 +9115,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0291
+      "rankScore": 0.02901
     },
     {
       "id": "arxiv:2610.40233",
@@ -9153,7 +9153,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02786
+      "rankScore": 0.02779
     },
     {
       "id": "arxiv:2511.16417",
@@ -9197,7 +9197,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02782
+      "rankScore": 0.02774
     },
     {
       "id": "arxiv:2610.39301",
@@ -9261,7 +9261,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02734
+      "rankScore": 0.02726
     },
     {
       "id": "arxiv:2610.12823",
@@ -9303,7 +9303,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02729
+      "rankScore": 0.02721
     },
     {
       "id": "arxiv:2602.00122",
@@ -9360,7 +9360,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02579
+      "rankScore": 0.02572
     },
     {
       "id": "arxiv:2604.22678",
@@ -9398,7 +9398,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02491
+      "rankScore": 0.02485
     },
     {
       "id": "arxiv:2610.34722",
@@ -9437,7 +9437,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02433
+      "rankScore": 0.02427
     },
     {
       "id": "arxiv:2604.25213",
@@ -9479,7 +9479,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02343
+      "rankScore": 0.02337
     },
     {
       "id": "arxiv:2610.32725",
@@ -9518,7 +9518,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02232
+      "rankScore": 0.02227
     },
     {
       "id": "arxiv:2610.32463",
@@ -9555,7 +9555,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02219
+      "rankScore": 0.02214
     },
     {
       "id": "arxiv:2610.32411",
@@ -9598,7 +9598,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02217
+      "rankScore": 0.02212
     },
     {
       "id": "arxiv:2610.28836",
@@ -9642,7 +9642,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02044
+      "rankScore": 0.0204
     },
     {
       "id": "arxiv:2610.28282",
@@ -9684,7 +9684,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.02033
+      "rankScore": 0.02029
     },
     {
       "id": "arxiv:2610.27309",
@@ -9722,7 +9722,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01992
+      "rankScore": 0.01988
     },
     {
       "id": "arxiv:2610.26431",
@@ -9760,7 +9760,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01974
+      "rankScore": 0.0197
     },
     {
       "id": "arxiv:2610.26401",
@@ -9799,7 +9799,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01973
+      "rankScore": 0.0197
     },
     {
       "id": "arxiv:2610.26362",
@@ -9839,7 +9839,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01973
+      "rankScore": 0.01969
     },
     {
       "id": "arxiv:2610.25621",
@@ -9880,7 +9880,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01944
+      "rankScore": 0.01941
     },
     {
       "id": "arxiv:2610.25575",
@@ -9919,7 +9919,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01939
+      "rankScore": 0.01936
     },
     {
       "id": "arxiv:2610.25503",
@@ -9958,7 +9958,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01933
+      "rankScore": 0.01929
     },
     {
       "id": "arxiv:2610.17530",
@@ -10003,7 +10003,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01776
+      "rankScore": 0.01774
     },
     {
       "id": "arxiv:2610.21300",
@@ -10040,7 +10040,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01768
+      "rankScore": 0.01765
     },
     {
       "id": "arxiv:2608.20840",
@@ -10082,7 +10082,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01759
+      "rankScore": 0.01756
     },
     {
       "id": "arxiv:2608.25478",
@@ -10118,7 +10118,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01698
+      "rankScore": 0.01696
     },
     {
       "id": "arxiv:2610.17937",
@@ -10159,7 +10159,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01696
+      "rankScore": 0.01693
     },
     {
       "id": "arxiv:2609.07629",
@@ -10199,7 +10199,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01663
+      "rankScore": 0.01661
     },
     {
       "id": "arxiv:2610.15542",
@@ -10366,7 +10366,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01634
+      "rankScore": 0.01632
     },
     {
       "id": "arxiv:2609.01216",
@@ -10407,7 +10407,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01579
+      "rankScore": 0.01577
     },
     {
       "id": "arxiv:2610.13060",
@@ -10444,7 +10444,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0157
+      "rankScore": 0.01569
     },
     {
       "id": "arxiv:2609.27257",
@@ -10486,7 +10486,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01548
+      "rankScore": 0.01546
     },
     {
       "id": "arxiv:2610.09439",
@@ -10525,7 +10525,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.0152
+      "rankScore": 0.01518
     },
     {
       "id": "arxiv:2610.09360",
@@ -10567,7 +10567,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01518
+      "rankScore": 0.01517
     },
     {
       "id": "arxiv:2610.08106",
@@ -10608,7 +10608,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01503
+      "rankScore": 0.01501
     },
     {
       "id": "arxiv:2610.07751",
@@ -10650,7 +10650,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01498
+      "rankScore": 0.01496
     },
     {
       "id": "arxiv:2610.07622",
@@ -10687,7 +10687,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01495
+      "rankScore": 0.01494
     },
     {
       "id": "arxiv:2605.14465",
@@ -10730,7 +10730,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01452
+      "rankScore": 0.01451
     },
     {
       "id": "arxiv:2505.24033",
@@ -10770,7 +10770,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01433
+      "rankScore": 0.01432
     },
     {
       "id": "arxiv:2610.02880",
@@ -10813,7 +10813,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01425
+      "rankScore": 0.01423
     },
     {
       "id": "arxiv:2610.01134",
@@ -10851,7 +10851,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01425
+      "rankScore": 0.01423
     },
     {
       "id": "arxiv:2610.01191",
@@ -10889,7 +10889,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01424
+      "rankScore": 0.01423
     },
     {
       "id": "arxiv:2606.01132",
@@ -10927,7 +10927,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01422
+      "rankScore": 0.01421
     },
     {
       "id": "arxiv:2610.02117",
@@ -10969,7 +10969,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01416
+      "rankScore": 0.01415
     },
     {
       "id": "arxiv:2510.17932",
@@ -11015,7 +11015,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01397
+      "rankScore": 0.01396
     },
     {
       "id": "arxiv:2609.39013",
@@ -11053,7 +11053,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01394
+      "rankScore": 0.01393
     },
     {
       "id": "arxiv:2609.19942",
@@ -11095,7 +11095,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01393
+      "rankScore": 0.01392
     },
     {
       "id": "arxiv:2609.38861",
@@ -11133,7 +11133,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01393
+      "rankScore": 0.01392
     },
     {
       "id": "arxiv:2609.38781",
@@ -11170,7 +11170,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01392
+      "rankScore": 0.01391
     },
     {
       "id": "arxiv:2510.09741",
@@ -11218,7 +11218,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01383
+      "rankScore": 0.01382
     },
     {
       "id": "arxiv:2606.20333",
@@ -11265,7 +11265,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01383
+      "rankScore": 0.01382
     },
     {
       "id": "arxiv:2609.17538",
@@ -11302,7 +11302,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01377
+      "rankScore": 0.01376
     },
     {
       "id": "arxiv:2609.34196",
@@ -11338,7 +11338,7 @@
         "文档主题匹配",
         "兼顾主题与来源多样性"
       ],
-      "rankScore": 0.01367
+      "rankScore": 0.01366
     }
   ],
   "ranking": {

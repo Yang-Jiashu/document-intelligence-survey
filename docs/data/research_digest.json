@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-10T16:33:37Z",
+  "generatedAt": "2026-12-10T18:12:31Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -228,7 +228,7 @@
     }
   ],
   "pendingCount": 276,
-  "sourceLastAttempt": "2026-12-10T16:33:12Z",
+  "sourceLastAttempt": "2026-12-10T18:12:09Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
