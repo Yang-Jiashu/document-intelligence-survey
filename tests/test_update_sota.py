@@ -329,6 +329,43 @@ class RRCAdapterTests(OfflineCase):
         self.assertEqual(data, original)
 
 
+class LLMStatsAdapterTests(OfflineCase):
+    @staticmethod
+    def payload():
+        return {
+            "benchmark_id": "mmlongbench-doc",
+            "models": [{
+                "model_name": "Synthetic long-document model",
+                "score": 0.6282,
+                "announcement_date": "2026-10-15",
+                "is_open_source": True,
+                "self_reported": True,
+                "self_reported_source": "https://example.test/model-card",
+            }],
+        }
+
+    def test_single_escaped_next_flight_payload_is_supported(self):
+        serialized = json.dumps(self.payload(), separators=(",", ":"))
+        html = '<script>self.__next_f.push([1,"\\"initialBenchmarkData\\":' + serialized.replace('"', '\\"') + '])</script>'
+        parsed = sota.LLMStatsMMLongBenchDocAdapter._extract_initial_benchmark_data(html)
+        self.assertEqual(parsed, self.payload())
+
+    def test_api_failure_falls_back_to_current_page_format(self):
+        serialized = json.dumps(self.payload(), separators=(",", ":"))
+        html = '<script>self.__next_f.push([1,"\\"initialBenchmarkData\\":' + serialized.replace('"', '\\"') + '])</script>'
+        adapter = sota.LLMStatsMMLongBenchDocAdapter()
+        data = snapshot()
+        error = sota.FetchError(adapter.api_url, "http", "HTTP 504", True)
+        with patch.object(sota, "fetch", side_effect=[error, sota.FetchResult(adapter.url, html)]) as fetched:
+            adapter.update(data, CHECKED)
+        bench = sota.by_id(data)["mmlongbench-doc"]
+        self.assertEqual(bench["leader"]["model"], "Synthetic long-document model")
+        self.assertEqual(bench["leader"]["score"], 62.82)
+        self.assertEqual(bench["lastChecked"], CHECKED)
+        self.assertEqual(bench["checkStatus"], "fresh")
+        self.assertEqual([call.args[0] for call in fetched.call_args_list], [adapter.api_url, adapter.url])
+
+
 class PartialRefreshTests(OfflineCase):
     def test_run_adapters_marks_failure_stale_and_keeps_other_successes(self):
         data = snapshot()
