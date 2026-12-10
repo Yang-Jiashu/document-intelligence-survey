@@ -456,7 +456,12 @@ class LLMStatsMMLongBenchDocAdapter(SourceAdapter):
     @staticmethod
     def _extract_initial_benchmark_data(html: str) -> dict:
         marker_idx = -1
-        for marker in ('initialBenchmarkData\\\\":', 'initialBenchmarkData":', '"initialBenchmarkData":'):
+        for marker in (
+            'initialBenchmarkData\\\\":',
+            'initialBenchmarkData\\":',
+            'initialBenchmarkData":',
+            '"initialBenchmarkData":',
+        ):
             marker_idx = html.find(marker)
             if marker_idx != -1:
                 break
