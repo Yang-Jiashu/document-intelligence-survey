@@ -1,4 +1,5 @@
 let paperIndex = null;
+let selectedPaperIndex = null;
 let dynamicPaperIndex = null;
 let filteredPapers = [];
 let currentPage = 1;
@@ -92,6 +93,31 @@ function getSearchPapers() {
             ]
         };
     });
+    const arxivKeys = new Set(curated.map(paper => String(paper.arxiv || '').replace(/v\d+$/i, '').toLowerCase()).filter(Boolean));
+    const titleKeys = new Set(curated.map(paper => String(paper.title || '').trim().toLowerCase().replace(/\s+/g, ' ')).filter(Boolean));
+    const selected = (selectedPaperIndex && Array.isArray(selectedPaperIndex.papers) ? selectedPaperIndex.papers : [])
+        .filter(paper => {
+            const arxiv = String(paper.arxiv || '').replace(/v\d+$/i, '').toLowerCase();
+            const title = String(paper.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            if ((arxiv && arxivKeys.has(arxiv)) || (title && titleKeys.has(title))) return false;
+            arxivKeys.add(arxiv);
+            titleKeys.add(title);
+            return true;
+        })
+        .map(paper => {
+            const normalizedArxiv = String(paper.arxiv || '').replace(/v\d+$/i, '');
+            return {
+                ...paper,
+                id: `selected:${paper.id}`,
+                sourceType: 'curated',
+                categories: Array.isArray(paper.categories) && paper.categories.length ? paper.categories : [paper.category].filter(Boolean),
+                subcategories: Array.isArray(paper.subcategories) ? paper.subcategories : [],
+                topics: Array.isArray(paper.topics) ? paper.topics : [],
+                tags: Array.isArray(paper.tags) ? paper.tags : [],
+                bibKey: '',
+                sourceMentions: Array.isArray(curatedMentionMap[normalizedArxiv]) ? curatedMentionMap[normalizedArxiv] : []
+            };
+        });
     const dynamic = dynamicPaperIndex && Array.isArray(dynamicPaperIndex.papers)
         ? dynamicPaperIndex.papers.map(paper => ({
             ...paper,
@@ -118,7 +144,7 @@ function getSearchPapers() {
                 sourceMentions: [article]
             }))
         : [];
-    return curated.concat(dynamic, verifiedWechatArticles);
+    return curated.concat(selected, dynamic, verifiedWechatArticles);
 }
 
 function getWechatSourceMentions(paper) {
@@ -245,12 +271,14 @@ function setActiveFilter() {
 }
 
 async function loadSearchPage() {
-    const [indexResponse, dynamicResponse] = await Promise.all([
+    const [indexResponse, dynamicResponse, selectedResponse] = await Promise.all([
         fetch('data/paper_index.json'),
-        fetch('data/dynamic_papers.json').catch(() => null)
+        fetch('data/dynamic_papers.json').catch(() => null),
+        fetch('data/papers.json').catch(() => null)
     ]);
     paperIndex = await indexResponse.json();
     dynamicPaperIndex = dynamicResponse && dynamicResponse.ok ? await dynamicResponse.json() : { papers: [] };
+    selectedPaperIndex = selectedResponse && selectedResponse.ok ? await selectedResponse.json() : { papers: [] };
     await window.SemanticSearch?.load('data/semantic_index.json');
 
     const params = new URLSearchParams(window.location.search);
