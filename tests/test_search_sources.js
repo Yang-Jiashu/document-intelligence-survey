@@ -75,6 +75,57 @@ assert.strictEqual(
     true
 );
 
+vm.runInThisContext(`
+    paperIndex = {
+        papers: [{ id: 1, title: 'Existing LayoutLMv3', arxiv: '2204.08387v2', category: 'layout' }],
+        taxonomy: []
+    };
+    selectedPaperIndex = {
+        papers: [
+            { id: 5, title: 'LayoutLMv3 selected edition', arxiv: '2204.08387', category: 'layout' },
+            { id: 2, title: 'Donut: Document Understanding Transformer', arxiv: '2111.15664', category: 'vlm' }
+        ]
+    };
+    dynamicPaperIndex = { papers: [] };
+    filteredPapers = getSearchPapers();
+`);
+assert.strictEqual(vm.runInThisContext('filteredPapers.length'), 2);
+assert.strictEqual(vm.runInThisContext("filteredPapers.filter(paper => String(paper.arxiv).includes('2204.08387')).length"), 1);
+assert.strictEqual(vm.runInThisContext("filteredPapers.some(paper => paper.title === 'Donut: Document Understanding Transformer')"), true);
+assert.strictEqual(vm.runInThisContext("filteredPapers.find(paper => paper.title === 'Donut: Document Understanding Transformer').categories[0]"), 'vlm');
+
+global.searchFixtureData = {
+    paperIndex: JSON.parse(fs.readFileSync('docs/data/paper_index.json', 'utf8')),
+    selectedPaperIndex: JSON.parse(fs.readFileSync('docs/data/papers.json', 'utf8'))
+};
+vm.runInThisContext(`
+    paperIndex = searchFixtureData.paperIndex;
+    selectedPaperIndex = searchFixtureData.selectedPaperIndex;
+    dynamicPaperIndex = { papers: [] };
+    filteredPapers = getSearchPapers();
+`);
+const mergedPapers = vm.runInThisContext('filteredPapers');
+const bibliographyPapers = global.searchFixtureData.paperIndex.papers;
+const selectedPapers = global.searchFixtureData.selectedPaperIndex.papers;
+const existingArxiv = new Set(bibliographyPapers.map(paper => String(paper.arxiv || '').replace(/v\d+$/i, '').toLowerCase()).filter(Boolean));
+const existingTitles = new Set(bibliographyPapers.map(paper => String(paper.title || '').trim().toLowerCase().replace(/\s+/g, ' ')).filter(Boolean));
+const expectedMissing = selectedPapers.filter(paper => {
+    const arxiv = String(paper.arxiv || '').replace(/v\d+$/i, '').toLowerCase();
+    const title = String(paper.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    return !(arxiv && existingArxiv.has(arxiv)) && !(title && existingTitles.has(title));
+}).length;
+assert.strictEqual(mergedPapers.length, bibliographyPapers.length + expectedMissing);
+for (const selected of selectedPapers) {
+    const arxiv = String(selected.arxiv || '').replace(/v\d+$/i, '').toLowerCase();
+    const title = String(selected.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    assert.ok(mergedPapers.some(paper => {
+        const mergedArxiv = String(paper.arxiv || '').replace(/v\d+$/i, '').toLowerCase();
+        const mergedTitle = String(paper.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        return (arxiv && mergedArxiv === arxiv) || (title && mergedTitle === title);
+    }), `Selected paper is missing from search: ${selected.title}`);
+}
+delete global.searchFixtureData;
+
 const generated = JSON.parse(fs.readFileSync('docs/data/dynamic_papers.json', 'utf8'));
 // The retained source snapshot has no promised article count. Validate the
 // actual evidence rather than requiring invented entries to reach a quota.
