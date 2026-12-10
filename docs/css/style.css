@@ -129,6 +129,9 @@ body::before {
   font-weight: 700 !important;
 }
 
+.search-page .nav-toggle { display: none; }
+.search-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 .hero {
   padding: 76px 28px 70px;
   text-align: center;
@@ -1073,6 +1076,43 @@ body::before {
   .search-results-toolbar,
   .search-result-card { flex-direction: column; align-items: stretch; }
   .search-result-actions { width: 100%; }
+  .search-page .header-inner { position: relative; min-height: 64px; }
+  .search-page .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xs);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font: 600 13px/1.5 Inter, sans-serif;
+    cursor: pointer;
+  }
+  .search-page .nav-links {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 18px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+  }
+  .search-page .nav-links.is-open { display: flex; }
+  .search-page .nav-links a { display: flex; align-items: center; min-height: 44px; padding: 9px 12px; font-size: 14px; }
+  .search-page .nav-links .github-btn { justify-content: center; margin: 4px 0 0; }
+  .search-page .search-section { top: 64px; }
+  .search-page .search-box input,
+  .search-page .filter-btn,
+  .search-page .section-link-btn,
+  .search-page .paper-btn,
+  .search-page .page-btn { min-height: 44px; }
+  .search-page .page-btn { min-width: 44px; }
   .lb-header,
   .lb-row { grid-template-columns: 1fr 82px; }
 }
