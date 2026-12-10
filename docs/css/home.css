@@ -436,14 +436,14 @@ body.home {
   .home .hero-bottom > span { max-width:205px; font-size:12px; }
   .home .hero-bottom a { font-size:14px; }
   .home .hero-bottom a span { margin-left:10px; }
-  .home .atlas-stats { grid-template-columns:1fr 1fr; }
-  .home .atlas-stats > a { min-height:100px; padding:22px 18px; gap:10px; }
+  .home .atlas-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home .atlas-stats > a { min-width:0; min-height:100px; padding:22px 18px; gap:10px; }
   .home .atlas-stats > a:nth-child(2) { border-right:0; }
   .home .atlas-stats > a:nth-child(3) { padding-left:0; }
   .home .atlas-stats > a:nth-child(4) { padding-left:18px; }
   .home .atlas-stats strong { font-size:40px; }
   .home .atlas-stats span { font-size:12px; }
-  .home .atlas-stats-note > div { font-size:18px; }
+  .home .atlas-stats-note > div { min-width:0; font-size:18px; }
   .home .atlas-stats-note small { font-size:12px; }
   .home .atlas-section { padding-top:70px; }
   .home .section-title { flex-direction:column; align-items:flex-start; gap:20px; margin-bottom:26px; scroll-margin-top:95px; }
@@ -564,6 +564,14 @@ body.home {
   .home .scholar-portrait .portrait-index { margin-top:0; }
   .home .section-title-actions { flex-wrap:wrap; gap:14px; }
   .home .footer-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:360px) {
+  .home .header-inner { min-height:68px; padding-inline:16px; gap:8px; }
+  .home .logo { gap:8px; font-size:20px; }
+  .home .logo small { display:none; }
+  .home .library-mark { width:30px; height:34px; font-size:17px; }
+  .home .library-mark > span { font-size:20px; }
+  .home .nav-toggle { gap:8px; min-height:44px; padding:7px 8px; font-size:13px; }
 }
 @media (prefers-reduced-motion:reduce) {
   html:has(body.home) { scroll-behavior:auto; }
