@@ -1,12 +1,14 @@
 # Beyond OCR: A Survey of Document Intelligence
 
-**From Structured Perception to Multimodal Question Answering**
+**Preprint · 21 November 2026 · 72 pages**
 
-Authors: JiaShu Yang, Chi Zhang, Xingyu Qi, Ning Zhang, Jie Wu, Lingxu Chen, Jiani Guo
+Authors: JiaShu Yang, Chi Zhang, Ning Zhang, Xingyu Qi, Jie Wu, Lingxu Chen, Jiani Guo
 
 [Project website](https://yang-jiashu.github.io/document-intelligence-survey/) · [Paper PDF](https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf) · [Research progress](https://yang-jiashu.github.io/document-intelligence-survey/research.html)
 
-## Overview
+## Source edition
+
+The published [preprint and citation](https://yang-jiashu.github.io/document-intelligence-survey/survey.html) supersede the 10 November TeX sources in this checkout. The following overview describes the 65-page source edition, *From Structured Perception to Multimodal Question Answering*.
 
 Document intelligence connects page-content recognition with reasoning over document evidence. This survey examines how information is preserved—or lost—across layout analysis, OCR, table understanding, text-based retrieval-augmented generation, and vision-language models for document question answering.
 
@@ -43,7 +45,7 @@ bash scripts/build_paper.sh
 
 The validated PDF is written to `.build/paper/main.pdf`. The build synchronizes shared sources, compiles with pdfLaTeX/BibTeX, and checks unresolved citations and references.
 
-For the website download, install `pypdf` and run `bash scripts/build_paper.sh --download`. This also produces `.build/paper/paper.pdf` with verified links in the embedded chronology. Manuscript pull requests get a downloadable PDF preview. Pages deploys the verified build from the final branch.
+For a linked preview of the source edition, install `pypdf` and run `bash scripts/build_paper.sh --download`. This also produces `.build/paper/paper.pdf` with verified links in the embedded chronology. Manuscript pull requests get a downloadable PDF preview. The Pages download remains the separately reviewed `docs/paper.pdf`. Run `python3 scripts/check_paper_release.py` to check its citation metadata against the website.
 
 To synchronize manuscript sources without compiling:
 

@@ -22,7 +22,7 @@ bash scripts/build_paper.sh
 
 The default result is `.build/paper/main.pdf`. An absolute output directory can be passed as the first argument. The helper synchronizes the sources, compiles the report with pdfLaTeX/BibTeX, and checks for unresolved citations and references. It uses only checkout-local caches when an installed minimal TeX distribution is missing formats or maps. A normal full TeX Live installation needs no such initialization.
 
-For a publication build, use the following command sequence in a Python environment with TeX Live:
+For a preview of the 10 November 2026 source edition, use the following command sequence in a Python environment with TeX Live:
 
 ```bash
 python3 -m pip install pypdf==6.21.4
@@ -31,9 +31,7 @@ bash scripts/build_paper.sh --download
 
 This keeps the raw `main.pdf` and produces `.build/paper/paper.pdf`. The latter restores the source and checkpoint links lost when pdfLaTeX embeds the chronology. The helper reopens the serialized file, checks both atlas placements and verifies each URI at its expected position before replacing the previous download. It does not contact external websites.
 
-The **Build manuscript preview** workflow runs for manuscript pull requests and on manual dispatch. The `paper-preview` artifact is available for 14 days. The Pages workflow stages the matching download as `docs/paper.pdf` in the runner only. It never writes the generated PDF back to Git. Daily data updates reuse a cached PDF when the manuscript inputs and build tools match. A cache miss triggers a full build, and any build or verification failure stops deployment.
-
-For an offline website preview with the new paper, copy `.build/paper/paper.pdf` to `docs/paper.pdf` locally.
+The **Build manuscript preview** workflow runs for manuscript pull requests and on manual dispatch. The `paper-source-preview` artifact is available for 14 days. The artifact is separate from the published preprint.
 
 For source synchronization only:
 
@@ -41,7 +39,13 @@ For source synchronization only:
 python scripts/sync_paper_sources.py
 ```
 
-For the alternative ACL format, compile `acl_latex.tex` with XeLaTeX and BibTeX using the packages and fonts in its preamble. The report PDF is the validated download supplied for this revision.
+For the alternative ACL format, compile `acl_latex.tex` with XeLaTeX and BibTeX using the packages and fonts in its preamble.
+
+## Updating the website download
+
+The TeX sources here build the 65-page edition of 10 November. The reviewed 72-page preprint dated 21 November has a different title, author order, affiliations and text. Keep `docs/paper.pdf` intact when building these sources.
+
+To publish a reviewed revision, change `docs/paper.pdf`, the citation metadata in `docs/survey.html`, the homepage edition in `docs/index.html` and the root README together in a pull request. Run `python3 scripts/check_paper_release.py` to check the PDF title, author order and page count. Review affiliations and manuscript content separately. Pages serves the approved files after merge.
 
 ## Rebuild corrected vector figures
 
@@ -62,4 +66,4 @@ The paper directly includes both pages of the document-AI chronology: 31 percept
 
 ## Revision and download
 
-See [revision notes](REVISION_NOTES.md) for the substantive changes and primary sources used for focused factual corrections. The downloadable revised manuscript is `../docs/paper.pdf`; the project page labels the revision date and separately links the archived DOI record.
+See [revision notes](REVISION_NOTES.md) for the substantive changes and primary sources used for focused factual corrections. The project page links the current preprint and the archived DOI record.
