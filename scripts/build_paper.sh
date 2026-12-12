@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 # Build the full technical report with only checkout-local runtime state.
 set -euo pipefail
+download=false
+if [[ "${1:-}" == "--download" ]]; then
+    download=true
+    shift
+    python3 -c 'import pypdf' || { echo "Install pypdf for --download" >&2; exit 1; }
+fi
+if (( $# > 1 )); then
+    echo "Usage: bash scripts/build_paper.sh [--download] [output-directory]" >&2
+    exit 2
+fi
 paper_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 paper_output="${1:-$paper_root/.build/paper}"
 mkdir -p -- "$paper_output"
@@ -57,3 +67,8 @@ if errors:
 print('References and citations resolved; overfull boxes:', len(re.findall(r'Overfull \\[hv]box', text)))
 PY
 printf 'Built %s\n' "$paper_output/main.pdf"
+
+if [[ "$download" == true ]]; then
+    python3 "$paper_root/scripts/figures/restore_timeline_links.py" \
+        "$paper_output/main.pdf" "$paper_root/doc/figs/fig12.pdf" "$paper_output/paper.pdf"
+fi

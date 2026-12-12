@@ -74,6 +74,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: final
+          persist-credentials: false
+
+      - uses: ./.github/actions/build-paper
+
+      - name: Stage verified PDF for Pages
+        run: install -m 0644 .build/paper/paper.pdf docs/paper.pdf
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

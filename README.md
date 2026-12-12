@@ -43,6 +43,8 @@ bash scripts/build_paper.sh
 
 The validated PDF is written to `.build/paper/main.pdf`. The build synchronizes shared sources, compiles with pdfLaTeX/BibTeX, and checks unresolved citations and references.
 
+For the website download, install `pypdf` and run `bash scripts/build_paper.sh --download`. This also produces `.build/paper/paper.pdf` with verified links in the embedded chronology. Manuscript pull requests get a downloadable PDF preview. Pages deploys the verified build from the final branch.
+
 To synchronize manuscript sources without compiling:
 
 ```bash

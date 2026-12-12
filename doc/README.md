@@ -22,11 +22,18 @@ bash scripts/build_paper.sh
 
 The default result is `.build/paper/main.pdf`. An absolute output directory can be passed as the first argument. The helper synchronizes the sources, compiles the report with pdfLaTeX/BibTeX, and checks for unresolved citations and references. It uses only checkout-local caches when an installed minimal TeX distribution is missing formats or maps. A normal full TeX Live installation needs no such initialization.
 
-Restore the embedded chronology's source and checkpoint links before publishing the download (pdfLaTeX does not transfer annotations from included PDFs):
+For a publication build, use the following command sequence in a Python environment with TeX Live:
 
 ```bash
-python scripts/figures/restore_timeline_links.py .build/paper/main.pdf doc/figs/fig12.pdf docs/paper.pdf
+python3 -m pip install pypdf==6.21.4
+bash scripts/build_paper.sh --download
 ```
+
+This keeps the raw `main.pdf` and produces `.build/paper/paper.pdf`. The latter restores the source and checkpoint links lost when pdfLaTeX embeds the chronology. The helper reopens the serialized file, checks both atlas placements and verifies each URI at its expected position before replacing the previous download. It does not contact external websites.
+
+The **Build manuscript preview** workflow runs for manuscript pull requests and on manual dispatch. The `paper-preview` artifact is available for 14 days. The Pages workflow stages the matching download as `docs/paper.pdf` in the runner only. It never writes the generated PDF back to Git. Daily data updates reuse a cached PDF when the manuscript inputs and build tools match. A cache miss triggers a full build, and any build or verification failure stops deployment.
+
+For an offline website preview with the new paper, copy `.build/paper/paper.pdf` to `docs/paper.pdf` locally.
 
 For source synchronization only:
 
