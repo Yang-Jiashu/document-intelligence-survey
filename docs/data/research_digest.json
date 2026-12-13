@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-12T18:16:59Z",
+  "generatedAt": "2026-12-13T17:44:12Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
     {
-      "id": "github:opendatalab/MinerU:479321662",
-      "title": "MinerU · MinerU 4.4.5",
+      "id": "github:opendatalab/MinerU:480225660",
+      "title": "MinerU · MinerU 4.4.6",
       "kind": "release",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.5-released",
-      "published": "2026-12-12T09:01:36Z",
-      "updated": "2026-12-12T09:02:11Z",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.6-released",
+      "published": "2026-12-13T08:36:14Z",
+      "updated": "2026-12-13T08:36:36Z",
       "topics": [
         "layout",
         "ocr",
         "table"
       ],
-      "sourceFingerprint": "b2add656ca0863890a6fda746f051dc4a99e00eb75b45864f3ae6372bdf032b0",
+      "sourceFingerprint": "ebc90b79cbfb1bf08626899890e5b57458b8b0236875dd6a39e97143dfe5df2b",
       "sourceBasis": "official-release-notes",
-      "summary": "- 修复部分 Linux 和 macOS 环境下 `mineru server start` 启动失败的问题。若日志或锁文件先在 `umask 0002` 下创建了默认目录 `~/.mineru`，Doclib 现在会在保护或写入本机凭证前移除该目录的组写权限和其他用户写权限。 - 仅自动调整当前用户拥有的默认目录。显式指定 `MINERU_HOME` 或 `MINERU_CONFIG`、默认目录是符号链接，或仅通过环境变量提供凭证且没有配置文件时，保留原目录权限。凭证文件的权限检查保持不变。 --- - Fixed a `mineru server start` failure on Linux and macOS when logs or locks created the default `~/.mineru` directory under ",
+      "summary": "- **小尺寸 PDF 渲染**。默认 200 DPI 下，如果常规放大后页面长边仍不足 1600 像素，MinerU 会根据矢量内容或整页扫描图的实际分辨率，将符合条件的页面等比放大到长边 1600 像素。已达标页面的分辨率和 Flash 的解析路径保持不变。 - **Apple 芯片上的 OCR**。PP-OCRv6 文字检测在 MPS 上复用 Metal 内核，减少处理不同尺寸图片时的重复编译。macOS arm64 的 PyTorch 最低版本升至 `2.14.0`，其他平台的 Torch 扩展仍支持 `2.7.0` 起的版本。 - **升级说明**。DocVortex 依赖更新为 `>=0.8.8, =0.8.8,<0.9`. The `MINERU_PDF_MAX_UPSCALE_DPI` and `DOCVORTEX_PDF_MAX_U",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "b2add656ca0863890a6fda746f051dc4a99e00eb75b45864f3ae6372bdf032b0",
+      "summarySourceFingerprint": "ebc90b79cbfb1bf08626899890e5b57458b8b0236875dd6a39e97143dfe5df2b",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -73,27 +73,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2608.07917",
-      "title": "TongGuOCR: A Layout-Aware and Token-Augmented OCR MLLM for Chinese Historical Documents",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2608.07917",
-      "published": "2026-08-08T04:50:00Z",
-      "updated": "2026-12-09T12:10:22Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "9c7201f9a5df60155994e5e619b82faf2baebc5976ede6237e03a3a7ef4f9cd3",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Chinese historical documents preserve valuable cultural heritage, but many collections remain accessible only as scanned page images, preventing full-text retrieval, collation, and computational analysis. Optical character recognition (OCR) can bridge this gap, but accurate transcription remains challenging because historical documents often contain complex layouts, rare charac",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "9c7201f9a5df60155994e5e619b82faf2baebc5976ede6237e03a3a7ef4f9cd3",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2612.15776",
       "title": "Not All in One View: Bringing Evidence Together for Training-Free Chart and Table Question Answering",
       "kind": "paper",
@@ -131,6 +110,27 @@
       "contributions": [],
       "summaryKind": "source-excerpt",
       "summarySourceFingerprint": "409c7791768cf911a00c4621ac7d83fe36e810381da03ef6c11fc3320634865a",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2608.07917",
+      "title": "TongGuOCR: A Layout-Aware and Token-Augmented OCR MLLM for Chinese Historical Documents",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2608.07917",
+      "published": "2026-08-08T04:50:00Z",
+      "updated": "2026-12-09T12:10:22Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "9c7201f9a5df60155994e5e619b82faf2baebc5976ede6237e03a3a7ef4f9cd3",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Chinese historical documents preserve valuable cultural heritage, but many collections remain accessible only as scanned page images, preventing full-text retrieval, collation, and computational analysis. Optical character recognition (OCR) can bridge this gap, but accurate transcription remains challenging because historical documents often contain complex layouts, rare charac",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "9c7201f9a5df60155994e5e619b82faf2baebc5976ede6237e03a3a7ef4f9cd3",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -226,8 +226,8 @@
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 282,
-  "sourceLastAttempt": "2026-12-12T18:14:12Z",
+  "pendingCount": 283,
+  "sourceLastAttempt": "2026-12-13T17:43:46Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -243,7 +243,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-12",
+    "day": "2026-12-13",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
