@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-16T14:24:55Z",
+  "generatedAt": "2026-12-17T09:51:35Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -114,6 +114,27 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2608.26949",
+      "title": "A Table Is Worth 64 Tokens: Pixel-level Compression for Multi-Table Document Question Answering",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2608.26949",
+      "published": "2026-08-27T10:50:13Z",
+      "updated": "2026-12-16T10:23:28Z",
+      "topics": [
+        "docqa"
+      ],
+      "sourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Answering questions over real-world documents requires processing long inputs that interleave text with tables. Optical context compression, which represents context as images, promises to reduce token cost, but its effect on table understanding remains unclear. We study pixel-level table compression for question answering over documents with multiple tables, evaluating seven V",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2612.19987",
       "title": "DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding",
       "kind": "paper",
@@ -198,31 +219,10 @@
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2611.14758",
-      "title": "Benchmarking Multilingual Document Understanding in Vision-Language Models",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2611.14758",
-      "published": "2026-11-10T21:35:26Z",
-      "updated": "2026-12-14T17:59:34Z",
-      "topics": [
-        "docqa"
-      ],
-      "sourceFingerprint": "5e6d73255a317d90f1d67b96cdcacd8839a23a1e2809437b167fe12b22ca13e7",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Recent Vision-Language Models (VLMs) perform strongly on multimodal tasks, Document Understanding (DU) among them, but the benchmarks that measure them mostly cover English documents and narrow problems. How well current VLMs generalize across languages, tasks, styles and layouts therefore remains unclear. We introduce MDU, a multilingual DU benchmark of 23146 examples spanning",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "5e6d73255a317d90f1d67b96cdcacd8839a23a1e2809437b167fe12b22ca13e7",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
     }
   ],
-  "pendingCount": 296,
-  "sourceLastAttempt": "2026-12-16T14:24:16Z",
+  "pendingCount": 298,
+  "sourceLastAttempt": "2026-12-17T09:51:11Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -238,7 +238,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
