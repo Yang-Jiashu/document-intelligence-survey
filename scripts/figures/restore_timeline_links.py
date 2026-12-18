@@ -278,6 +278,12 @@ def restore_links(paper: Path, source_atlas: Path, output: Path, *, dry_run: boo
             with tempfile.NamedTemporaryFile(prefix=f".{output.name}.", suffix=".tmp", dir=output.parent, delete=False) as handle:
                 temporary = handle.name
                 writer.write(handle)
+            # Reopen the serialized file before publishing. A second restoration
+            # must find every expected link at its transformed position.
+            check = restore_links(Path(temporary), source_atlas, output, dry_run=True)
+            if (check["pages"] != summary["pages"] or check["added"] != 0
+                    or check["already_present"] != sum(summary["source_links"])):
+                raise ValueError(f"Serialized paper failed atlas verification: {check}")
             os.replace(temporary, output)
         finally:
             if temporary and os.path.exists(temporary):

@@ -1,0 +1,28 @@
+name: Check published paper metadata
+
+on:
+  pull_request:
+    branches: [final]
+    paths:
+      - docs/paper.pdf
+      - docs/survey.html
+      - docs/index.html
+      - scripts/check_paper_release.py
+      - .github/workflows/test-paper-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install pypdf==6.21.4
+      - run: python3 scripts/check_paper_release.py

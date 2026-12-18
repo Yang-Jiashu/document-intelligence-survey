@@ -1,0 +1,41 @@
+name: Build manuscript preview
+
+on:
+  pull_request:
+    branches: [final]
+    paths:
+      - doc/main.tex
+      - doc/main.bib
+      - doc/style.cls
+      - doc/sec/**
+      - doc/resources/**
+      - doc/figs/**
+      - sections/**
+      - figs_by_qixingyu/**/*.tex
+      - acl_latex.tex
+      - scripts/sync_paper_sources.py
+      - scripts/build_paper.sh
+      - scripts/figures/restore_timeline_links.py
+      - .github/actions/build-paper/action.yml
+      - .github/workflows/test-paper.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-paper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-source-preview
+          path: .build/paper/paper.pdf
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
