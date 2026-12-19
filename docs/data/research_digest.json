@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-18T09:37:47Z",
+  "generatedAt": "2026-12-19T09:14:17Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -29,28 +29,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.21446",
-      "title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.21446",
-      "published": "2026-12-14T04:04:02Z",
-      "updated": "2026-12-14T04:04:02Z",
-      "topics": [
-        "docqa",
-        "eval"
-      ],
-      "sourceFingerprint": "326e6fda89777c567498151f00feda2a5bccbdd5cbc5174c42d65ee90d63a1a2",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Document Visual Question Answering (DocVQA) requires multimodal large language models (MLLMs) to locate and reason over information distributed across document pages and heterogeneous visual elements, including text, tables, charts, and figures. Despite recent advances, complex DocVQA requires more than direct image interpretation: agents must identify relevant pages and region",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "326e6fda89777c567498151f00feda2a5bccbdd5cbc5174c42d65ee90d63a1a2",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2612.28747",
       "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
       "kind": "paper",
@@ -72,42 +50,43 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.22892",
-      "title": "AE3-TL: Faster and More Exact Page-Level Table Extraction with a Real-Time Detection Transformer",
+      "id": "arxiv:2608.26949",
+      "title": "A Table Is Worth 64 Tokens: Pixel-level Compression for Multi-Table Document Question Answering",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.22892",
-      "published": "2026-12-14T18:45:03Z",
-      "updated": "2026-12-14T18:45:03Z",
+      "url": "https://arxiv.org/abs/2608.26949",
+      "published": "2026-08-27T10:50:13Z",
+      "updated": "2026-12-16T10:23:28Z",
       "topics": [
-        "table"
+        "docqa"
       ],
-      "sourceFingerprint": "4504b5c108986ebddd5a0f516689de38a898506b23a67ce09e702e074c4d8d16",
+      "sourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Page-level table extraction recovers every table on a document page, together with its grid structure, cell text, caption and footer. On PubTables-v2, our re-run of the previous best model's released weights (POTATR) gets 85% of tables exactly right on pages with up to 20 cells, but only 40% on pages with more than 250 (exact match columns of Table 8, Appendix C). We present AE",
+      "summary": "Answering questions over real-world documents requires processing long inputs that interleave text with tables. Optical context compression, which represents context as images, promises to reduce token cost, but its effect on table understanding remains unclear. We study pixel-level table compression for question answering over documents with multiple tables, evaluating seven V",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "4504b5c108986ebddd5a0f516689de38a898506b23a67ce09e702e074c4d8d16",
+      "summarySourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.21852",
-      "title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
+      "id": "arxiv:2612.21446",
+      "title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.21852",
-      "published": "2026-12-14T09:46:54Z",
-      "updated": "2026-12-14T09:46:54Z",
+      "url": "https://arxiv.org/abs/2612.21446",
+      "published": "2026-12-14T04:04:02Z",
+      "updated": "2026-12-14T04:04:02Z",
       "topics": [
-        "docqa"
+        "docqa",
+        "eval"
       ],
-      "sourceFingerprint": "d64a113e2af131d248937b344eb8e647a84720183d1ae1d2110bfb6b9c6230a4",
+      "sourceFingerprint": "326e6fda89777c567498151f00feda2a5bccbdd5cbc5174c42d65ee90d63a1a2",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads",
+      "summary": "Document Visual Question Answering (DocVQA) requires multimodal large language models (MLLMs) to locate and reason over information distributed across document pages and heterogeneous visual elements, including text, tables, charts, and figures. Despite recent advances, complex DocVQA requires more than direct image interpretation: agents must identify relevant pages and region",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "d64a113e2af131d248937b344eb8e647a84720183d1ae1d2110bfb6b9c6230a4",
+      "summarySourceFingerprint": "326e6fda89777c567498151f00feda2a5bccbdd5cbc5174c42d65ee90d63a1a2",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -217,10 +196,31 @@
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2611.14758",
+      "title": "Benchmarking Multilingual Document Understanding in Vision-Language Models",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2611.14758",
+      "published": "2026-11-10T21:35:26Z",
+      "updated": "2026-12-14T17:59:34Z",
+      "topics": [
+        "docqa"
+      ],
+      "sourceFingerprint": "5e6d73255a317d90f1d67b96cdcacd8839a23a1e2809437b167fe12b22ca13e7",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Recent Vision-Language Models (VLMs) perform strongly on multimodal tasks, Document Understanding (DU) among them, but the benchmarks that measure them mostly cover English documents and narrow problems. How well current VLMs generalize across languages, tasks, styles and layouts therefore remains unclear. We introduce MDU, a multilingual DU benchmark of 23146 examples spanning",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "5e6d73255a317d90f1d67b96cdcacd8839a23a1e2809437b167fe12b22ca13e7",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
     }
   ],
   "pendingCount": 303,
-  "sourceLastAttempt": "2026-12-18T09:37:22Z",
+  "sourceLastAttempt": "2026-12-19T09:13:51Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -236,7 +236,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-18",
+    "day": "2026-12-19",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
