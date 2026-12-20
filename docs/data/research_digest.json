@@ -1,10 +1,31 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-19T09:14:17Z",
+  "generatedAt": "2026-12-20T09:23:55Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
+    {
+      "id": "arxiv:2612.28747",
+      "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.28747",
+      "published": "2026-12-17T14:13:14Z",
+      "updated": "2026-12-17T14:13:14Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Local post-hoc explanations are widely used to interpret deep document classifiers, yet their reliability depends on design choices rarely examined jointly. We present a controlled empirical study of LIME on RVL-CDIP using a ResNet-50 classifier, investigating segmentation, masking baseline, distance function, kernel width, model output, and perturbation budget. We evaluate exp",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
     {
       "id": "github:docling-project/docling:484820298",
       "title": "docling · v2.159.1",
@@ -23,27 +44,6 @@
       "contributions": [],
       "summaryKind": "source-excerpt",
       "summarySourceFingerprint": "5e899c877d9ecde36cfe7118bc921581aafb641015db7472e4688861dcaae1d0",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.28747",
-      "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.28747",
-      "published": "2026-12-17T14:13:14Z",
-      "updated": "2026-12-17T14:13:14Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Local post-hoc explanations are widely used to interpret deep document classifiers, yet their reliability depends on design choices rarely examined jointly. We present a controlled empirical study of LIME on RVL-CDIP using a ResNet-50 classifier, investigating segmentation, masking baseline, distance function, kernel width, model output, and perturbation budget. We evaluate exp",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -156,48 +156,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.23342",
-      "title": "Count Bytes, Not Vectors: At Equal Storage, Many Low-Bit Vectors Beat Few Full-Precision Ones",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.23342",
-      "published": "2026-12-14T21:25:07Z",
-      "updated": "2026-12-14T21:25:07Z",
-      "topics": [
-        "docrag"
-      ],
-      "sourceFingerprint": "bffc4e84f74cc1ad3f1822d8ad4fb4b8ab98cc7eeb90c3d9aa628c1b9da4b42f",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Late-interaction retrievers such as ColPali store about a thousand vectors per page, totalling 258 KB in bf16. A page's size in bits is its number of vectors x dimensions per vector x bits per dimension, so a compressor can reduce any of the three. With the dimensions fixed by the retriever, most compressors either keep fewer vectors or store every vector in fewer bits, and are",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "bffc4e84f74cc1ad3f1822d8ad4fb4b8ab98cc7eeb90c3d9aa628c1b9da4b42f",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.24110",
-      "title": "Modular OCR Using Web Scraping Data",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.24110",
-      "published": "2026-12-15T09:45:37Z",
-      "updated": "2026-12-15T09:45:37Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "3ce4958b6fbe1cf51b9383f312b0a442b184eba15753b00377a68cfbdbc7e652",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "This paper explores the effectiveness of traditional (modular) Optical Character Recognition (OCR) pipelines compared to Large Vision Language Models (LVLMs), particularly in terms of robustness, accuracy, and resource efficiency. We propose leveraging web-generated datasets to train OCR systems, highlighting the rich diversity of layouts, styles, and linguistic variations offe",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "3ce4958b6fbe1cf51b9383f312b0a442b184eba15753b00377a68cfbdbc7e652",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2611.14758",
       "title": "Benchmarking Multilingual Document Understanding in Vision-Language Models",
       "kind": "paper",
@@ -217,10 +175,53 @@
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.08174",
+      "title": "CoFE: Advancing Visual Document Understanding with Coarse-plus-Fine Encoding in Multimodal Large Language Models",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.08174",
+      "published": "2026-12-04T08:43:45Z",
+      "updated": "2026-12-17T15:38:51Z",
+      "topics": [
+        "docqa",
+        "ocr"
+      ],
+      "sourceFingerprint": "19510e9c9198ef1a66bd89962a37c4563568536d5770e8448b74bec90ac83301",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "This paper studies visual document understanding (VDU), in which a multimodal large language model (MLLM) performs reading comprehension directly on scanned documents without preceding OCR-based parsing. We disclose a conflict in prevalent visual encoders: \\textbf{non-native-resolution encoding} compacts the visual context by sacrificing image definition, whereas \\textbf{native",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "19510e9c9198ef1a66bd89962a37c4563568536d5770e8448b74bec90ac83301",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.23342",
+      "title": "Count Bytes, Not Vectors: At Equal Storage, Many Low-Bit Vectors Beat Few Full-Precision Ones",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.23342",
+      "published": "2026-12-14T21:25:07Z",
+      "updated": "2026-12-14T21:25:07Z",
+      "topics": [
+        "docrag"
+      ],
+      "sourceFingerprint": "bffc4e84f74cc1ad3f1822d8ad4fb4b8ab98cc7eeb90c3d9aa628c1b9da4b42f",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Late-interaction retrievers such as ColPali store about a thousand vectors per page, totalling 258 KB in bf16. A page's size in bits is its number of vectors x dimensions per vector x bits per dimension, so a compressor can reduce any of the three. With the dimensions fixed by the retriever, most compressors either keep fewer vectors or store every vector in fewer bits, and are",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "bffc4e84f74cc1ad3f1822d8ad4fb4b8ab98cc7eeb90c3d9aa628c1b9da4b42f",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
     }
   ],
   "pendingCount": 303,
-  "sourceLastAttempt": "2026-12-19T09:13:51Z",
+  "sourceLastAttempt": "2026-12-20T09:23:31Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -236,7 +237,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-19",
+    "day": "2026-12-20",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
