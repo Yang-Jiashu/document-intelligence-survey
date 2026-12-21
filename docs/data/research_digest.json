@@ -1,26 +1,27 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-20T09:23:55Z",
+  "generatedAt": "2026-12-21T10:35:48Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
     {
-      "id": "arxiv:2612.28747",
-      "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
+      "id": "arxiv:2511.18434",
+      "title": "DocPTBench: Benchmarking End-to-End Photographed Document Parsing and Translation",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.28747",
-      "published": "2026-12-17T14:13:14Z",
-      "updated": "2026-12-17T14:13:14Z",
+      "url": "https://arxiv.org/abs/2511.18434",
+      "published": "2025-11-23T13:02:11Z",
+      "updated": "2026-12-18T07:20:16Z",
       "topics": [
+        "eval",
         "ocr"
       ],
-      "sourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "sourceFingerprint": "870d732ef7bdd032d720880b6ff24e49c6a3507f6d23b66fa5098660b817ddcd",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Local post-hoc explanations are widely used to interpret deep document classifiers, yet their reliability depends on design choices rarely examined jointly. We present a controlled empirical study of LIME on RVL-CDIP using a ResNet-50 classifier, investigating segmentation, masking baseline, distance function, kernel width, model output, and perturbation budget. We evaluate exp",
+      "summary": "The advent of Multimodal Large Language Models (MLLMs) has unlocked the potential for end-to-end document parsing and translation. However, prevailing benchmarks such as OmniDocBench and DITrans are dominated by pristine scanned or digital-born documents. They do not adequately represent the intricate challenges of real-world capture conditions, such as geometric distortions an",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "summarySourceFingerprint": "870d732ef7bdd032d720880b6ff24e49c6a3507f6d23b66fa5098660b817ddcd",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -93,69 +94,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.28429",
-      "title": "Label-Free Adaptation of Indic Printed OCR",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.28429",
-      "published": "2026-12-17T11:27:53Z",
-      "updated": "2026-12-17T11:27:53Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "c7cf73947fc2bfe75c0c492ca96c6ba6e391efa7c321ea0780a6d62d0b080dfd",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Optical Character Recognition (OCR) for Indic scripts faces severe performance drops when models are deployed in domains with unseen fonts, degraded print quality, or complex background common in historical and low-resource archives. Annotating new data for each domain is costly and often impractical. We present a label-free adaptation framework for Indic printed OCR requiring ",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "c7cf73947fc2bfe75c0c492ca96c6ba6e391efa7c321ea0780a6d62d0b080dfd",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.29271",
-      "title": "Ouija? Ouija? Ouija?: Reducing repetition and hallucination errors in archival OCR",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.29271",
-      "published": "2026-12-17T17:58:14Z",
-      "updated": "2026-12-17T17:58:14Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "41eb4fdfd8ca2b977972ce6d91e1626b1b6bb40c0870cd552f6134afb58fce9d",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Vision Language Models (VLMs) have made significant advances in OCR, however, they can suffer from catastrophic repetition loops and 'hallucination' or 'confabulation'. Using \"The Spiritualist\", a 19th-century newspaper on the paranormal, we run a 20-resample grid search over 3 models, 7 DPIs, and 5 temperatures, producing 2.9 million OCR reads. We find that mean error is drive",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "41eb4fdfd8ca2b977972ce6d91e1626b1b6bb40c0870cd552f6134afb58fce9d",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.27669",
-      "title": "Zero-Shot Document Image Quality Assessment from a Vision-Language Model's Internal States",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.27669",
-      "published": "2026-12-17T00:10:25Z",
-      "updated": "2026-12-17T00:10:25Z",
-      "topics": [
-        "ocr"
-      ],
-      "sourceFingerprint": "5bf9ddf675cb518eedd72a41b5014080ab45de9229dfb33b4c17466b49a6c554",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Document Image Quality Assessment (DIQA) estimates how readable a captured document page is. Existing methods score the image itself, with handcrafted features from the pixels, a quality regressor trained on labels, or a vision-language model (VLM) prompted to rate the image. Instead of scoring the image, we ask the model to read the page and judge the reliability of that trans",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "5bf9ddf675cb518eedd72a41b5014080ab45de9229dfb33b4c17466b49a6c554",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2611.14758",
       "title": "Benchmarking Multilingual Document Understanding in Vision-Language Models",
       "kind": "paper",
@@ -199,6 +137,69 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.28747",
+      "title": "When Segmentation Shapes Explanation: A Preliminary Study of LIME Reliability in Administrative Document Image Classification",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.28747",
+      "published": "2026-12-17T14:13:14Z",
+      "updated": "2026-12-17T14:13:14Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Local post-hoc explanations are widely used to interpret deep document classifiers, yet their reliability depends on design choices rarely examined jointly. We present a controlled empirical study of LIME on RVL-CDIP using a ResNet-50 classifier, investigating segmentation, masking baseline, distance function, kernel width, model output, and perturbation budget. We evaluate exp",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "7d4e391aa69ea373393e34863aebe0d8d6540ce1fe5c933ed8e1ee6b1071c3d0",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.28429",
+      "title": "Label-Free Adaptation of Indic Printed OCR",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.28429",
+      "published": "2026-12-17T11:27:53Z",
+      "updated": "2026-12-17T11:27:53Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "c7cf73947fc2bfe75c0c492ca96c6ba6e391efa7c321ea0780a6d62d0b080dfd",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Optical Character Recognition (OCR) for Indic scripts faces severe performance drops when models are deployed in domains with unseen fonts, degraded print quality, or complex background common in historical and low-resource archives. Annotating new data for each domain is costly and often impractical. We present a label-free adaptation framework for Indic printed OCR requiring ",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "c7cf73947fc2bfe75c0c492ca96c6ba6e391efa7c321ea0780a6d62d0b080dfd",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.29271",
+      "title": "Ouija? Ouija? Ouija?: Reducing repetition and hallucination errors in archival OCR",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.29271",
+      "published": "2026-12-17T17:58:14Z",
+      "updated": "2026-12-17T17:58:14Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "41eb4fdfd8ca2b977972ce6d91e1626b1b6bb40c0870cd552f6134afb58fce9d",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Vision Language Models (VLMs) have made significant advances in OCR, however, they can suffer from catastrophic repetition loops and 'hallucination' or 'confabulation'. Using \"The Spiritualist\", a 19th-century newspaper on the paranormal, we run a 20-resample grid search over 3 models, 7 DPIs, and 5 temperatures, producing 2.9 million OCR reads. We find that mean error is drive",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "41eb4fdfd8ca2b977972ce6d91e1626b1b6bb40c0870cd552f6134afb58fce9d",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2612.23342",
       "title": "Count Bytes, Not Vectors: At Equal Storage, Many Low-Bit Vectors Beat Few Full-Precision Ones",
       "kind": "paper",
@@ -220,8 +221,8 @@
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 303,
-  "sourceLastAttempt": "2026-12-20T09:23:31Z",
+  "pendingCount": 305,
+  "sourceLastAttempt": "2026-12-21T10:35:25Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -237,7 +238,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-20",
+    "day": "2026-12-21",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
