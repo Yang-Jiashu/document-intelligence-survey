@@ -1,0 +1,57 @@
+% Standalone drawing body, also included by main.tex. Length unit: cm.
+\definecolor{navyQA}{HTML}{15374D}
+\definecolor{tealQA}{HTML}{006D69}
+\definecolor{goldQA}{HTML}{91411B}
+\definecolor{blueQA}{HTML}{275587}
+\definecolor{grayQA}{HTML}{485E6B}
+\definecolor{lineQA}{HTML}{76919F}
+\begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,outer sep=0pt,
+  every node/.style={font=\sffamily\small,text=navyQA},
+  txt/.style={anchor=west,font=\sffamily\small},
+  heading/.style={anchor=west,font=\sffamily\bfseries\small},
+  eg/.style={font=\sffamily\footnotesize,text=grayQA},
+  wire/.style={draw=lineQA,line width=.65pt},
+  icon/.style={line width=.95pt,line cap=round,line join=round}]
+% Mechanisms are composable. The lower branches are independent checks.
+\foreach \x/\col/\name/\one/\two/\three in {
+0/blueQA/Represent/{Text and coordinates}/{Page images and crops}/{Structured cells},
+5.35/tealQA/Retrieve/{Passages and sections}/{Pages and regions}/{Iterative search},
+10.7/goldQA/Reason/{Question decomposition}/{Table operations}/{Executable programs}}{
+\begin{scope}[shift={(\x,0)}]
+\fill[\col!6!white] (0,0) rectangle (5.05,2.00);
+\fill[\col] (0,1.94) rectangle (5.05,2.00);
+\node[heading,text=\col] at (1.02,1.54) {\name};
+\draw[\col!60!white,line width=.65pt] (.66,1.05) -- (.66,.32);
+\foreach \y/\labeltext in {1.05/\one,.68/\two,.31/\three}{
+  \draw[\col!60!white,line width=.65pt] (.66,\y) -- (.88,\y);
+  \node[txt] at (1.02,\y) {\labeltext};
+}
+\draw[wire] (2.525,0) -- (2.525,-.29);
+\end{scope}}
+\begin{scope}[icon,draw=blueQA]
+\draw (.43,1.33) rectangle (.81,1.77);
+\draw (.5,1.67)--(.74,1.67) (.5,1.57)--(.74,1.57) (.5,1.47)--(.65,1.47);
+\end{scope}
+\begin{scope}[icon,draw=tealQA]
+\draw (5.92,1.6) circle (.15) (6.03,1.49)--(6.18,1.34);
+\end{scope}
+\begin{scope}[icon,draw=goldQA]
+\draw (11.11,1.75) rectangle (11.56,1.35);
+\draw (11.11,1.60)--(11.56,1.60) (11.29,1.60)--(11.29,1.35);
+\end{scope}
+\fill[navyQA] (0,-.29) rectangle (15.75,-.97);
+\node[text=white,font=\sffamily\small] at (7.875,-.63)
+{\textbf{Response}\qquad Answer and claims\quad\textbar\quad Cited locations\quad\textbar\quad Operations and inputs, when available};
+\foreach \x/\name/\question/\example in {
+1.95/{Answer correctness}/{Is the result right?}/{DocVQA},
+5.90/{Localization}/{Is the location right?}/{MP-DocVQA, DAB},
+9.85/{Source support}/{Is each claim justified?}/{MiRAGE},
+13.80/{Computation}/{Is the operation valid?}/{FinQA}}{
+\draw[wire] (\x,-.97) -- (\x,-1.23);
+\fill[navyQA] (\x,-1.23) circle (.045);
+\node[font=\sffamily\bfseries\small] at (\x,-1.54) {\name};
+\node at (\x,-1.94) {\question};
+\node[eg] at (\x,-2.36) {\example};}
+\foreach \x in {3.925,7.875,11.825} {\draw[draw=lineQA!55,line width=.45pt] (\x,-1.39) -- (\x,-2.51);}
+\draw[wire] (0,-2.71) -- (15.75,-2.71);
+\end{tikzpicture}
