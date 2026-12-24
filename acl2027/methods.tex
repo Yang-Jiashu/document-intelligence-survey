@@ -1,45 +1,48 @@
-% Comparisons refer to the specific settings cited in Section 3 and Appendix A.
+% Each row is one documented setting. See Appendix A and capabilities.csv.
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.07}
-\newcommand{\band}[2]{\multicolumn{5}{@{}l}{\textcolor{#1}{\bfseries #2}}\\}
-\newcommand{\audit}[2]{\makebox[1.45em][l]{\textcolor{ink}{\bfseries #1}}#2}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\band}[2]{\multicolumn{7}{@{}l}{\textcolor{#1}{\bfseries #2}}\\}
+\newcommand{\outrec}{\textcolor{jade}{\textbf{D}}}
+\newcommand{\logrec}{\textcolor{clay}{\textbf{I}}}
+\newcommand{\unspec}{\textcolor{black!70}{NR}}
+\newcommand{\na}{\textcolor{black!65}{--}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccl@{}}
 \toprule
-\textbf{System} & \textbf{Action or setting} & \textbf{Unit} & \textbf{Observable record} & \textbf{Example check}\\
+\textbf{System} & \textbf{Source unit} & \textbf{A} & \textbf{L} & \textbf{S} & \textbf{C} & \textbf{Record or condition for inspection}\\
 \midrule
-\band{steel}{Represent \enspace / \enspace What survives conversion?}
-DocLLM & Encode layout & OCR token & Answer text & \audit{S}{Is the year linked to the cell?}\\
-mPLUG-DocOwl2 & Compress & Page & Page-linked explanation & \audit{L}{Which row supplied the value?}\\
-DeepSeek-OCR & Decode & Block & Text, optional boxes & \audit{A}{Was 104 read correctly?}\\
-MinerU2.5 & Detect, read & Element & Layout and parsed text & \audit{S}{Does the note apply here?}\\
+\band{steel}{Page representation}
+DocLLM & OCR token & \outrec & \unspec & \unspec & \unspec & Input boxes do not identify the selected source.\\
+mPLUG-DocOwl2 & Page & \outrec & \outrec & \outrec & \unspec & Explanation names the page when requested.\\
+DeepSeek-OCR & Block & \na & \outrec & \na & \na & Layout prompt returns text with coordinates.\\
+MinerU2.5 & Element & \na & \outrec & \na & \na & Parsed content retains the layout boxes.\\
 \midrule
-\band{jade}{Retrieve \enspace / \enspace Which sources reach the reader?}
-ColPali & Match patches & Page & Page ranking & \audit{L}{Did both pages qualify?}\\
-PULSAR & Rerank & Page & Shortlist and ranking & \audit{L}{Was one lost in the first pass?}\\
-VisRAG & Retrieve, read & Page & Images and answer & \audit{S}{Which image backs the claim?}\\
-RegionRAG & Group patches & Region & Selected crops & \audit{S}{Is the unit outside the crop?}\\
-DocLens & Navigate, zoom & Page, block & Views and rationales & \audit{L}{Was the note inspected?}\\
-DocPilot & Choose tools & Page, region & Tool calls and results & \audit{S}{Did a call add a missing fact?}\\
-RouteDRAG & Route, stop & Context & Routing decisions & \audit{L}{Was the target page reached?}\\
+\band{jade}{Retrieval and adaptive reading}
+ColPali & Page & \na & \outrec & \na & \na & Ranked page identifiers in retrieval mode.\\
+PULSAR & Page & \outrec & \logrec & \unspec & \unspec & Log both retrieval passes in the full pipeline.\\
+VisRAG & Page & \outrec & \logrec & \unspec & \unspec & Retain the images supplied to the reader.\\
+RegionRAG & Region & \outrec & \logrec & \unspec & \unspec & Map selected crops back to page coordinates.\\
+DocLens & Page, block & \outrec & \logrec & \logrec & \unspec & Candidate rationales include page references.\\
+DocPilot & Page, region & \outrec & \logrec & \unspec & \logrec & Keep tool calls and Python when invoked.\\
+RouteDRAG & Chunk, entity & \outrec & \logrec & \unspec & \unspec & Agent tools retain references to source objects.\\
 \midrule
-\band{clay}{Reason \enspace / \enspace Can the derivation be replayed?}
-OpenTab & Retrieve, query & Table & SQL and results & \audit{L}{Was the right table selected?}\\
-TableRAG & Read, query & Text, table & Passages, optional SQL & \audit{S}{Does a note override the row?}\\
-TinyChart & Execute code & Chart & Python and result & \audit{C}{Does the code compute a rate?}\\
-PoTable & Plan, execute & Table & Plans and Python results & \audit{C}{Were the operands reversed?}\\
-TaPERA & Decompose & Subquestion & Subtasks and outputs & \audit{S}{Is each clause justified?}\\
+\band{clay}{Reasoning with tables and charts}
+OpenTab & Table & \outrec & \logrec & \unspec & \logrec & Save selected tables and SQLite queries.\\
+TableRAG & Text, table & \outrec & \logrec & \unspec & \logrec & SQL is conditional on finding a schema.\\
+TinyChart & Chart & \outrec & \unspec & \unspec & \logrec & Program mode exposes Python before execution.\\
+PoTable & Table rows & \outrec & \logrec & \unspec & \logrec & Inspect stage programs and table states.\\
+TaPERA & Table & \outrec & \logrec & \unspec & \logrec & Subquestions have separate Python results.\\
 \midrule
-\band{iris}{Verify citations \enspace / \enspace What can a reader locate in the submitted response?}
-GPT-5.4 & CiteVQA & Page, box & Answer and boxes & \audit{L}{Are all crucial pages present?}\\
-Gemini-3.1-Pro-Preview & CiteVQA & Page, box & Answer and boxes & \audit{L}{Does the box cover the row?}\\
-Qwen3-VL-32B & DAB, zero-shot & Box & Answer and boxes & \audit{A}{Is the unit of change correct?}\\
-VISA-7B & DAB, attribution & Box & Answer and boxes & \audit{L}{Are distractors included?}\\
-MAPPET-8B & DAB, attribution & Box & Answer and boxes & \audit{S}{Are all operands recoverable?}\\
+\band{iris}{Grounded answers under specified evaluation protocols}
+GPT-5.4 & Element box & \outrec & \outrec & \outrec & \unspec & CiteVQA requests inline evidence references.\\
+Gemini-3.1-Pro-Preview & Element box & \outrec & \outrec & \outrec & \unspec & CiteVQA treats a note as a separate element.\\
+Qwen3-VL-32B & Region box & \outrec & \outrec & \outrec & \unspec & DAB requests a box after each sentence.\\
+VISA-7B & Region box & \outrec & \outrec & Set & \unspec & DAB scores the set of boxes for the answer.\\
+MAPPET-8B & Region box & \outrec & \outrec & Set & \unspec & DAB scores the set of boxes for the answer.\\
 \bottomrule
 \end{tabular*}
-\caption{Records and verification targets for 21 systems. The letters mark example checks on answers (A), locations (L), claim support (S), and computations (C). Intermediate records may require logging. A retrieved image alone is not an answer citation. The last group uses CiteVQA or DocAttriBench (DAB) prompts. Appendix~\ref{app:selection} maps rows to sources.}
+\caption{Verification capabilities in 21 settings. A = answer, L = source location, S = claim-to-source link for checking support, C = executable computation. \outrec{} denotes a direct output, \logrec{} an intermediate record requiring access, Set an answer-level collection, NR undocumented in this setting, and -- outside the task. Codes describe what can be inspected. They do not certify correctness. Appendix~\ref{app:selection} gives coding rules and sources.}
 \label{tab:systems}
 \end{table*}

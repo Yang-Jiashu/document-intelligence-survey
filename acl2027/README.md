@@ -1,13 +1,13 @@
 # Beyond Correct Answers
 ### A Survey of Evidence Grounding and Evaluation in Multimodal Document Question Answering
 
-[Read the paper](main.pdf) · [Taxonomy](figure.pdf) · [Score inputs](scores.csv) · [Localization inputs](localization.csv) · [Protocol sources](protocols.csv)
+[Review PDF](main.pdf) · [Taxonomy](figure.pdf) · [Capability matrix and sources](capabilities.csv) · [Protocol sources](protocols.csv) · [Reference mapping](selection.csv)
 
-The review draft has eight pages through the conclusion and limitations. References start on page 9. The three appendices cover source selection, quantitative sensitivity checks, and proposed tests of reliance on evidence.
+The main text, conclusion and limitations occupy eight pages. References start on page 9. Appendix A compares related work and explains selection and coding. Appendix B reports quantitative sensitivity checks. Appendix C derives the coverage rules and proposes tests of reliance on evidence.
 
-## Build and verify
+## Build and reproduce
 
-Run these commands from this directory using TeX Live and Python 3.
+Run from this directory with TeX Live and Python 3.9+.
 
 ```sh
 latexmk -pdf -halt-on-error main.tex
@@ -16,20 +16,26 @@ python3 check_examples.py
 python3 compare_rankings.py
 ```
 
-For Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The full-width comparison table lives in `methods.tex`. The paper and the standalone figure share `taxonomy.tex`. The extra tables and the decision diagram are in `appendix.tex`. The ACL style and bibliography style are copies of the repository templates.
+On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The paper and standalone figure share `taxonomy.tex`. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
 
-## What the tables measure
+## Evidence and protocols
 
-- Table 1 covers 21 systems. Its final column names an audit question for each example. Appendix A identifies source studies and distinguishes logged intermediate records from citations in the answer.
-- Table 2 compares eleven selected rules. [Protocol sources](protocols.csv) gives a location and a proposed diagnostic for each.
-- Table 3 and Figure 3 use constructed regions. [Arithmetic checks](check_examples.py) verifies the examples, the general acceptance conditions, and the answer-threshold counterexample.
-- Table 4 compares the published page recall, box recall and box F1 columns in [CiteVQA v2, Table 12](https://arxiv.org/pdf/2605.12882v2#page=22). We retain the reported per-question F1 average. Precision may credit auxiliary regions. The script also compares identical sets of pairs untied on all three measures.
-- Tables 5 to 8 reuse the answer and joint columns in [CiteVQA v2, Table 2](https://arxiv.org/pdf/2605.12882v2#page=7) and [DocAttriBench, Table 5](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00662.pdf#page=12). Candidate groups follow the headings printed in Table 5 of the latter. The 15 zero-shot rows exclude VISA-7B and the three MAPPET variants.
-- [Ranking analysis](compare_rankings.py) compares distinct models within a setting and drops ties in either score at the reported precision. The five-point filter applies only to answer differences. CiteVQA Overall is separate from the three scenarios. DAB counts a pair once per eligible subset. These are descriptive comparisons of published metrics. They cannot isolate the effect of adding an evidence test when the answer metric is also thresholded.
-- Selection loss is the best joint score minus the joint score of the answer winner in that same subset and pool. The seven losses have equal weight. The script recomputes all 15 leave-one-out cases and both possible losses in the one answer tie. There are no new model evaluations.
+- Table 1 codes 21 specific settings. A denotes the answer, L a location, S a link for checking support, and C an executable computation. D is a direct output and I an intermediate record. Set denotes a whole-answer box collection, NR an undocumented record and -- a check outside the task. [The source ledger](capabilities.csv) records the cited key, URL, locator and qualification behind each row. The codes describe access to a record. They do not certify correct content or universal model support.
+- Table 2 compares eleven selected rules. [Protocol sources](protocols.csv) gives a source location and a possible diagnostic for each.
+- Table 3 and Figure 3 use constructed regions. [Arithmetic checks](check_examples.py) verifies the examples, the general acceptance conditions and the answer-threshold counterexample. The paired edits in Appendix C remain proposals.
 
-## Bibliography and scope
+## Published scores and model choice
 
-The 90 cited entries include 86 retained from the earlier 88-work draft, including all [47 selections from the longer report](selected-works.csv). The revision adds SMuDGE, Wallat et al. on citation faithfulness, MultAttnAttrib, and VELD-QA. It removes the separate Donut and Qwen2.5-VL background citations. BibTeX keys can reflect a preprint year or a former title. This is a narrative review. Counts do not estimate how frequent any method or error is.
+[Reanalysis code](compare_rankings.py) reads [localization.csv](localization.csv) and [scores.csv](scores.csv) without network access or new inference. It uses printed decimal scores and checks the main results with assertions.
+
+- Table 4 compares page recall, box recall, box precision and box F1 in [CiteVQA v2, Table 12](https://arxiv.org/pdf/2605.12882v2#page=22). It uses the same unordered pairs untied on all four metrics in each setting. The published F1 averages are retained. The code also reports comparisons with pairwise tie removal.
+- Tables 5, 6 and 8–12 use answer and joint columns from [CiteVQA v2, Table 2](https://arxiv.org/pdf/2605.12882v2#page=7) and [DocAttriBench, Table 5](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00662.pdf#page=12). CiteVQA Overall is separate from its three scenarios. DAB pairs count once per eligible subset. A strict reversal requires opposite orderings with neither score tied. The five-point filter applies to the answer gap only.
+- Selection loss is the best joint score minus the joint score of the answer winner in the same pool and subset. Means weight the seven DAB subsets equally. A joint co-winner incurs zero loss. The 15 zero-shot rows follow DAB Table 5 headings. The script adds VISA-7B and each MAPPET variant individually and repeats selection after removing each zero-shot model in turn.
+- For near-ties, the eligible set includes all systems at most the indicated number of answer points from first. Table 6 averages the smallest and the largest eligible losses separately. These are bounds over possible selections, without a sampling or tie-breaking distribution.
+- Table 12 selects one fixed model per criterion on six subsets and reports the signed joint-score difference on the seventh. The holdout affects selection only. Both picks remain unchanged across folds. All differences use unrounded means before display rounding.
+
+## Review scope
+
+Table 7 contrasts the focus of four earlier surveys and two studies on ranking or selection with this narrative review. [The citation map](selection.csv) links the 90 references to their first cited section and the original bibliography. Of 423 source keys, 72 match by key and another four by title after retaining only lowercase ASCII letters and digits. The remaining 14 cited entries are additions. Two original pairs share normalized titles. A key match can preserve an updated title. The ledger records both titles and does not imply systematic screening of every source. All [47 selections from the earlier report](selected-works.csv) remain cited.
 
 This directory is independent of the full report's synchronization script. The repository and this editorial README are not anonymous submission materials.

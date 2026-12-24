@@ -16,7 +16,7 @@ for h, e, dab, saa in [(2,0,True,False), (2,1,False,False),
     print(h, e, f1, recall, dab, saa)
 print("All constructed cases pass. No model or official scorer was run.")
 
-# Appendix A.3 and Figure 3. Check every possible hit count and
+# Appendix C.1 and Figure 3. Check every possible hit count and
 # distractor count in [0,20] for 1--20 disjoint reference regions.
 for g in range(1,21):
     for h in range(g+1):
