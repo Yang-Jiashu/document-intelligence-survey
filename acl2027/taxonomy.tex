@@ -1,57 +1,55 @@
-% Standalone drawing body, also included by main.tex. Length unit: cm.
-\definecolor{navyQA}{HTML}{15374D}
-\definecolor{tealQA}{HTML}{006D69}
-\definecolor{goldQA}{HTML}{91411B}
-\definecolor{blueQA}{HTML}{275587}
-\definecolor{grayQA}{HTML}{485E6B}
-\definecolor{lineQA}{HTML}{76919F}
+% Full-width vector taxonomy, shared by main.tex and figure.tex.
+\definecolor{rootink}{HTML}{183348}
+\definecolor{steel}{HTML}{245B94}
+\definecolor{jade}{HTML}{006C65}
+\definecolor{clay}{HTML}{974616}
+\definecolor{iris}{HTML}{62458C}
 \begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,outer sep=0pt,
-  every node/.style={font=\sffamily\small,text=navyQA},
-  txt/.style={anchor=west,font=\sffamily\small},
-  heading/.style={anchor=west,font=\sffamily\bfseries\small},
-  eg/.style={font=\sffamily\footnotesize,text=grayQA},
-  wire/.style={draw=lineQA,line width=.65pt},
-  icon/.style={line width=.95pt,line cap=round,line join=round}]
-% Mechanisms are composable. The lower branches are independent checks.
-\foreach \x/\col/\name/\one/\two/\three in {
-0/blueQA/Represent/{Text and coordinates}/{Page images and crops}/{Structured cells},
-5.35/tealQA/Retrieve/{Passages and sections}/{Pages and regions}/{Iterative search},
-10.7/goldQA/Reason/{Question decomposition}/{Table operations}/{Executable programs}}{
-\begin{scope}[shift={(\x,0)}]
-\fill[\col!6!white] (0,0) rectangle (5.05,2.00);
-\fill[\col] (0,1.94) rectangle (5.05,2.00);
-\node[heading,text=\col] at (1.02,1.54) {\name};
-\draw[\col!60!white,line width=.65pt] (.66,1.05) -- (.66,.32);
-\foreach \y/\labeltext in {1.05/\one,.68/\two,.31/\three}{
-  \draw[\col!60!white,line width=.65pt] (.66,\y) -- (.88,\y);
-  \node[txt] at (1.02,\y) {\labeltext};
-}
-\draw[wire] (2.525,0) -- (2.525,-.29);
-\end{scope}}
-\begin{scope}[icon,draw=blueQA]
-\draw (.43,1.33) rectangle (.81,1.77);
-\draw (.5,1.67)--(.74,1.67) (.5,1.57)--(.74,1.57) (.5,1.47)--(.65,1.47);
-\end{scope}
-\begin{scope}[icon,draw=tealQA]
-\draw (5.92,1.6) circle (.15) (6.03,1.49)--(6.18,1.34);
-\end{scope}
-\begin{scope}[icon,draw=goldQA]
-\draw (11.11,1.75) rectangle (11.56,1.35);
-\draw (11.11,1.60)--(11.56,1.60) (11.29,1.60)--(11.29,1.35);
-\end{scope}
-\fill[navyQA] (0,-.29) rectangle (15.75,-.97);
-\node[text=white,font=\sffamily\small] at (7.875,-.63)
-{\textbf{Response}\qquad Answer and claims\quad\textbar\quad Cited locations\quad\textbar\quad Operations and inputs, when available};
-\foreach \x/\name/\question/\example in {
-1.95/{Answer correctness}/{Is the result right?}/{DocVQA},
-5.90/{Localization}/{Is the location right?}/{MP-DocVQA, DAB},
-9.85/{Source support}/{Is each claim justified?}/{MiRAGE},
-13.80/{Computation}/{Is the operation valid?}/{FinQA}}{
-\draw[wire] (\x,-.97) -- (\x,-1.23);
-\fill[navyQA] (\x,-1.23) circle (.045);
-\node[font=\sffamily\bfseries\small] at (\x,-1.54) {\name};
-\node at (\x,-1.94) {\question};
-\node[eg] at (\x,-2.36) {\example};}
-\foreach \x in {3.925,7.875,11.825} {\draw[draw=lineQA!55,line width=.45pt] (\x,-1.39) -- (\x,-2.51);}
-\draw[wire] (0,-2.71) -- (15.75,-2.71);
+  every node/.style={text=rootink,font=\sffamily\small},
+  lead/.style={font=\sffamily\bfseries\footnotesize,anchor=west,text=rootink!78!white},
+  branch/.style={line width=.64pt,rounded corners=2.2pt},
+  labelbox/.style={anchor=west,font=\sffamily\bfseries\footnotesize},
+  exemplar/.style={anchor=west,font=\small}]
+\newcommand{\stage}[5]{%
+  \pgfmathsetmacro{\yc}{(#4+#5)/2}
+  \draw[#1!75!white,branch] (1.01,\yc) -- (1.29,\yc);
+  \fill[#1] (1.01,\yc) circle (.064);
+  \fill[rounded corners=3pt,#1] (1.28,\yc-.48) rectangle (3.77,\yc+.48);
+  \node[font=\sffamily\bfseries\small,text=white] at (2.525,\yc+.125) {#2};
+  \node[font=\sffamily\footnotesize,text=white] at (2.525,\yc-.20) {#3};
+  \draw[#1!74!white,branch] (3.77,\yc) -- (4.11,\yc);
+  \draw[#1!74!white,branch] (4.11,#4) -- (4.11,#5);}
+\newcommand{\leaf}[4]{%
+  \draw[#1!74!white,line width=.64pt] (4.11,#2) -- (4.39,#2);
+  \fill[rounded corners=2.4pt,#1!8!white] (4.37,#2-.246) rectangle (15.96,#2+.246);
+  \fill[#1] (4.37,#2-.193) rectangle (4.415,#2+.193);
+  \node[labelbox,text=#1] at (4.55,#2) {#3};
+  \draw[#1!32!white,line width=.56pt] (8.02,#2-.15) -- (8.02,#2+.15);
+  \node[exemplar] at (8.21,#2) {#4};}
+\node[lead] at (1.28,.56) {Research area};
+\node[lead] at (4.55,.56) {Mechanism or check};
+\node[lead] at (8.21,.56) {Representative models, systems and benchmarks};
+\draw[rootink!42!white,line width=.5pt] (1.28,.32) -- (15.96,.32);
+\fill[rootink,rounded corners=3pt] (0,-7.42) rectangle (.67,-.57);
+\node[rotate=90,font=\sffamily\bfseries\small,text=white] at (.335,-3.995) {Evidence grounding in document QA};
+\draw[rootink!54!white,branch] (.66,-3.995) -- (1.01,-3.995);
+\draw[rootink!54!white,branch] (1.01,-.87) -- (1.01,-7.18);
+\stage{steel}{Represent}{\S\,3.1}{0}{-1.74}
+\leaf{steel}{0}{Layout and text}{LayoutLM, DocLLM, LayoutLLM}
+\leaf{steel}{-.58}{Generalist MLLMs}{GPT-5.4, Gemini-3.1-Pro-Preview, Qwen3-VL}
+\leaf{steel}{-1.16}{Visual compression}{DocKylin, mPLUG-DocOwl2, DeepSeek-OCR}
+\leaf{steel}{-1.74}{Structured parsing}{MinerU2.5, PaddleOCR-VL, Qianfan-OCR}
+\stage{jade}{Retrieve}{\S\,3.2}{-2.49}{-3.65}
+\leaf{jade}{-2.49}{Document structure}{PDFTriage, HiQA, PECAN, BookRAG}
+\leaf{jade}{-3.07}{Visual search}{ColPali, VisRAG, PULSAR, RegionRAG}
+\leaf{jade}{-3.65}{Adaptive search}{ViDoRAG, DocLens, DocPilot, RouteDRAG}
+\stage{clay}{Reason}{\S\,3.3}{-4.40}{-5.56}
+\leaf{clay}{-4.40}{Content selection}{TAP4LLM, CABINET, TabSQLify}
+\leaf{clay}{-4.98}{Table reasoning}{TableGPT2, TAT-LLM, TableRAG, OpenTab}
+\leaf{clay}{-5.56}{Program execution}{TinyChart, PoTable, TaPERA}
+\stage{iris}{Verify}{\S\S\,2, 4--5}{-6.31}{-8.05}
+\leaf{iris}{-6.31}{Answer correctness}{DocVQA, QASPER, SlideVQA}
+\leaf{iris}{-6.89}{Evidence location}{MP-DocVQA, DocAttriBench, CiteVQA}
+\leaf{iris}{-7.47}{Claim support}{MiRAGE, CiteVQA (relevance judgment)}
+\leaf{iris}{-8.05}{Computation}{FinQA (execution and program accuracy)}
 \end{tikzpicture}
