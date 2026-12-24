@@ -1,0 +1,45 @@
+% Comparisons refer to the specific settings cited in Section 3 and Appendix A.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.07}
+\newcommand{\band}[2]{\multicolumn{5}{@{}l}{\textcolor{#1}{\bfseries #2}}\\}
+\newcommand{\audit}[2]{\makebox[1.45em][l]{\textcolor{ink}{\bfseries #1}}#2}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\textbf{System} & \textbf{Action or setting} & \textbf{Unit} & \textbf{Observable record} & \textbf{Example check}\\
+\midrule
+\band{steel}{Represent \enspace / \enspace What survives conversion?}
+DocLLM & Encode layout & OCR token & Answer text & \audit{S}{Is the year linked to the cell?}\\
+mPLUG-DocOwl2 & Compress & Page & Page-linked explanation & \audit{L}{Which row supplied the value?}\\
+DeepSeek-OCR & Decode & Block & Text, optional boxes & \audit{A}{Was 104 read correctly?}\\
+MinerU2.5 & Detect, read & Element & Layout and parsed text & \audit{S}{Does the note apply here?}\\
+\midrule
+\band{jade}{Retrieve \enspace / \enspace Which sources reach the reader?}
+ColPali & Match patches & Page & Page ranking & \audit{L}{Did both pages qualify?}\\
+PULSAR & Rerank & Page & Shortlist and ranking & \audit{L}{Was one lost in the first pass?}\\
+VisRAG & Retrieve, read & Page & Images and answer & \audit{S}{Which image backs the claim?}\\
+RegionRAG & Group patches & Region & Selected crops & \audit{S}{Is the unit outside the crop?}\\
+DocLens & Navigate, zoom & Page, block & Views and rationales & \audit{L}{Was the note inspected?}\\
+DocPilot & Choose tools & Page, region & Tool calls and results & \audit{S}{Did a call add a missing fact?}\\
+RouteDRAG & Route, stop & Context & Routing decisions & \audit{L}{Was the target page reached?}\\
+\midrule
+\band{clay}{Reason \enspace / \enspace Can the derivation be replayed?}
+OpenTab & Retrieve, query & Table & SQL and results & \audit{L}{Was the right table selected?}\\
+TableRAG & Read, query & Text, table & Passages, optional SQL & \audit{S}{Does a note override the row?}\\
+TinyChart & Execute code & Chart & Python and result & \audit{C}{Does the code compute a rate?}\\
+PoTable & Plan, execute & Table & Plans and Python results & \audit{C}{Were the operands reversed?}\\
+TaPERA & Decompose & Subquestion & Subtasks and outputs & \audit{S}{Is each clause justified?}\\
+\midrule
+\band{iris}{Verify citations \enspace / \enspace What can a reader locate in the submitted response?}
+GPT-5.4 & CiteVQA & Page, box & Answer and boxes & \audit{L}{Are all crucial pages present?}\\
+Gemini-3.1-Pro-Preview & CiteVQA & Page, box & Answer and boxes & \audit{L}{Does the box cover the row?}\\
+Qwen3-VL-32B & DAB, zero-shot & Box & Answer and boxes & \audit{A}{Is the unit of change correct?}\\
+VISA-7B & DAB, attribution & Box & Answer and boxes & \audit{L}{Are distractors included?}\\
+MAPPET-8B & DAB, attribution & Box & Answer and boxes & \audit{S}{Are all operands recoverable?}\\
+\bottomrule
+\end{tabular*}
+\caption{Records and verification targets for 21 systems. The letters mark example checks on answers (A), locations (L), claim support (S), and computations (C). Intermediate records may require logging. A retrieved image alone is not an answer citation. The last group uses CiteVQA or DocAttriBench (DAB) prompts. Appendix~\ref{app:selection} maps rows to sources.}
+\label{tab:systems}
+\end{table*}

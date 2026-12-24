@@ -9,24 +9,34 @@
 \definecolor{tint}{HTML}{ECF4F6}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-\title{Beyond the Answer:\\A Survey of Evidence Grounding in Multimodal Document QA}
+\definecolor{steel}{HTML}{245B94}
+\definecolor{jade}{HTML}{006C65}
+\definecolor{clay}{HTML}{974616}
+\definecolor{iris}{HTML}{62458C}
+\title{Beyond Correct Answers: A Survey of Evidence Grounding\\and Evaluation in Multimodal Document Question Answering}
 \author{Anonymous}
 \begin{document}
 \maketitle
 \begin{abstract}
-A document question answering system can give the right number and cite a page from which a reader would compute a different one. We survey how multimodal large language models represent pages, retrieve evidence, and reason over tables and text. We trace a single cross-page correction through these choices and distinguish four properties of a response: answer correctness, evidence localization, source support, and computational correctness. We compare ten evaluation protocols and reanalyze model rankings from two studies. Adding evidence to the scoring rule reverses 40 of 188 untied model pairs on CiteVQA and 296 of 1,147 pairwise comparisons across seven DocAttriBench subsets. Even with a five-point minimum gap in answer scores, 20.8\% of the latter comparisons reverse. We propose paired document edits to distinguish source reliance from citation accuracy.
+A model can answer a question correctly while citing a table that implies a different answer. How should we choose a document reader when its sources must also be verifiable? We review 90 works and connect the records that multimodal systems produce to four checks on answers, locations, claims, and computations. We identify omissions that eleven evaluation protocols can miss and reanalyze two published model comparisons. On CiteVQA, page and box recall rank 26 of 190 model pairs differently. Box recall and box F1 disagree on only one of 189 pairs. On DocAttriBench, selecting the leader by answer score costs 8.47 joint-score points on average across seven subsets, but only 0.11 in the zero-shot pool. We show why ranking disagreement and the cost of choosing a model must be measured separately.
 \end{abstract}
 
 \section{Introduction}
 
-A financial report puts two years of operating profit on one page and corrects the earlier figure in a footnote on another. Asked how the operating margin changed after the correction, a model replies \emph{two percentage points}. It cites only the first page. A reader who follows the citation obtains three. Should the answer receive credit?
+A financial report gives two years of operating profits in a table. A note on another page revises the earlier profit. Asked how much operating margin rose after the revision, a model answers \emph{two percentage points} and cites the table. A reader following that citation obtains three. Should this answer receive credit?
 
-For document question answering (QA), the distinction matters because a reviewer may see only the cited material. A missing page, a misread cell, and a program that used a stale value call for different remedies. Increasing image resolution cannot recover a page the retriever never supplied.
+For document question answering (QA), the choice depends on what the reader will do next. Finding a page may suffice for a search interface. A financial analyst may need the revised value, its units, and the calculation. An evaluation that rewards page retrieval can obscure a failure to identify the right value. Even a precise citation can leave the calculation unverifiable.
 
-In CiteVQA, wrong pages and wrong elements together account for 34.8--51.7\% of failed strict attribution decisions across the models analyzed \citep[Fig.~5]{citevqa}. Imprecise box boundaries account for only 1.0--5.0\% of those failures. Tighter coordinates alone would address a small part of the problem.
+\paragraph{What prior work establishes.}
+Previous surveys organize multimodal large language models (MLLMs) by architecture and training \citep{ding}, retrieval strategy \citep{gao2025scalingbeyondcontext}, cross-page evidence management \citep{xu}, and task components \citep{tong}. Their taxonomies explain how a system reaches an answer. We ask what can be checked from the record it leaves, and when the choice of check changes which model a reader would select.
 
-\paragraph{Relation to other surveys.}
-Recent reviews cover feature integration and training for multimodal large language models (MLLMs) \citep{ding}, retrieval modalities and granularity \citep{gao2025scalingbeyondcontext}, and evidence management across pages \citep{xu}. \citet{tong} organize long-document QA around task components including evaluation. We start from a particular scoring rule applied to a particular response. Holding the words of the answer fixed, we ask which changes to its source, justification, or computation can change the score. This lets us compare a ranking metric, a citation judge, and a program evaluator without assuming their scales are comparable.
+SMuDGE shows that grounding affects document QA rankings \citep{smudge}. It locates predicted answer strings in optical character recognition (OCR) output and scores their position and type. Our running example poses a different problem. The answer may appear nowhere on the page, and the model supplies its own citations. Can the reader derive the answer from them? Even when the cited material suffices, the model may have ignored it \citep{wallat}.
+
+\paragraph{Scope.}
+This narrative survey covers document readers, retrieval and reasoning systems, and metrics that inspect their outputs. We retain older tasks when they isolate a check still relevant to MLLMs. Appendix~\ref{app:selection} describes selection and source mapping.
+
+\paragraph{Contributions.}
+First, we map the records of 21 systems to four verification targets. Second, we compare eleven protocols and derive conditions under which two joint scores disagree on identical evidence. Third, we separate two decisions that a rank correlation alone leaves open. At what spatial resolution should evidence be scored? How much does a user lose by selecting the model with the highest answer score? We address these questions using published model scores and test how the answers depend on ties and candidate pools.
 
 \begin{figure*}[t]
 \centering
@@ -34,10 +44,6 @@ Recent reviews cover feature integration and training for multimodal large langu
 \caption{Evidence grounding in document QA. The first three branches group methods by the decisions they make. The fourth groups evaluation protocols by what they verify. Examples illustrate overlapping roles.}
 \label{fig:taxonomy}
 \end{figure*}
-
-\paragraph{Scope and selection.}
-Our narrative review draws on 88 works. We include methods that change which source material a reader can inspect, and protocols that make a distinct check on a response. We retain older tasks when they isolate a property used in current systems, such as selecting a slide or evaluating an executable program. We exclude standalone character recognition, generic visual QA, and training recipes without a direct implication for document evidence. A general multimodal citation evaluator serves as a boundary case for long-form answers. We do not rerun models or estimate the prevalence of failures across the field.
-
 
 \begin{figure}[t]
 \centering
@@ -65,13 +71,10 @@ A and B & $15\%-104/800$ & \textbf{2 points}\\
 \label{fig:margin}
 \end{figure}
 
-\paragraph{Contributions.}
-We connect model design to four verification targets (Figure~\ref{fig:taxonomy}), identify when joint scoring rules disagree, and quantify how often they change model orderings. We also propose tests of source reliance.
-
 \section{What must survive from page to answer?}
 \label{sec:checks}
 
-For the same response, a benchmark may inspect the answer, its source locations, the claims it makes, or a program and its inputs. A pass on one check can coexist with failure on another.
+Figure~\ref{fig:taxonomy} distinguishes how a system handles evidence from what an evaluator can verify. A response can pass one check and fail another.
 
 \paragraph{Answer correctness.}
 Does the response give the requested value, entity, unit, and comparison? In Figure~\ref{fig:margin}, two percentage points and a two percent relative increase describe different changes. A numeric matcher that strips units before comparing the two outputs can erase that distinction. For an answer containing several claims, scoring the requested number covers only part of the text.
@@ -85,22 +88,23 @@ Can a reader justify the claims from the cited content under the question's cond
 \paragraph{Computational correctness.}
 Does the calculation run as stated, and does it implement the intended operation? Replaying a program checks a result for given operands. Comparing programs checks aspects of the operation. Neither alone links an operand to the requested year. A useful trace includes the original cell, its header, any superseding note, and the conversion applied to the value.
 
-These checks concern observable outputs. Whether the model would change its answer if the source changed is a further question about behavior. It requires a comparison across inputs. We return to this distinction in Section~\ref{sec:tests}.
+These checks concern outputs. Section~\ref{sec:tests} asks a further question. Does the response change when the evidence changes?
 
 \section{How models acquire and use evidence}
 \label{sec:methods}
 
-We follow the correction in Figure~\ref{fig:margin} through three decisions: how to represent the page, which parts to retrieve, and how to derive the answer.
+Table~\ref{tab:systems} compares systems by the records they leave. A retrieval log shows which pages reached the reader. A box identifies a location. A saved program allows a calculation to be replayed. A claim may need all three records and the links between them.
 
+\input{methods}
 \subsection{Representing the page}
 
 \paragraph{Preserving spatial relationships.}
-Optical character recognition (OCR) can read every character correctly and still assign a profit to the wrong year when a table becomes a flat string. Token coordinates preserve spatial context for a language model \citep{xu2019layoutlm,wang2024docllm}. Layout instruction tuning teaches a model to use such relationships in answering questions \citep{luo2024layoutllm}. To check its answer later, a reader needs the association between each extracted value and its original row and column.
+OCR can read every character correctly and still assign a profit to the wrong year when a table becomes a flat string. Token coordinates preserve spatial context for a language model \citep{xu2019layoutlm,wang2024docllm}. Layout instruction tuning teaches a model to use such relationships in answering questions \citep{luo2024layoutllm}. To check its answer later, a reader needs the association between each extracted value and its original row and column.
 
 \paragraph{Reading pixels directly.}
-Generating structured text from images allows recognition to be trained with the output task \citep{kim2022donut,lee2023pix2struct}. The DocOwl family illustrates a progression from integrating a visual encoder with a language model to learning document structure and compressing multiple pages \citep{ye2023docowl,hu2024mplugdocowl15,ye2024docowl2}. These capabilities are complementary. Learning that a superscript marks a note helps only if the model can still see the superscript.
+Generating structured text from images allows recognition to be trained with the output task \citep{lee2023pix2struct}. The DocOwl family illustrates a progression from integrating a visual encoder with a language model to learning document structure and compressing multiple pages \citep{ye2023docowl,hu2024mplugdocowl15,ye2024docowl2}. These capabilities are complementary. Learning that a superscript marks a note helps only if the model can still see the superscript.
 
-General-purpose readers face the same constraint \citep{bai2025qwen3vl,bai2025qwen25vl}. Dynamic resolution adapts the number of visual tokens to the input \citep{wang2024qwen2vl}. TextMonkey and DocKylin reduce redundancy in the visual representation \citep{li2024textmonkey,liu2024dockylin}. Optical compression and learned reading order offer further ways to encode dense text \citep{deepseek2025ocr,wei2026deepseekocr2visualcausal}. These choices suggest two separate tests: can the reader recover small print at a fixed page count, and can it recover a distant qualification at a fixed token budget?
+General-purpose readers face the same constraint \citep{bai2025qwen3vl}. Dynamic resolution adapts the number of visual tokens to the input \citep{wang2024qwen2vl}. TextMonkey and DocKylin reduce redundancy in the visual representation \citep{li2024textmonkey,liu2024dockylin}. Optical compression and learned reading order offer further ways to encode dense text \citep{deepseek2025ocr,wei2026deepseekocr2visualcausal}. Two tests separate these effects. Can the reader recover small print at a fixed page count? Can it recover a distant qualification at a fixed token budget?
 
 \paragraph{Keeping an inspectable intermediate.}
 A parser can expose text, markup, or layout regions for downstream use \citep{got_ocr_2024,li2025monkeyocr,du2025paddleocrvl}. Separate layout and region recognition stages allow targeted rereading \citep{liu2025mineru25}. Unified document models can also produce structured output on demand \citep{dong2026qianfanocrunifiedendtoendmodel}. For either approach, storing the transformation from crop coordinates to the original page makes a predicted box useful to a human reviewer.
@@ -108,9 +112,9 @@ A parser can expose text, markup, or layout regions for downstream use \citep{go
 Parsing and grounding need different checks. OmniDocBench evaluates conversion of diverse PDFs \citep{omnidocbench2024}. OCRBench v2 and MMDocBench probe finer visual and textual distinctions \citep{ocrbenchv2_2024,mmdocbench2024}. Explicit element grounding \citep{lu2026lmmpreciselygroundingelements} helps expose a location error. Even a perfectly localized table leaves open whether the model applied the note.
 
 \paragraph{Which representation helps?}
-In the original MMLongBench-Doc study, 12 of 14 visual models trailed their language-model counterparts given OCR text \citep{mmlongbenchdoc2024}. A later study holds the endpoint fixed and varies the input \citep[Tables~3--4]{pixels}. On full MMLongBench-Doc reports of at most 50 pages, GPT-5.4 scored 59.9\% with text, 68.6\% with images, and 68.3\% with both. Moving from text to images gained 8.7 points but increased mean latency from 4.78 to 13.37 seconds per question.
+In the original MMLongBench-Doc study, 12 of 14 visual models trailed their language-model counterparts given OCR text \citep{mmlongbenchdoc2024}. A later study varies the input to each model \citep[Tables~3--4]{pixels}. On full MMLongBench-Doc reports of at most 50 pages, GPT-5.4 scored 59.9\% with text, 68.6\% with images, and 68.3\% with both. Moving from text to images gained 8.7 points but increased mean latency from 4.78 to 13.37 seconds per question.
 
-The hybrid result depends on the corpus. Adding text to images raised GPT-5.4 accuracy by 5.5 points on the enterprise corpus under the same page cap. For Gemini 3.1 Pro the change was zero there and $-6.7$ points on MMLongBench-Doc. Before paying to supply both views, test the same reader on all three inputs and record which documents exceed its budget.
+The hybrid result depends on the corpus. Adding text to images raised GPT-5.4 accuracy by 5.5 points on the enterprise corpus under the same page cap. For Gemini 3.1 Pro the change was zero there and $-6.7$ points on MMLongBench-Doc. Comparisons should record which documents exceed the budget for each representation.
 
 \subsection{Retrieving a sufficient set of sources}
 
@@ -123,10 +127,12 @@ ColPali compares a query with multiple visual vectors per page \citep{faysse2024
 Visual RAG can supply images directly to the generator \citep{yu2024visrag,tanaka2025vdocrag}. Region retrieval spends the available pixels on a smaller area \citep{li2025regionrag}. Complementary text and visual searches \citep{suri2025visdom} or separate attention to prominent and easily missed content \citep{tong2025hkrag} can broaden coverage. A crop should retain a link to the enclosing table and caption so that its units remain recoverable.
 
 \paragraph{Repeated inspection.}
-Across documents, similar pages can refer to different revisions \citep{m3docvqa2024}. Logic-aware retrieval connects related facts \citep{wu2025molorag}, while tools let a reader inspect another page after discovering a cross-reference \citep{wang2025vidorag,zhu2025doclens}. Systems differ in when they commit to an extraction format and how they coordinate subsequent searches \citep{chen2025hear,dong2025doc}. DocPilot and DocSkill study tool orchestration and reusable skills \citep{liang2026docpilotinteractiveagentorchestration,huang2026docskillskillintegratedagenticreasoning}. RouteDRAG makes routing and stopping explicit decisions \citep{chen2026routedraglearningroutecontrol}. Training attribution alongside reasoning offers a way to expose the selected regions \citep{liu2025look}. The useful unit of progress is a previously missing fact. Repeated visits to page A cannot resolve a correction on B.
+Across documents, similar pages can refer to different revisions \citep{m3docvqa2024}. Logic-aware retrieval connects related facts \citep{wu2025molorag}, while tools let a reader inspect another page after discovering a cross-reference \citep{wang2025vidorag,zhu2025doclens}. Systems differ in when they commit to an extraction format and how they coordinate subsequent searches \citep{chen2025hear,dong2025doc}. DocPilot and DocSkill study tool orchestration and reusable skills \citep{liang2026docpilotinteractiveagentorchestration,huang2026docskillskillintegratedagenticreasoning}. RouteDRAG makes routing and stopping explicit decisions \citep{chen2026routedraglearningroutecontrol}. Training attribution alongside reasoning can expose selected regions \citep{liu2025look}. MultAttnAttrib instead uses selected attention heads to link answer components to source material \citep{multattr}. Both require a separate check that the source supports the claim.
 
 \paragraph{Which retrieval problem?}
-A document reader can fail when the query paraphrases a heading \citep{realmmrag2025}, when several sources must be linked \citep{dochopqa2025}, or when all supplied documents matter \citep{leavenodocumentbehind2024}. In the last case, discarding pages may actively hurt. Whole-system and long-document evaluations \citep{docbench2024,mlongdoc2024} should distinguish what the retriever found from what survived cropping and context truncation. Compare the same reader on gold evidence, the full document where feasible, and retrieved pages.
+A document reader can fail when the query paraphrases a heading \citep{realmmrag2025}, when several sources must be linked \citep{dochopqa2025}, or when all supplied documents matter \citep{leavenodocumentbehind2024}. In the last case, discarding pages may actively hurt. Whole-system and long-document evaluations \citep{docbench2024,mlongdoc2024} should distinguish what the retriever found from what survived cropping and context truncation. VELD-QA annotates pages and visual elements to separate localization from interpretation \citep{veld}.
+
+In DocLens on MMLongBench-Doc, a Gemini-2.5-Pro navigator achieved 97.3\% page recall and 67.6\% final accuracy. Providing the gold pages raised accuracy to 69.1\% \citep[Table~3]{zhu2025doclens}. Here, even perfect page access left substantial scope for improving how the reader used the pages.
 
 \subsection{Reasoning over tables and text}
 
@@ -141,10 +147,13 @@ For charts, DePlot exposes a translated table, whereas TinyChart can generate pr
 
 FinQANet with RoBERTa-large reports 61.24 execution accuracy, rising to 70.00 with gold retrieval \citep[Table~2]{finqa}. The gap motivates inspecting retrieval before altering the program generator. The remaining errors show why supplying the right evidence alone can be insufficient.
 
+\paragraph{Choosing among approaches.}
+For a lookup that spans two pages, preserving the link between pages can matter more than keeping a high-resolution crop of either. For a table with repeated values, retain headers when cropping. For a derived figure, save the query and its inputs. In each case the output of one stage determines which errors an evaluator can diagnose downstream.
+
 \section{Which errors change the score?}
 \label{sec:rules}
 
-Table~\ref{tab:rules} compares ten protocols selected to span answer matching, retrieval, attribution, claim support, and execution. For each, we identify the prediction consumed by the metric, the condition for credit, and a change to the response that the named metric need not detect. A dataset can release more information than its main score uses. A paper may also report additional diagnostic experiments. We therefore assign properties to individual metrics and avoid scoring entire datasets as simply grounded or ungrounded.
+We compare eleven protocols at the level of a particular metric (Table~\ref{tab:rules}). A dataset can release annotations that a headline score never inspects. For each rule we ask what could change while the score stays fixed.
 
 \begin{table*}[t]
 \small
@@ -155,6 +164,7 @@ Table~\ref{tab:rules} compares ten protocols selected to span answer matching, r
 \textbf{Protocol} & \textbf{Unit inspected} & \textbf{Selected scoring rule} & \textbf{What can remain unresolved}\\
 \midrule
 DocVQA \citep{docvqa2020} & Answer string & Accuracy and normalized edit similarity (ANLS) & The same string occurs in two different rows.\\
+SMuDGE \citep{smudge} & Answer and OCR positions & Combines type-aware similarity with spatial grounding & A derived answer may have no source string to locate.\\
 MP-DocVQA \citep{mp} & Answer and page & Page accuracy reported separately from QA scores & A correct page contains the wrong column.\\
 QASPER \citep{qasper} & Answer and supporting units & Answer-F1 and Evidence-F1 reported separately & Aggregate scores need not show success on the same items.\\
 SlideVQA \citep{slidevqa2023} & Answer and slide set & Joint exact match and joint F1 combine the two predictions. & A matching slide set does not validate the operation.\\
@@ -168,7 +178,7 @@ MiRAGE \citep{mirage} & Subclaims and citations & CiteF1 checks precision and co
 FinQA \citep{finqa} & Result and symbolic program & Execution accuracy and program equivalence & Equal values in different cells can conceal a source error.\\
 \bottomrule
 \end{tabularx}
-\caption{Ten selected protocols, grouped by the objects evaluated. The last column gives logical limits of the named checks, not observed error rates. ViDoRe isolates retrieval. MiRAGE is a cross-modal comparison for claim support.}
+\caption{Eleven protocols, grouped by the objects evaluated. The last column gives logical limits of the named checks, not observed error rates. ViDoRe isolates retrieval. MiRAGE is a cross-modal comparison for claim support.}
 \label{tab:rules}
 \end{table*}
 
@@ -209,35 +219,6 @@ Hits & Extra & Box F1 & Recall & DAB & SAA\\
 \label{tab:threshold}
 \end{table}
 
-\begin{table*}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.08}
-\newcommand{\pctbar}[1]{\makebox[1.46cm][l]{\textcolor{ink!80}{\rule{#1mm}{4.2pt}}}}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{\hspace{4pt}}lr@{}}
-\toprule
-Study & Setting & Reversals & Rate & & Answer gap $\geq 5$\\
-\midrule
-CiteVQA & Single document & 46/190 & 24.2\% & \pctbar{9.68} & 21/136 (15.4\%)\\
-\citep[Table~2]{citevqa} & Multiple, one gold & 32/190 & 16.8\% & \pctbar{6.72} & 17/148 (11.5\%)\\
- & Multiple, several gold & 35/189 & 18.5\% & \pctbar{7.40} & 20/142 (14.1\%)\\
- & \textbf{Overall} & \textbf{40/188} & \textbf{21.3\%} & \pctbar{8.52} & 14/137 (10.2\%)\\
-\midrule
-DocAttriBench & DocVQA & 55/167 & 32.9\% & \pctbar{13.16} & 42/126 (33.3\%)\\
-\citep[Table~5]{dab} & VisualMRC & 31/169 & 18.3\% & \pctbar{7.32} & 12/109 (11.0\%)\\
- & VISA & 33/148 & 22.3\% & \pctbar{8.92} & 22/122 (18.0\%)\\
- & SlideVQA & 61/170 & 35.9\% & \pctbar{14.36} & 29/108 (26.9\%)\\
- & VisualWebB & 36/162 & 22.2\% & \pctbar{8.88} & 22/116 (19.0\%)\\
- & LongDocURL & 29/167 & 17.4\% & \pctbar{6.96} & 11/119 (9.2\%)\\
- & MMLongBench-Doc & 51/164 & 31.1\% & \pctbar{12.44} & 33/124 (26.6\%)\\
- & \textbf{All seven subsets} & \textbf{296/1,147} & \textbf{25.8\%} & \pctbar{10.32} & 171/824 (20.8\%)\\
-\bottomrule
-\end{tabular*}
-\caption{How often does the model with the higher answer score lose under joint scoring? We count strict reversals among untied pairs within each row. Bars show the rate on a common scale. The last column requires an answer gap of at least five points. CiteVQA uses its published overall scores. DAB totals count a pair once per eligible subset.}
-\label{tab:reversal}
-\end{table*}
-
 \paragraph{Holding the reference fixed.}
 Assume five disjoint gold regions, all crucial, with at most one exact prediction per region. Let $h$ be the number of hits and $e$ the number of additional boxes that overlap none of them. Assume both answer checks pass and CiteVQA's relevance score is below four. This isolates the spatial branch. In this setting,
 \[
@@ -248,24 +229,9 @@ The DAB condition reduces to $3h>5+e$, while the SAA recall condition requires $
 \paragraph{Which omission matters?}
 Consider now two predictions each matching three of the five regions. One cites the correction and two values. The other cites three values but omits the correction. The count-based branches give identical credit. A relevance judge may distinguish the sets, yet an independent recall path can already suffice for acceptance. This issue concerns which missing item changes the interpretation. More precise bounding boxes alone cannot resolve it.
 
-This comparison uses an artificial common reference to isolate the rules. DAB and CiteVQA construct annotations differently and use different answer checks. The example predicts neither the frequency of disagreement on real documents nor which benchmark is harder.
+Appendix~\ref{app:boundary} generalizes the example to any number of regions. The datasets use different annotations and answer checks. The construction cannot tell us how often the rules disagree on real documents.
 
 
-
-\subsection{How often does the ordering change?}
-
-We reanalyze every model row in two published comparisons with paired answer and joint scores. For CiteVQA we use the rescaled answer judgment and SAA for 20 models. For DocAttriBench (DAB) we use span accuracy and overall answer correctness for 19 models on each of seven subsets. We compare systems only within the same setting. A mean judgment and a binary pass rate have different interpretations even on a common 100-point scale.
-
-For each unordered model pair, let $\Delta A$ and $\Delta J$ be the differences in answer and joint scores, taken in the same order. A reversal occurs when $\Delta A\,\Delta J<0$. We exclude a pair if either difference is zero at the published precision. Table~\ref{tab:reversal} gives the counts and repeats the analysis with $|\Delta A|\geq5$ to test whether small margins drive the result.
-
-\paragraph{The choice of model can change.}
-On CiteVQA, GPT-5.4 leads Gemini-3.1-Pro-Preview on the overall answer measure (87.1 versus 86.1) but trails on SAA (59.0 versus 76.0). Across the full field, 40 of 188 eligible pairs reverse. The rate falls from 21.3\% to 10.2\% with the five-point filter. The example at the top of the ranking would itself disappear under that filter.
-
-\paragraph{Differences across subsets.}
-In DAB, the answer and joint leaders differ on five of seven subsets. On DocVQA, Qwen3-VL-32B leads MAPPET-8B on answers (72.9 versus 61.9) but trails on joint correctness (29.3 versus 44.1). On MMLongBench-Doc, Qwen3-VL-32B leads on both measures, yet 51 of 164 eligible pairs reverse. Looking only at the winner would miss this instability.
-
-\paragraph{How much does the model pool matter?}
-Restricting DAB to its 15 zero-shot systems removes four attribution specialists. Reversals still occur in 151 of 688 eligible comparisons (21.9\%), versus 25.8\% in the full pool. On SlideVQA the restricted rate remains 31.4\% (33/105). This comparison changes the candidate pool and cannot identify the effect of fine-tuning. The counts describe model orderings, not the share of individual answers with incorrect citations.
 
 \subsection{Support and computation}
 
@@ -273,60 +239,107 @@ A question about the reason for a change may invite several factual claims. MiRA
 
 FinQA provides a complementary distinction. Execution accuracy checks the numerical result, and program accuracy tests mathematical equivalence after replacing arguments with symbols \citep{finqa}. Symbolic comparison can detect an operation that happens to give the right number. For example, $2+2$ and $2\times2$ agree on these inputs but differ as functions. Conversely, selecting 104 from the wrong division and running the intended operation can preserve the result and symbolic form. To catch that case, the evaluator needs the origin of the operand.
 
-Together, the two checks suggest a practical division of labor for long-form numerical QA. Link the numerical claim to a replayable computation and link its inputs to the page. Evaluate explanatory clauses against their own citations. A single correct calculation should confer no credit on a causal explanation.
+A numerical explanation therefore needs two links. Its operands must trace back to the source, and its explanatory clauses must have evidence of their own.
 
 
-\section{Testing reliance on evidence}
+\section{When does the scoring rule change the choice of model?}
+\label{sec:selection}
+
+Consider an evaluator choosing among systems that supply answers and citations, as in the final group of Table~\ref{tab:systems}. A change of metric can reorder many lower-ranked systems while leaving the leader untouched. Conversely, exchanging just the first two positions can impose a large cost if the new leader has much stronger evidence. We measure both effects using published comparisons.
+
+\paragraph{Pairwise disagreement.}
+For a pair of models, let $\Delta X$ and $\Delta Y$ be their score differences in the same order under two metrics. We count a reversal when $\Delta X\Delta Y<0$ and exclude ties in either metric at the published precision. With no ties the reversal fraction is $(1-\tau)/2$ for Kendall's rank correlation. We retain counts so readers can see which comparisons remain eligible. All comparisons use the same models within a given setting.
+
+\subsection{Which change in localization matters?}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Setting & Page R vs.\ box R & Box R vs.\ F1\\
+\midrule
+Single & 26/189 (13.8\%) & 2/189 (1.1\%)\\
+Multi, one & 24/189 (12.7\%) & 2/190 (1.1\%)\\
+Multi, several & 18/190 (9.5\%) & 1/187 (0.5\%)\\
+\midrule
+\textbf{Overall} & \textbf{26/190 (13.7\%)} & \textbf{1/189 (0.5\%)}\\
+\bottomrule
+\end{tabular*}
+\caption{Reversals among 20 CiteVQA models. R denotes recall. Multi-document settings have one or several gold documents. Overall uses the published aggregate \citep[Table~12]{citevqa}.}
+\label{tab:loc}
+\end{table}
+
+CiteVQA reports page recall, box recall, and box F1 for the same systems. Page recall counts distinct pages containing crucial evidence. Box recall asks which crucial regions were located at intersection over union of at least $0.5$. Box F1 also uses precision, which can credit predictions matching auxiliary evidence. F1 is averaged over questions. The two box measures thus differ in how they handle auxiliary boxes as well as in their formulas.
+
+\paragraph{A change at the top.}
+Gemini-3-Flash-Preview leads Gemini-3.1-Pro-Preview in page recall, 91.8 versus 87.9. At box level the order reverses, 45.4 versus 66.0. Pro also leads in box F1, 58.9 versus 34.5. A user who wants the correct page and one who must highlight the exact source would choose differently.
+
+Across all models, moving from pages to boxes changes more orderings than moving from box recall to box F1 in each of the three settings (Table~\ref{tab:loc}). Requiring the same 189 untied pairs across all three overall metrics still yields 26 versus one. The near agreement of box rankings says little about the absolute burden of inspecting irrelevant boxes. Precision still matters when every extra citation costs review time.
+
+\subsection{What does choosing by answer score cost?}
+
+Let $A_s(m)$ be the published answer score of model $m$ on subset $s$ and $J_s(m)$ its joint score. Choose a model $m_s^A$ that maximizes $A_s$ within a candidate pool $M$. Its loss in joint-score points is
+\[
+  L_s(M)=\max_{m\in M} J_s(m)-J_s(m_s^A).
+\]
+Both terms use the same joint metric. We average $L_s$ equally across the seven DocAttriBench subsets. This measures a retrospective choice on each subset. Selecting one model for future documents would require independent validation data.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+DAB pool & Reversals & Top & Mean loss\\
+\midrule
+All 19 & 296/1,147 & 5/7 & \textbf{8.47}\\
+Zero-shot 15 & 151/688 & 1/7 & \textbf{0.11}\\
+Omit Qwen3-VL-32B & 148/590 & 6/7 & 4.97\\
+\bottomrule
+\end{tabular*}
+\caption{Answer versus joint rankings in DocAttriBench \citep[Table~5]{dab}. Top counts subsets with different winners. The last row uses the other 14 zero-shot models. Appendix~\ref{app:counts} reports all 15 omissions.}
+\label{tab:loss}
+\end{table}
+
+\paragraph{The distinction matters in practice.}
+On SlideVQA, the answer leader Qwen3-VL-32B scores 73.2 on answers and 22.4 jointly. MAPPET-8B scores 66.1 and 44.4, respectively. Choosing by answer score costs 22.0 joint points. On MMLongBench-Doc, 51 of 164 pairs reverse, yet Qwen3-VL-32B leads under both scores and the loss is zero. Similar reversal rates can therefore imply very different costs.
+
+\paragraph{Which models are eligible?}
+Across the full pool the two leaders differ on five subsets. MAPPET-8B wins on joint score in all five. Among the 15 rows labeled zero-shot in the source table, 21.9\% of eligible pairs still reverse, but only VisualWebB changes leader, by 0.8 joint points (Table~\ref{tab:loss}). Qwen3-VL-32B leads jointly on all seven subsets in that pool.
+
+We repeated the comparison after removing each zero-shot model in turn. Removing Qwen3-VL-32B changes the result most. The two criteria now select different winners in six subsets. Each of the other 14 omissions leaves one disagreement. Report the eligible systems alongside a selection loss, especially when a single model leads across many tasks. This comparison cannot identify the effect of training.
+
+\paragraph{What these reversals establish.}
+The published answer and joint rankings disagree on 40 of 188 pairs overall in CiteVQA and 296 of 1,147 pair--subset comparisons in DAB. Even at an answer gap of five points or more, 171 of 824 DAB comparisons reverse (Appendix~\ref{app:counts}). These changes combine an evidence check with a switch from mean answer quality to binary acceptance.
+
+For example, consider two models with answer scores $(5,5,3)$ and $(4,4,4)$ on three questions. The first has a higher mean. With a threshold of four, the second wins three passes to two even if every citation passes. Isolating the contribution of the evidence check requires the answer-only pass rate at that same threshold. Publishing it alongside the joint rate would enable this comparison.
+
+\section{Can a reader reconstruct the answer?}
 \label{sec:tests}
 
-A reader can verify a citation after generation without learning how the answer was produced. To study reliance, change the input and observe the response. DAB already compares likelihoods under evidence-only, evidence-masked, and random-masked inputs when evaluating annotations \citep[Table~4]{dab}. CiteVQA uses masking to identify crucial evidence during dataset construction \citep{citevqa}. Such checks on the annotation process should be distinguished from testing how a particular deployed reader responds to an edit.
-
-\subsection{When is a set of citations complete?}
-
-Fact verification has a useful precedent for the count-based disagreement in Section~\ref{sec:two}. FEVER evaluates complete groups of supporting sentences \citep{fever}. For visually rich documents, we can adapt this idea to dependencies among cells, labels, and notes. Before testing a model, write down the smallest alternative sets of facts that would let a reader reproduce the answer. In our example one route is to use the current margin, the corrected prior profit, and the unchanged prior revenue. A second route would become available if a separate statement explicitly reported both margins on a restated basis.
-
-Let $\mathcal{S}$ denote those sufficient sets, and let $E$ be the facts a reviewer can establish from the cited locations, including their headings and qualifications. A direct coverage check is
+A system can recover three of five regions and still omit the only fact that changes the answer. We adapt the complete evidence groups used in FEVER \citep{fever} to document facts. Let $\mathcal{S}$ contain alternative minimal sets sufficient to derive an answer and $E$ the facts recoverable from the citations. A coverage test is
 \[
   C(E)=\mathbf{1}\{\exists S\in\mathcal{S}: S\subseteq E\}.
 \]
-It accepts any complete route and rejects a union of incomplete fragments that contains no valid route. For example, a citation to the current margin and the uncorrected prior profit cannot replace the restated figure. If the cited passage explicitly supplies the corrected margin, insisting on the profit cell itself would be too restrictive.
+In Figure~\ref{fig:margin}, one set contains the current margin, the revised profit, and the unchanged prior revenue, with their year labels. A statement giving both restated margins would provide another route. The test accepts either complete route. It does not penalize citing the whole report, so also report citation volume and irrelevant material.
 
-This check measures coverage only. Citing an entire document can satisfy it. Report the amount of cited material and the fraction of irrelevant citations separately. Human review is needed to validate alternative derivations, especially where a note narrows the scope of a table. Mark unresolved alternatives for adjudication rather than automatically treating them as errors. This check is most practical for a small diagnostic subset with explicit relationships between facts.
-
-\subsection{Paired edits for document QA}
-
-We propose three controlled edits to Figure~\ref{fig:margin}.
-
-\paragraph{Change the decisive value.}
-Replace the restated profit of 104 with 112. Leave the prior revenue at 800, the current margin at 15\%, and the location of the note unchanged. The restated margin becomes 14\%, so the increase should fall from two points to one. The citation should remain on the same note. A model that keeps the old answer despite citing the edited region passes a location check but fails to update the value.
-
-\paragraph{Move the note.}
-Relocate the correction to a different page, adjust its cross-reference, and keep the financial content unchanged. Now the answer should remain at two points and the citation should move. Check that the old page contains no copy of the note. If the reader sees only retrieved pages, record whether the new page was retrieved before interpreting a stale citation as a failure of the reader.
-
-\paragraph{Edit a distractor.}
-Add an unrelated division with the same prior profit of 104. Change just that division's value to 120 in the paired version. Neither the answer nor the cited source for the target division should change. A response that tracks the distractor suggests that the entity link needs inspection. Removing all alternative valid sources would make this test simpler, but could also make the document less realistic.
-
-\subsection{Controls and reporting}
-
-Hold the model, prompt, and decoding setup fixed. Regenerate all derived views, including OCR, cached crops, indexes, and structured tables. Have a second reader check that edits preserve answerability and record alternative sources. Include an irrelevant edit as a control. For deliberately unanswerable questions, allow abstention as in document evaluation settings such as DUDE and MMLongBench-Doc \citep{dude2023,mmlongbenchdoc2024}.
-
-Report performance on both members and the fraction of pairs satisfying both expected behaviors. Conditioning on initially correct cases hides failures on original documents. For selective QA, report coverage and cluster uncertainty estimates by source document.
-
-\paragraph{Comparing access policies.}
-Under matched page, pixel, token, and tool limits, compare direct reading, one retrieval pass, and iterative inspection. Record offline indexing cost separately from online latency. If another action reveals no new material, compare it with another reasoning pass on the same input.
-
-\paragraph{Diagnosing a failed update.}
-After changing 104 to 112, supply page B if it was missing. Recovery suggests a retrieval problem. If B was present, compare the rendered note with the extracted text. Stale OCR can conflict with the new image. A program that uses 96 ignores the correction, while a trace using 112 but returning two points calls for an execution check. If the answer updates to one point but the citation still omits B, the remaining defect is attribution. With no intermediate records, several causes can fit the same output.
+\paragraph{From support to reliance.}
+To test how a model uses a source, change the revised profit from 104 to 112. The answer should fall from two points to one while the citation stays put. Moving the note instead should move the citation and preserve the answer. An irrelevant edit should change neither. Appendix~\ref{app:edits} specifies controls for these proposed tests. They assess observable behavior and require separate validation.
 
 \section{Conclusion}
 
-The model with the highest answer score also leads on joint correctness in only two of seven DocAttriBench subsets. Yet a joint score can still accept citations missing a decisive footnote. For readers who need to verify an answer, the relevant test is whether its sources jointly justify the claims and operands. Paired edits can then probe whether the model responds to changes in those sources.
+For a page finder, a table can be an adequate citation. For a numerical claim, verification may require one row, a distant correction, and an operation linking them. On CiteVQA, page and box recall disagree more often about model order than the two box metrics do. On DocAttriBench, frequent reversals coexist with almost no selection loss in one pool and substantial loss in another. An evaluation should state what the reader needs to verify, which systems are eligible, and what is lost by selecting on answer quality alone.
 
 \section*{Limitations}
 
-This selective review includes no new model runs. Pair counts reuse models across comparisons and subsets. They are descriptive and depend on the reported precision and model pool. Aggregate scores cannot identify item-level failures or establish statistical significance. Preprint protocols may change. The algebraic comparison assumes a shared set of nonoverlapping regions, exact matches, passing answer gates, and a fixed low relevance judgment. Real systems face uncertain box boundaries, alternative evidence, and variable judgments. Our example does not cover handwriting or multilingual reasoning. Controlled edits can introduce unintended cues. Sensitivity to an edit alone cannot establish the model's internal reasoning process.
+This selective review uses published scores and no new model runs. Pairs share models, and DAB subsets reuse the same pool. Counts describe the reported rankings at their displayed precision. They cannot establish statistical significance, estimate individual citation error rates, or predict performance under distribution shift. Model versions, prompts, preprocessing, and judges differ across studies. We do not pool their scores. Our threshold analysis assumes exact matches, disjoint regions, and fixed answer and relevance decisions. Human review would be needed to validate alternative evidence sets and controlled edits across languages, domains, and document layouts.
+
 
 \clearpage
 \bibliography{refs}
+\clearpage
+\appendix
+\input{appendix}
 \end{document}
-

@@ -6,6 +6,7 @@
 "ViDoRe","ColPali PDF p.4","Page ranking nDCG@5","Inspect generated answers separately from retrieval.","https://arxiv.org/pdf/2407.01449"
 "DocScope","Project overview and evaluation code description","Page, region, fact and answer stages","Check implementation and judge version before making any threshold claim.","https://github.com/MiliLab/DocScope"
 "DocAttriBench","§4.1 and Tables 4–5","Answer Accuracy > 0.5 and Box F1 > 0.5","With five gold boxes check two exact hits and no extras, then add a distractor.","https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00662.pdf"
-"CiteVQA","PDF p.7, Table 2 and Fig. 5","Ans >= 4 and (Rel >= 4 or Rec >= 0.6)","Condition on relevance below four to isolate the recall branch.","https://arxiv.org/pdf/2605.12882"
+"CiteVQA","PDF p.7, Table 2 and Fig. 5","Ans >= 4 and (Rel >= 4 or Rec >= 0.6)","Condition on relevance below four to isolate the recall branch.","https://arxiv.org/pdf/2605.12882v2"
 "MiRAGE","§4.2 of preprint","Citation precision and completeness at subclaim level","Append an unsupported cause to an otherwise correct answer.","https://arxiv.org/pdf/2510.24870"
 "FinQA","PDF p.3, Table 2","Execution accuracy and symbolic program accuracy","Substitute an equal value from another entity.","https://aclanthology.org/2021.emnlp-main.300.pdf"
+"SMuDGE","Sections 3 and 5","Type-aware similarity and OCR-based position","Compare a derived answer absent from the source with a directly extractable span.","https://aclanthology.org/2025.findings-naacl.295.pdf"
