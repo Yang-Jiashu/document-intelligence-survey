@@ -1,7 +1,7 @@
 {
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2026-12-25",
   "updateCadence": "daily",
-  "nextScheduledCheck": "2026-12-25",
+  "nextScheduledCheck": "2026-12-26",
   "generatedBy": "scripts/update_sota.py",
   "status": "partially refreshed snapshot",
   "note": "Static GitHub Pages cannot stream live benchmark changes. This file is refreshed by a scheduled workflow and keeps source links plus the last successful check time.",
@@ -14,7 +14,7 @@
       "sourceName": "Robust Reading Competition",
       "sourceUrl": "https://rrc.cvc.uab.es/?ch=17&com=evaluation&task=1",
       "updateMode": "auto-scraped",
-      "lastChecked": "2026-12-24",
+      "lastChecked": "2026-12-25",
       "leader": {
         "year": 2026,
         "model": "ORCA",
@@ -59,7 +59,7 @@
           "date": "2025-11-09"
         }
       ],
-      "lastCheckAttempt": "2026-12-24",
+      "lastCheckAttempt": "2026-12-25",
       "checkStatus": "fresh",
       "lastCheckSourceUrl": "https://rrc.cvc.uab.es/?ch=17&com=evaluation&task=1"
     },
@@ -71,7 +71,7 @@
       "sourceName": "Robust Reading Competition",
       "sourceUrl": "https://rrc.cvc.uab.es/?ch=17&com=evaluation&task=3",
       "updateMode": "auto-scraped",
-      "lastChecked": "2026-12-24",
+      "lastChecked": "2026-12-25",
       "leader": {
         "year": 2025,
         "model": "Seed-VL-1.5",
@@ -116,7 +116,7 @@
           "date": "2024-07-12"
         }
       ],
-      "lastCheckAttempt": "2026-12-24",
+      "lastCheckAttempt": "2026-12-25",
       "checkStatus": "fresh",
       "lastCheckSourceUrl": "https://rrc.cvc.uab.es/?ch=17&com=evaluation&task=3"
     },
@@ -173,7 +173,7 @@
           "date": "2026-12-23"
         }
       ],
-      "lastCheckAttempt": "2026-12-24",
+      "lastCheckAttempt": "2026-12-25",
       "checkStatus": "stale",
       "lastCheckError": "ocrbench-v2-full: OCRBench table 0 not found"
     },
@@ -230,7 +230,7 @@
           "date": "2026-12-23"
         }
       ],
-      "lastCheckAttempt": "2026-12-24",
+      "lastCheckAttempt": "2026-12-25",
       "checkStatus": "stale",
       "lastCheckError": "ocrbench-v2-full: OCRBench table 0 not found"
     },
@@ -242,7 +242,7 @@
       "sourceName": "LLM Stats MMLongBench-Doc",
       "sourceUrl": "https://llm-stats.com/benchmarks/mmlongbench-doc",
       "updateMode": "auto-scraped",
-      "lastChecked": "2026-12-24",
+      "lastChecked": "2026-12-25",
       "leader": {
         "year": 2026,
         "model": "Nemotron 3.5 Super VL (120B A12B)",
@@ -303,12 +303,12 @@
           "model": "Qwen3-VL 235B-A22B Instruct",
           "score": 57.0,
           "type": "Open",
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "evidence": "images/evidence/qwen3-vl-nonthinking-benchmarks.jpg",
           "confidence": "image-evidence"
         }
       ],
-      "lastCheckAttempt": "2026-12-24",
+      "lastCheckAttempt": "2026-12-25",
       "checkStatus": "fresh"
     },
     {
