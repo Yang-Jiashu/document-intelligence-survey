@@ -13,46 +13,43 @@
 \definecolor{lilactext}{HTML}{513875}%
 \definecolor{bluetext}{HTML}{203F7D}%
 \begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,
-  body/.style={font=\sffamily\bfseries\fontsize{8.6}{10.1}\selectfont,align=center,text=treeink,rounded corners=2.6pt},
-  primary/.style={body,minimum width=77pt,minimum height=32pt},
-  secondary/.style={body,minimum width=83pt,minimum height=22pt,font=\sffamily\bfseries\fontsize{8.25}{9.55}\selectfont},
-  rail/.style={draw=treeline,line width=.62pt,line cap=round,line join=round},
-  pointer/.style={rail,-{Stealth[length=3.2pt,width=3.3pt]}},
-  model/.style={anchor=west,text=treeink,font=\sffamily\bfseries\fontsize{8.25}{9.8}\selectfont},
-  source/.style={anchor=west,text=treeink,font=\rmfamily\fontsize{8.9}{9.8}\selectfont}]
+  body/.style={font=\bfseries\fontsize{9}{10.1}\selectfont,align=center,text=treeink,rounded corners=2.8pt},
+  primary/.style={body,minimum width=68pt,minimum height=31pt},
+  secondary/.style={body,minimum width=84pt,minimum height=16pt,font=\fontsize{8.9}{9.6}\selectfont},
+  rail/.style={draw=treeline,line width=.55pt,line cap=round,line join=round},
+  pointer/.style={rail,-{Stealth[length=3.1pt,width=3.1pt]}},
+  source/.style={anchor=west,text=treeink,font=\fontsize{8.7}{10}\selectfont}]
 \newcommand{\branchgroup}[6]{%
-  \draw[pointer] (74,#3) -- (82,#3);
-  \node[primary,fill=#1box,text=#1text] at (120.5,#3) {Evidence\\#2};
-  \draw[rail] (159,#3) -- (167,#3) (167,#4) -- (167,#5);
-  \node[font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont,text=#1text] at (120.5,#3+22) {\S\,#6};}
+  \draw[pointer] (28,#3) -- (37,#3);
+  \node[primary,fill=#1box,text=#1text] at (71,#3) {#2\\[1.4pt]\S\,3.#6};
+  \draw[rail] (105,#3) -- (115,#3) (115,#4) -- (115,#5);}
 \newcommand{\leafpair}[7]{%
-  \draw[pointer] (167,#2) -- (176,#2);
-  \node[secondary,fill=#1box] at (217.5,#2) {#3};
-  \draw[rail,decorate,decoration={brace,mirror,amplitude=3.2pt}] (268,#2-10.6) -- (268,#2+10.6);
-  \fill[#1text] (273,#2-5.5) circle (1.12pt);
-  \fill[#1text] (273,#2+5.5) circle (1.12pt);
-  \node[model] at (277.5,#2-5.5) {#4};
-  \node[source] at (377,#2-5.5) {\citep{#5}};
-  \node[model] at (277.5,#2+5.5) {#6};
-  \node[source] at (377,#2+5.5) {\citep{#7}};}
-\node[body,fill=coral,minimum width=65pt,minimum height=44pt,text=treeink] at (32.5,177) {Multimodal\\document\\QA};
-\draw[rail] (65,177) -- (74,177) (74,27) -- (74,313.5);
-\branchgroup{gold}{Representation}{27}{0}{54}{3}
+  \draw[pointer] (115,#2) -- (124,#2);
+  \node[secondary,fill=#1box] at (166,#2) {#3};
+  \draw[rail,decorate,decoration={brace,mirror,amplitude=2.55pt}] (216,#2-7.5) -- (216,#2+7.5);
+  \node[source] at (222,#2) {\textbf{#4}~\citep{#5}, \textbf{#6}~\citep{#7}};}
+\node[body,fill=coral,rotate=90,minimum width=132pt,minimum height=19pt] at (9.5,135) {Multimodal Document QA};
+\draw[rail] (19,135) -- (28,135) (28,20) -- (28,236);
+\branchgroup{gold}{Representation}{20}{0}{40}{1}
 \leafpair{gold}{0}{Text and layout}{DocLLM}{wang2024docllm}{LayoutLLM}{luo2024layoutllm}
-\leafpair{gold}{27}{Page images}{Qwen3-VL}{bai2025qwen3vl}{mPLUG-DocOwl2}{ye2024docowl2}
-\leafpair{gold}{54}{Structured\\parsing}{DeepSeek-OCR}{deepseek2025ocr}{MinerU2.5}{liu2025mineru25}
-\branchgroup{mint}{Acquisition}{118}{91}{145}{4}
-\leafpair{mint}{91}{Text and\\hierarchies}{HiQA}{chen2024hiqa}{BookRAG}{wang2025bookrag}
-\leafpair{mint}{118}{Pages and\\regions}{ColPali}{faysse2024colpali}{RegionRAG}{li2025regionrag}
-\leafpair{mint}{145}{Adaptive\\inspection}{DocLens}{zhu2025doclens}{DocPilot}{liang2026docpilotinteractiveagentorchestration}
-\branchgroup{lilac}{Reasoning}{209}{182}{236}{5}
-\leafpair{lilac}{182}{Table content\\selection}{TAP4LLM}{liu2024tap4llm}{CABINET}{patnaik2024cabinet}
-\leafpair{lilac}{209}{Combining tables\\and prose}{TAT-LLM}{zhu2024tat}{TableRAG}{yu2025tablerag}
-\leafpair{lilac}{236}{Program\\execution}{TinyChart}{zhang2024tinychart}{PoTable}{potable2024}
-\branchgroup{blue}{Verification}{313.5}{273}{354}{6}
-\leafpair{blue}{273}{Answer\\correctness}{DocVQA}{docvqa2020}{SlideVQA}{slidevqa2023}
-\leafpair{blue}{300}{Evidence\\location}{GPT-5.4, Gemini 3.1 Pro}{citevqa}{VISA-7B, MAPPET-8B}{dab}
-\leafpair{blue}{327}{Claim support}{MiRAGE}{mirage}{CiteVQA relevance}{citevqa}
-\leafpair{blue}{354}{Computation}{FinQA execution}{finqa}{FinQA equivalence}{finqa}
+\leafpair{gold}{20}{Page images}{Qwen3-VL}{bai2025qwen3vl}{mPLUG-DocOwl2}{ye2024docowl2}
+\leafpair{gold}{40}{Structured parsing}{DeepSeek-OCR}{deepseek2025ocr}{MinerU2.5}{liu2025mineru25}
+\branchgroup{mint}{Acquisition}{87}{67}{107}{2}
+\leafpair{mint}{67}{Text hierarchies}{HiQA}{chen2024hiqa}{BookRAG}{wang2025bookrag}
+\leafpair{mint}{87}{Pages and regions}{ColPali}{faysse2024colpali}{RegionRAG}{li2025regionrag}
+\leafpair{mint}{107}{Adaptive inspection}{DocLens}{zhu2025doclens}{DocPilot}{liang2026docpilotinteractiveagentorchestration}
+\branchgroup{lilac}{Reasoning}{154}{134}{174}{3}
+\leafpair{lilac}{134}{Table selection}{TAP4LLM}{liu2024tap4llm}{CABINET}{patnaik2024cabinet}
+\leafpair{lilac}{154}{Tables and prose}{TAT-LLM}{zhu2024tat}{TableRAG}{yu2025tablerag}
+\leafpair{lilac}{174}{Program execution}{TinyChart}{zhang2024tinychart}{PoTable}{potable2024}
+\branchgroup{blue}{Verification}{236}{201}{271}{4}
+\leafpair{blue}{201}{Answer correctness}{DocVQA}{docvqa2020}{SlideVQA}{slidevqa2023}
+\draw[pointer] (115,226) -- (124,226);
+\node[secondary,fill=bluebox,minimum height=24pt] at (166,226) {Evidence location};
+\draw[rail,decorate,decoration={brace,mirror,amplitude=2.55pt}] (216,215) -- (216,237);
+\node[source] at (222,220.6) {\textbf{GPT-5.4, Gemini 3.1 Pro}~\citep{citevqa}};
+\node[source] at (222,231.4) {\textbf{VISA-7B, MAPPET-8B}~\citep{dab}};
+\leafpair{blue}{251}{Claim support}{MiRAGE}{mirage}{CiteVQA relevance}{citevqa}
+\leafpair{blue}{271}{Computation}{FinQA execution}{finqa}{FinQA equivalence}{finqa}
 \end{tikzpicture}
 \endgroup

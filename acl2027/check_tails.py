@@ -125,7 +125,7 @@ def extract(pdf,capmap):
             iseq=all(s['font'].startswith(('CM','MS','Symbol'))for s in grp)
             indent=pos(grp[0])-left-(.6*cm if mode=='abstract' else 0)
             kind='head' if h else 'eq' if iseq else 'body'
-            start=bold(grp[0]) or 7<indent<14
+            start=bold(grp[0]) or 7<indent<14 or t.startswith("•")
             role=mode
             rows.append(Line(p.number+1,num,t,width(grp),A if mode=='abstract' else C,kind,start,role))
         for s in content:

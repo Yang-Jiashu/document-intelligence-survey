@@ -1,0 +1,61 @@
+% Chronology uses the years in refs.bib. The report is a constructed example.
+\begingroup%
+\definecolor{ogold}{HTML}{FCECC5}%
+\definecolor{omint}{HTML}{D9F3E6}%
+\definecolor{olilac}{HTML}{EDE5FA}%
+\definecolor{oblue}{HTML}{DEE7FC}%
+\definecolor{oink}{HTML}{1E3346}%
+\definecolor{orule}{HTML}{C4D1D7}%
+\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,
+  font=\sffamily\fontsize{8.6}{10}\selectfont,text=oink,
+  tag/.style={font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont},
+  panel/.style={text=ink,font=\bfseries\fontsize{10}{11}\selectfont,anchor=west},
+  edge/.style={line width=.48pt,draw=orule,line join=round},
+  link/.style={line width=.55pt,-{Stealth[length=3pt,width=3.3pt]}}]
+\node[panel] at (0,5) {(a) Representative methods and benchmarks};
+\foreach \x/\yr in {124/2020--2021,214/2023--2024,304/2025,394/2026}{
+  \node[tag] at (\x,21) {\yr};
+  \draw[edge] (\x,29) -- (\x,104);}
+\draw[link,draw=ink!65] (78,29)--(444,29);
+\foreach \x in {124,214,304,394}{\fill[ink] (\x,29) circle (1.75pt);}
+\newcommand{\era}[8]{%
+  \node[tag,anchor=west,text=#3] at (0,#1) {#4};
+  \foreach \x in {124,214,304,394}{
+    \fill[#2,rounded corners=2pt] (\x-40,#1-7) rectangle (\x+40,#1+7);}
+  \foreach \x in {166,256,346}{\draw[link,draw=#3!65] (\x,#1)--(\x+6,#1);}
+  \node at (124,#1) {#5};\node at (214,#1) {#6};
+  \node at (304,#1) {#7};\node at (394,#1) {#8};}
+\era{42}{ogold}{clay}{Representation}{LayoutLM}{DocLLM}{Qwen3-VL}{DeepSeek-OCR 2}
+\era{60}{omint}{jade}{Acquisition}{RAG}{HiQA}{ColPali}{DocPilot}
+\era{78}{olilac}{iris}{Reasoning}{FinQA}{TinyChart}{TableRAG}{PoTable}
+\era{96}{oblue}{steel}{Verification}{DocVQA}{SlideVQA}{SMuDGE}{CiteVQA}
+\draw[edge] (0,111)--(446,111);
+\node[panel] at (0,123) {(b) Evidence across two pages};
+\node[panel] at (274,123) {(c) Change in operating margin};
+\draw[edge,rounded corners=2pt] (0,134) rectangle (155,204);
+\draw[edge,rounded corners=2pt] (163,134) rectangle (261,204);
+\node[tag,anchor=west,text=ink] at (6,143) {A\quad Operating results};
+\draw[edge] (5,150)--(150,150);
+\node[tag] at (99,157) {Current};\node[tag] at (135,157) {Prior};
+\fill[omint,rounded corners=1pt] (120,163) rectangle (150,175);
+\fill[ogold,rounded corners=1pt] (81,187) rectangle (117,199);
+\foreach \y/\row/\u/\v in {169/Revenue/{1,000}/800,181/Profit/150/96,193/Margin/15\%/12\%}{
+\node[anchor=west] at (6,\y) {\row};\node at (99,\y){\u};\node at (135,\y){\v};}
+\node[tag,anchor=west,text=ink] at (169,143) {B\quad Restatement};
+\draw[edge] (168,150)--(256,150);
+\fill[olilac,rounded corners=1pt] (167,166) rectangle (244,178);
+\node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont,text=iris] at (142.8,178.5) {B};
+\node[anchor=west] at (169,160) {Prior profit was};
+\node[anchor=west,text=iris,tag] at (169,172) {revised to 104.};
+\node[anchor=west] at (169,184) {Revenue was};
+\node[anchor=west] at (169,196) {unchanged.};
+\fill[black!4,rounded corners=2pt] (274,134) rectangle (446,166);
+\fill[oblue,rounded corners=2pt] (274,172) rectangle (446,204);
+\node[tag,anchor=west] at (282,144) {Page A alone};
+\node[anchor=west] at (282,157) {\fontsize{9}{10}\selectfont $15\% - 96/800$};
+\node[anchor=east] at (438,157) {3 percentage points};
+\node[tag,anchor=west,text=steel] at (282,182) {Pages A and B};
+\node[anchor=west] at (282,195) {\fontsize{9}{10}\selectfont $15\% - \textcolor{iris}{104}/800$};
+\node[tag,anchor=east,text=steel] at (438,195) {2 percentage points};
+\end{tikzpicture}%
+\endgroup

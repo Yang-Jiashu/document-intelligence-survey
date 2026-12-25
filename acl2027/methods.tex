@@ -11,7 +11,7 @@
 \newcommand{\na}{\textcolor{black!65}{--}}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccl@{}}
 \toprule
-\textbf{System} & \textbf{Source unit} & \textbf{A} & \textbf{L} & \textbf{S} & \textbf{C} & \textbf{Record or condition for inspection}\\
+\textbf{System} & \textbf{Source unit} & \textbf{A} & \textbf{L} & \textbf{S} & \textbf{C} & \textbf{Evidence available for inspection}\\
 \midrule
 \band{clay}{Evidence representation}
 DocLLM & OCR token & \outrec & \unspec & \unspec & \unspec & Input boxes do not identify the selected source.\\
@@ -21,18 +21,18 @@ MinerU2.5 & Element & \na & \outrec & \na & \na & Parsed content retains the lay
 \midrule
 \band{jade}{Evidence acquisition}
 ColPali & Page & \na & \outrec & \na & \na & Ranked page identifiers in retrieval mode.\\
-PULSAR & Page & \outrec & \logrec & \unspec & \unspec & Log both retrieval passes in the full pipeline.\\
-VisRAG & Page & \outrec & \logrec & \unspec & \unspec & Retain the images supplied to the reader.\\
-RegionRAG & Region & \outrec & \logrec & \unspec & \unspec & Map selected crops back to page coordinates.\\
+PULSAR & Page & \outrec & \logrec & \unspec & \unspec & Two retrieval passes yield successive rankings.\\
+VisRAG & Page & \outrec & \logrec & \unspec & \unspec & Retrieved images form the input to the reader.\\
+RegionRAG & Region & \outrec & \logrec & \unspec & \unspec & Crop boundaries indicate the selected regions.\\
 DocLens & Page, block & \outrec & \logrec & \logrec & \unspec & Candidate rationales include page references.\\
-DocPilot & Page, region & \outrec & \logrec & \unspec & \logrec & Keep tool calls and Python when invoked.\\
+DocPilot & Page, region & \outrec & \logrec & \unspec & \logrec & Tool traces include Python when invoked.\\
 RouteDRAG & Chunk, entity & \outrec & \logrec & \unspec & \unspec & Agent tools retain references to source objects.\\
 \midrule
 \band{iris}{Evidence reasoning}
-OpenTab & Table & \outrec & \logrec & \unspec & \logrec & Save selected tables and SQLite queries.\\
+OpenTab & Table & \outrec & \logrec & \unspec & \logrec & SQLite queries operate on the selected tables.\\
 TableRAG & Text, table & \outrec & \logrec & \unspec & \logrec & SQL is conditional on finding a schema.\\
-TinyChart & Chart & \outrec & \unspec & \unspec & \logrec & Program mode exposes Python before execution.\\
-PoTable & Table rows & \outrec & \logrec & \unspec & \logrec & Inspect stage programs and table states.\\
+TinyChart & Chart & \outrec & \unspec & \unspec & \logrec & Program mode exposes code before execution.\\
+PoTable & Table rows & \outrec & \logrec & \unspec & \logrec & Each stage yields code and a new table state.\\
 TaPERA & Table & \outrec & \logrec & \unspec & \logrec & Subquestions have separate Python results.\\
 \midrule
 \band{steel}{Evidence verification under grounding protocols}

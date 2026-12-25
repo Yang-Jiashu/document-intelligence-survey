@@ -227,6 +227,9 @@ A user who cannot switch models between domains can rank each model by its mean 
 \paragraph{Leaving one subset out.}
 We select on six subsets and compare the two choices on the seventh. Both winners remain the same in every fold, so the mean signed difference is again 11.09 (Table~\ref{tab:fixed}). On MMLongBench-Doc, the joint-based choice trails by 1.4. Within the zero-shot pool both criteria always select Qwen3-VL-32B, yielding a difference of zero. We hold out a subset only from the selection calculation. The models may have seen related data in training, and the seven folds overlap.
 
+\paragraph{Separate and joint evaluation.}
+For binary answer and location checks with pass rates $a$ and $\ell$ on the same items, the joint pass rate satisfies $\max(0,a+\ell-1)\leq p_{\rm joint}\leq\min(a,\ell)$. If each check passes on 80 of 100 questions, then 60 to 80 can pass both, depending on which errors coincide. These bounds do not apply to mean F1 scores.
+
 \clearpage
 \section{Evidence coverage and source reliance}
 \label{app:edits}
@@ -270,8 +273,15 @@ Under the assumptions in Table~\ref{tab:threshold}, let $g>0$ be the number of c
 \]
 respectively. With a fixed hit count, every extra box reduces F1 when $h>0$, whereas recall stays fixed. The smallest passing hit counts are $\lfloor(g+e)/3\rfloor+1$ and $\lceil3g/5\rceil$. A requirement exceeding $g$ cannot be met. Figure~\ref{fig:boundary} plots both rules for $g=5$.
 
+\paragraph{Sufficient evidence.}
+Let $\mathcal{S}$ contain the alternative minimal sets of facts that justify the answer, and let $F(E)$ denote the facts recoverable from the cited regions $E$. Following \citet{fever}, we define the following indicator of coverage
+\[
+ C(E)=\mathbf{1}\{\exists S\in\mathcal{S}: S\subseteq F(E)\}.
+\]
+For Figure~\ref{fig:margin}, one sufficient set contains the current margin, revised prior profit, and prior revenue. A citation covering only page A omits the correction.
+
 \paragraph{From coverage to reliance.}
-DAB assesses annotations by showing only the evidence, masking it, or masking random regions \citep[Table~4]{dab}. CiteVQA uses masking to identify crucial evidence during construction \citep{citevqa}. Our proposed test tracks how a reader updates its answer and citations. We have not tested any model on these proposed pairs of edited documents.
+DAB validates annotations with evidence-only and masking tests \citep[Table~4]{dab}. CiteVQA masks regions to identify crucial evidence \citep{citevqa}. We propose to track how answers and citations respond to edits. We leave this test to future work.
 
 
 \subsection{Paired edits for document QA}
@@ -294,8 +304,8 @@ Hold the model, prompt, and decoding setup fixed. Regenerate all derived views, 
 Report performance on both members and the fraction of pairs satisfying both expected behaviors. Conditioning on initially correct cases hides failures on original documents. For selective QA, report coverage as well as accuracy. Cluster uncertainty estimates by document to account for dependence among questions about the same document.
 
 \paragraph{Comparing access policies.}
-Under matched page, pixel, token, and tool limits, compare direct reading, one retrieval pass, and iterative inspection. Record offline indexing cost separately from online latency. If an action reveals no new evidence, compare it with another pass over the same material.
+Compare direct reading, one retrieval pass, and iterative inspection under matched page, pixel, token, and tool budgets. Separate indexing cost from query latency.
 
 \paragraph{Diagnosing a failed update.}
-After changing 104 to 112, supply page B if it was missing. Recovery suggests a retrieval problem. If B was present, check for stale OCR. A program using 96 ignores the correction. One using 112 but returning two points calls for an execution check. If the answer updates but the citation omits B, the remaining defect is attribution. With no intermediate records several causes can fit the same output.
+After changing 104 to 112, supply page B if retrieval missed it. If B was available, check for stale OCR. A program using 96 ignores the correction. Using 112 but returning two points suggests an execution error. If the answer changes correctly but the citation omits page B, the remaining error concerns attribution.
 

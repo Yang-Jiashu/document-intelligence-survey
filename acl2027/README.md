@@ -5,18 +5,20 @@
 
 The main text, conclusion and limitations occupy eight pages. References start on page 9. Appendix A compares related work and explains selection and coding. Appendix B reports quantitative sensitivity checks. Appendix C derives the coverage rules and proposes tests of reliance on evidence.
 
-## Reading the taxonomy
+## Reading the survey
 
-Figure 1 on page 2 organizes the survey by four operations. Sections 3–6 follow the same order and return to the restated profit in Figure 2. A hybrid system may perform several operations. The figure places each example under the decision discussed in the text.
+Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 combines a chronology of selected work with a constructed two-page financial report. The time intervals group works by the year of the cited version. They convey neither field-wide publication counts nor dependencies between models.
+
+Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. Figure 2 on page 3 gives 26 examples across 13 subcategories, citing 24 works. For evidence location the citations refer to evaluations of the named models.
 
 | Section | Operation | Question |
 | --- | --- | --- |
-| 3 | Evidence representation | Does the encoding preserve the link from a value to its row, year and note? |
-| 4 | Evidence acquisition | Do both the table and the revision reach the reader? |
-| 5 | Evidence reasoning | Does the calculation use the revised value? |
-| 6 | Evidence verification | What can an evaluator check from the submitted records? |
+| 3.1 | Evidence representation | Does the encoding preserve the link from a value to its row, year and note? |
+| 3.2 | Evidence acquisition | Do both the table and the revision reach the reader? |
+| 3.3 | Evidence reasoning | Does the calculation use the revised value? |
+| 3.4 | Evidence verification | What can an evaluator check from the submitted records? |
 
-The 13 branches in the second level have 26 example entries citing 24 works. The evidence location entries cite benchmark reports for the named models. The four checks in Table 1 apply across all the operations. Section 7 examines which model comparisons change when a check changes.
+Section 3.5 compares the records exposed by different methods in Table 1. Section 4 discusses applications and benchmarks, including a controlled comparison of two scoring rules. Section 5 analyzes model selection on CiteVQA and DocAttriBench. Section 6 discusses open research problems. Appendix B includes the bounds on joint pass rates and Appendix C defines the sufficient-evidence criterion.
 
 ## Build and reproduce
 
@@ -29,7 +31,7 @@ python3 check_examples.py
 python3 compare_rankings.py
 ```
 
-On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The paper and standalone figure share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
+On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The opening overview is in `overview.tex`. The paper and standalone taxonomy share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
 
 To check paragraph endings in the numbered review layout, install PyMuPDF and run `python3 check_tails.py main.pdf --threshold 50 --display`. The script measures the width of the final rendered line against the available width for each paragraph and caption. The threshold excludes headings, bibliography entries, table cells and displayed math. Lines before a display are printed separately. Recheck the paragraph and caption counts if the layout or template changes.
 
@@ -51,6 +53,6 @@ To check paragraph endings in the numbered review layout, install PyMuPDF and ru
 
 ## Review scope
 
-Table 7 contrasts the focus of four earlier surveys and two studies on ranking or selection with this narrative review. [The citation map](selection.csv) links the 90 references to the original bibliography and the section or subsection of the first textual citation, excluding the taxonomy diagram. Of 423 source keys, 72 match by key and another four by title after retaining only lowercase ASCII letters and digits. The remaining 14 cited entries are additions. Two original pairs share normalized titles. A key match can preserve an updated title. The ledger records both titles and does not imply systematic screening of every source. All [47 selections from the earlier report](selected-works.csv) remain cited.
+Table 7 contrasts the focus of four earlier surveys and two studies on ranking or selection with this narrative review. [The citation map](selection.csv) links the 90 references to the original bibliography and the first section or subsection citing each work in the text or a table, excluding diagram labels. Of 423 source keys, 72 match by key and another four by title after retaining only lowercase ASCII letters and digits. The remaining 14 cited entries are additions. Two original pairs share normalized titles. A key match can preserve an updated title. The ledger records both titles and does not imply systematic screening of every source. All [47 selections from the earlier report](selected-works.csv) remain cited.
 
 This directory is independent of the full report's synchronization script. The repository and this editorial README are not anonymous submission materials.
