@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-24T10:24:32Z",
+  "generatedAt": "2026-12-25T10:34:40Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
     {
-      "id": "github:opendatalab/MinerU:495921332",
-      "title": "MinerU · MinerU 4.5.0",
+      "id": "github:opendatalab/MinerU:497157076",
+      "title": "MinerU · MinerU 4.5.2",
       "kind": "release",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.0-released",
-      "published": "2026-12-24T09:56:28Z",
-      "updated": "2026-12-24T09:56:55Z",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.2-released",
+      "published": "2026-12-25T09:30:04Z",
+      "updated": "2026-12-25T09:30:44Z",
       "topics": [
         "layout",
         "ocr",
         "table"
       ],
-      "sourceFingerprint": "8bfba454cfb901ad914d3121e75a8d0cd427757faeaed3131b929602cc98a77a",
+      "sourceFingerprint": "a6456456369e3f81919f0da323d24d02545865369503697026d1f8098be13ae4",
       "sourceBasis": "official-release-notes",
-      "summary": "拍歪的合同、从屏幕上拍下的表格、整张展开的三折页，都可以直接交给 MinerU。4.5 会自动校正倾斜和透视变形，识别折页分界，还能从宽幅原图中识别小字。解析完成后，在 WebUI 里点击一段文字，就能回到原图核对。 ### 覆盖更多真实场景，解析精度依然稳定 Standard 档在标准集 OmniDocBench 1.6 上取得 **95.71** 分。面对扫描、倾斜、屏摄、光照不均和纸张翘曲，Standard 在 Real5-OmniDocBench 上仅降 **0.64 分（0.67%）**，在 Wild-OmniDocBench 实拍集上下降 **4.03%**。 在这两项真实场景评测中，Standard 档的总分均超过近期 SOTA 模型 PaddleOCR-VL-1.8。 | 真实场景评测集 | MinerU 4.5 Standard |",
+      "summary": "改进命令行表格显示，方便在窄终端中区分文件，也方便将完整路径保存到文件。 - **终端显示。** 资源列表和服务状态等表格统一采用无边框布局，改善中英文混排时的列对齐。列表中的长路径从左侧省略，优先显示文件名。详情、监控目录和规则中的长字段会换行显示。 - **管道与重定向。** 将表格传给其他命令或写入文件时，保留完整路径，去掉行尾多余的空格。`--json` 输出格式保持不变。 --- CLI tables make it easier to tell files apart in narrow terminals and save full paths to a file. - **Terminal output.** Resource lists and server status now use borderless tables for ",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "8bfba454cfb901ad914d3121e75a8d0cd427757faeaed3131b929602cc98a77a",
+      "summarySourceFingerprint": "a6456456369e3f81919f0da323d24d02545865369503697026d1f8098be13ae4",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -116,6 +116,29 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.19987",
+      "title": "DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.19987",
+      "published": "2026-12-12T14:17:25Z",
+      "updated": "2026-12-23T07:35:59Z",
+      "topics": [
+        "docqa",
+        "docrag",
+        "ocr"
+      ],
+      "sourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "OCR-free multi-page document question answering requires a model to both route evidence across pages and ground answers to fine-grained visual regions. Existing post-training methods for this setting often rely on question-answer supervision or teacher-distilled reasoning traces, which are costly to obtain and may transfer poorly beyond the training task. We propose DocRLVR, a ",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2612.33950",
       "title": "BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs",
       "kind": "paper",
@@ -160,29 +183,6 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.19987",
-      "title": "DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.19987",
-      "published": "2026-12-12T14:17:25Z",
-      "updated": "2026-12-23T07:35:59Z",
-      "topics": [
-        "docqa",
-        "docrag",
-        "ocr"
-      ],
-      "sourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "OCR-free multi-page document question answering requires a model to both route evidence across pages and ground answers to fine-grained visual regions. Existing post-training methods for this setting often rely on question-answer supervision or teacher-distilled reasoning traces, which are costly to obtain and may transfer poorly beyond the training task. We propose DocRLVR, a ",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
       "id": "arxiv:2612.31885",
       "title": "DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Question Answering",
       "kind": "paper",
@@ -205,30 +205,29 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2511.18434",
-      "title": "DocPTBench: Benchmarking End-to-End Photographed Document Parsing and Translation",
+      "id": "arxiv:2610.35240",
+      "title": "Reading Beyond OCR Noise: Robust Cross-Lingual RAG for Legislative Archives",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2511.18434",
-      "published": "2025-11-23T13:02:11Z",
-      "updated": "2026-12-18T07:20:16Z",
+      "url": "https://arxiv.org/abs/2610.35240",
+      "published": "2026-10-26T11:24:16Z",
+      "updated": "2026-12-19T06:29:22Z",
       "topics": [
-        "eval",
         "ocr"
       ],
-      "sourceFingerprint": "870d732ef7bdd032d720880b6ff24e49c6a3507f6d23b66fa5098660b817ddcd",
+      "sourceFingerprint": "d77d8b631a499ade31ec7e3280a1b39fc79c8273bef48baf948b7fedcdc4a190",
       "sourceBasis": "arxiv-abstract",
-      "summary": "The advent of Multimodal Large Language Models (MLLMs) has unlocked the potential for end-to-end document parsing and translation. However, prevailing benchmarks such as OmniDocBench and DITrans are dominated by pristine scanned or digital-born documents. They do not adequately represent the intricate challenges of real-world capture conditions, such as geometric distortions an",
+      "summary": "India's historical public archives present severe computer vision and document image analysis challenges: decades of parliamentary records survive only as degraded, multi-column scanned pages featuring mixed scripts, complex layouts, and dense visual noise where OCR failure is the primary obstacle to information retrieval. We present an end-to-end framework that couples vision-",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "870d732ef7bdd032d720880b6ff24e49c6a3507f6d23b66fa5098660b817ddcd",
+      "summarySourceFingerprint": "d77d8b631a499ade31ec7e3280a1b39fc79c8273bef48baf948b7fedcdc4a190",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 330,
-  "sourceLastAttempt": "2026-12-24T10:24:07Z",
+  "pendingCount": 333,
+  "sourceLastAttempt": "2026-12-25T10:34:17Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -244,7 +243,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
