@@ -1,9 +1,22 @@
 # Beyond Correct Answers
-### A Survey of Evidence Grounding and Evaluation in Multimodal Document Question Answering
+### An Evidence-Centric Survey of Multimodal Document Question Answering
 
 [Review PDF](main.pdf) · [Taxonomy](figure.pdf) · [Capability matrix and sources](capabilities.csv) · [Protocol sources](protocols.csv) · [Reference mapping](selection.csv)
 
 The main text, conclusion and limitations occupy eight pages. References start on page 9. Appendix A compares related work and explains selection and coding. Appendix B reports quantitative sensitivity checks. Appendix C derives the coverage rules and proposes tests of reliance on evidence.
+
+## Reading the taxonomy
+
+Figure 1 on page 2 organizes the survey by four operations. Sections 3–6 follow the same order and return to the restated profit in Figure 2. A hybrid system may perform several operations. The figure places each example under the decision discussed in the text.
+
+| Section | Operation | Question |
+| --- | --- | --- |
+| 3 | Evidence representation | Does the encoding preserve the link from a value to its row, year and note? |
+| 4 | Evidence acquisition | Do both the table and the revision reach the reader? |
+| 5 | Evidence reasoning | Does the calculation use the revised value? |
+| 6 | Evidence verification | What can an evaluator check from the submitted records? |
+
+The 13 branches in the second level have 26 example entries citing 24 works. The evidence location entries cite benchmark reports for the named models. The four checks in Table 1 apply across all the operations. Section 7 examines which model comparisons change when a check changes.
 
 ## Build and reproduce
 
@@ -16,7 +29,9 @@ python3 check_examples.py
 python3 compare_rankings.py
 ```
 
-On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The paper and standalone figure share `taxonomy.tex`. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
+On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The paper and standalone figure share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
+
+To check paragraph endings in the numbered review layout, install PyMuPDF and run `python3 check_tails.py main.pdf --threshold 50 --display`. The script measures the width of the final rendered line against the available width for each paragraph and caption. The threshold excludes headings, bibliography entries, table cells and displayed math. Lines before a display are printed separately. Recheck the paragraph and caption counts if the layout or template changes.
 
 ## Evidence and protocols
 
@@ -36,6 +51,6 @@ On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The paper and s
 
 ## Review scope
 
-Table 7 contrasts the focus of four earlier surveys and two studies on ranking or selection with this narrative review. [The citation map](selection.csv) links the 90 references to their first cited section and the original bibliography. Of 423 source keys, 72 match by key and another four by title after retaining only lowercase ASCII letters and digits. The remaining 14 cited entries are additions. Two original pairs share normalized titles. A key match can preserve an updated title. The ledger records both titles and does not imply systematic screening of every source. All [47 selections from the earlier report](selected-works.csv) remain cited.
+Table 7 contrasts the focus of four earlier surveys and two studies on ranking or selection with this narrative review. [The citation map](selection.csv) links the 90 references to the original bibliography and the section or subsection of the first textual citation, excluding the taxonomy diagram. Of 423 source keys, 72 match by key and another four by title after retaining only lowercase ASCII letters and digits. The remaining 14 cited entries are additions. Two original pairs share normalized titles. A key match can preserve an updated title. The ledger records both titles and does not imply systematic screening of every source. All [47 selections from the earlier report](selected-works.csv) remain cited.
 
 This directory is independent of the full report's synchronization script. The repository and this editorial README are not anonymous submission materials.

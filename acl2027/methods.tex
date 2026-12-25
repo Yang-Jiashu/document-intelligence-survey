@@ -13,13 +13,13 @@
 \toprule
 \textbf{System} & \textbf{Source unit} & \textbf{A} & \textbf{L} & \textbf{S} & \textbf{C} & \textbf{Record or condition for inspection}\\
 \midrule
-\band{steel}{Page representation}
+\band{clay}{Evidence representation}
 DocLLM & OCR token & \outrec & \unspec & \unspec & \unspec & Input boxes do not identify the selected source.\\
 mPLUG-DocOwl2 & Page & \outrec & \outrec & \outrec & \unspec & Explanation names the page when requested.\\
 DeepSeek-OCR & Block & \na & \outrec & \na & \na & Layout prompt returns text with coordinates.\\
 MinerU2.5 & Element & \na & \outrec & \na & \na & Parsed content retains the layout boxes.\\
 \midrule
-\band{jade}{Retrieval and adaptive reading}
+\band{jade}{Evidence acquisition}
 ColPali & Page & \na & \outrec & \na & \na & Ranked page identifiers in retrieval mode.\\
 PULSAR & Page & \outrec & \logrec & \unspec & \unspec & Log both retrieval passes in the full pipeline.\\
 VisRAG & Page & \outrec & \logrec & \unspec & \unspec & Retain the images supplied to the reader.\\
@@ -28,14 +28,14 @@ DocLens & Page, block & \outrec & \logrec & \logrec & \unspec & Candidate ration
 DocPilot & Page, region & \outrec & \logrec & \unspec & \logrec & Keep tool calls and Python when invoked.\\
 RouteDRAG & Chunk, entity & \outrec & \logrec & \unspec & \unspec & Agent tools retain references to source objects.\\
 \midrule
-\band{clay}{Reasoning with tables and charts}
+\band{iris}{Evidence reasoning}
 OpenTab & Table & \outrec & \logrec & \unspec & \logrec & Save selected tables and SQLite queries.\\
 TableRAG & Text, table & \outrec & \logrec & \unspec & \logrec & SQL is conditional on finding a schema.\\
 TinyChart & Chart & \outrec & \unspec & \unspec & \logrec & Program mode exposes Python before execution.\\
 PoTable & Table rows & \outrec & \logrec & \unspec & \logrec & Inspect stage programs and table states.\\
 TaPERA & Table & \outrec & \logrec & \unspec & \logrec & Subquestions have separate Python results.\\
 \midrule
-\band{iris}{Grounded answers under specified evaluation protocols}
+\band{steel}{Evidence verification under grounding protocols}
 GPT-5.4 & Element box & \outrec & \outrec & \outrec & \unspec & CiteVQA requests inline evidence references.\\
 Gemini-3.1-Pro-Preview & Element box & \outrec & \outrec & \outrec & \unspec & CiteVQA treats a note as a separate element.\\
 Qwen3-VL-32B & Region box & \outrec & \outrec & \outrec & \unspec & DAB requests a box after each sentence.\\

@@ -12,40 +12,40 @@
 \textbf{Study} & \textbf{Main comparison}\\
 \midrule
 \citet{ding} & Integration of text, vision and layout, and training strategies\\
-\citet{gao2025scalingbeyondcontext} & Retrieval by domain, modality and granularity\\
-\citet{xu} & How architectures represent and manage evidence across pages\\
+\citet{gao2025scalingbeyondcontext} & Retrieval granularity and finer evaluation of visual evidence\\
+\citet{xu} & Managing evidence across pages and assessing grounding\\
 \citet{tong} & Long-document tasks from parsing to generation and evaluation\\
 \midrule
 \citet{smudge} & Ranking changes after matching answers to positions in OCR text\\
 \citet{kwon} & Ranking quality and regret when selecting a model from a task description\\
 \midrule
-\textbf{\textcolor{ink}{This survey}} & Which source records can be checked, which checks affect scores, and when they change model choice\\
+\textbf{\textcolor{ink}{This survey}} & How four operations on evidence determine what can be checked and how scores affect model choice\\
 \bottomrule
 \end{tabularx}
-\caption{Four related surveys and two studies of model ranking and selection. Rows summarize the principal question in each study.}
+\caption{Four related surveys and two studies of model ranking and selection. Rows summarize the principal question and scope of each of the six studies.}
 \label{tab:prior}
 \end{table}
 
 \paragraph{Bibliographic record.}
-Of 423 starting entries, 421 had distinct titles after lowercasing and retaining only letters and digits. We matched 72 of our 90 citations by BibTeX key and four more by normalized title. The 14 additions include surveys, protocols and work on citation faithfulness and model selection. This mapping tracks provenance. Unmatched entries are not a count of papers rejected in screening.
+Of 423 starting entries, 421 had distinct titles after lowercasing and retaining only letters and digits. We matched 72 of our 90 citations by BibTeX key and four more by normalized title. The 14 additions cover surveys, protocols, citation faithfulness and model selection. This retrospective mapping tracks provenance. Unmatched entries do not tell us how many papers failed any particular screening criterion.
 
 \paragraph{Inclusion.}
-We selected work available by December 2026 on representing, selecting, interpreting, or checking document evidence. This includes earlier methods when their distinctions still matter. We excluded general visual QA, recognition and training studies without a direct link to document evidence. Our sample cannot estimate publication frequencies.
+We selected work available by December 2026 on representing, selecting, interpreting, or checking document evidence. This includes earlier methods when their distinctions still matter. We excluded general visual QA, recognition and training studies without a direct link to document evidence. The sample cannot establish publication trends.
 
 \paragraph{Selection for comparison.}
-Table~\ref{tab:systems} samples 21 settings with identifiable outputs or internal records across four stages. Table~\ref{tab:rules} contrasts eleven protocols that vary the unit or combination of checks. For reanalysis we need paired scores on the same models. CiteVQA reports page and region measures together. DocAttriBench (DAB) compares general and attribution models across seven subsets. We retain all models in both primary analyses.
+Table~\ref{tab:systems} samples 21 settings with identifiable outputs or internal records across the four branches. Table~\ref{tab:rules} contrasts eleven protocols that vary the unit or combination of checks. For reanalysis we need paired scores on the same models. CiteVQA reports page and region measures together. DocAttriBench (DAB) compares general and attribution models across seven subsets. We keep all models in both analyses.
 
 \subsection{Coding the capability matrix}
 
-We distinguish direct outputs (D) from intermediate records (I) that may require logging or a tool call. Set denotes boxes linked to the whole answer. NR means the record is undocumented in this setting. A dash marks a check outside the task. We code each column separately for the specified task and prompt.
+We distinguish direct outputs (D) from intermediate records (I) that may require logging or a tool call. Set denotes boxes linked to the whole answer. NR means the record is undocumented in this setting. A dash marks a check outside the task. Each column is coded for the task and prompt in that row.
 
-\paragraph{Represent.}
+\paragraph{Representation.}
 DocLLM consumes OCR locations \citep{wang2024docllm}. DocOwl2 can cite pages in explanations \citep{ye2024docowl2}. DeepSeek-OCR and MinerU2.5 can locate transcribed content \citep{deepseek2025ocr,liu2025mineru25}. Only the second example links a QA statement to a page.
 
-\paragraph{Retrieve.}
-ColPali ranks pages \citep{faysse2024colpali}. In PULSAR, VisRAG and RegionRAG, the reader receives selected pages or crops \citep{constable2026pulsarpooledunifiedlateinteraction,yu2024visrag,li2025regionrag}. DocLens, DocPilot and RouteDRAG can expose intermediate rationales, tools or routing decisions \citep{zhu2025doclens,liang2026docpilotinteractiveagentorchestration,chen2026routedraglearningroutecontrol}.
+\paragraph{Acquisition.}
+ColPali ranks pages \citep{faysse2024colpali}. In PULSAR, VisRAG and RegionRAG, the reader receives selected pages or crops \citep{constable2026pulsarpooledunifiedlateinteraction,yu2024visrag,li2025regionrag}. DocLens, DocPilot and RouteDRAG can expose intermediate tool or search records \citep{zhu2025doclens,liang2026docpilotinteractiveagentorchestration,chen2026routedraglearningroutecontrol}.
 
-\paragraph{Reason.}
+\paragraph{Reasoning.}
 OpenTab and TableRAG use SQL \citep{kong2024opentab,yu2025tablerag}. TinyChart, PoTable, and TaPERA generate programs for charts, staged table operations and subquestions \citep{zhang2024tinychart,potable2024,zhao2024tapera}. Replay requires the original inputs.
 
 \begin{table*}[t]
@@ -77,7 +77,7 @@ DocAttriBench & DocVQA & 55/167 & 32.9\% & \pctbar{13.16} & 42/126 (33.3\%)\\
 \label{tab:reversal}
 \end{table*}
 
-\paragraph{Grounded generation.}
+\paragraph{Verification.}
 CiteVQA requests inline references from GPT-5.4 and Gemini-3.1-Pro-Preview \citep[Appendix~E.2]{citevqa}. A table is one element and a note can be another. Calculations need no separate reference. The DAB prompt for Qwen3-VL-32B requests one box per sentence. We code this as a direct link. For VISA-7B and MAPPET-8B we code the supporting box set documented for evaluation. In all three cases the DAB metric scores the set independently of sentence alignment \citep[Section~4.1]{dab}. Thus exchanging the boxes of two sentences can preserve the score.
 
 \paragraph{A borderline case.}
@@ -94,7 +94,7 @@ We use Tables~2 and~12 of CiteVQA v2 and Table~5 of DAB as printed to one decima
 \paragraph{Denominators.}
 In CiteVQA, 20 models yield 190 pairs. Table~\ref{tab:loc} drops pairs tied on any of the four localization scores. Dropping ties only in the two columns being compared gives 26/190 reversals for page versus box recall, 2/188 for box recall versus precision, and 1/189 for box recall versus F1 on Overall. The small F1 count alone would be hard to interpret because F1 includes recall.
 
-In DAB, 19 models yield 171 pairs per subset before ties. A pair can contribute once per subset. Table~\ref{tab:reversal} drops ties on either answer or joint score. Requiring a five-point answer gap retains 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. The threshold describes a margin on the leaderboard and has no significance interpretation.
+In DAB, 19 models yield 171 pairs per subset before ties. A pair can contribute once per subset. Table~\ref{tab:reversal} drops ties on either answer or joint score. Requiring a five-point answer gap retains 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. The five-point margin tests sensitivity to the size of the reported score difference. It has no special statistical interpretation.
 
 
 \begin{table}[t]
@@ -121,10 +121,10 @@ Mean & & & \textbf{8.47} & \textbf{0.11}\\
 \end{table}
 
 \paragraph{Which subsets drive the result?}
-SlideVQA and MMLongBench-Doc both have reversal rates above 30\%. With a five-point margin, each still exceeds 26\%. Yet together they illustrate opposite outcomes at the top of the ranking. The answer winner gives up 22.0 joint points on the first subset and none on the second. The pair counts weight differences far down the leaderboard as heavily as differences at the top.
+SlideVQA and MMLongBench-Doc both have reversal rates above 30\%. With a five-point margin, each still exceeds 26\%. Yet together they illustrate opposite outcomes at the top of the ranking. The answer winner gives up 22.0 joint points on the first subset and none on the second. Every eligible pair receives the same weight, regardless of its position in the ranking.
 
 \paragraph{Choosing a winner.}
-Table~\ref{tab:subsets} shows the contribution of every subset to the mean. All maxima are unique in both main pools. The full pool loses $59.3/7$ points on average. In the zero-shot pool, the only nonzero term comes from VisualWebB. InternVL3.5-38B leads on answers (65.2) but trails Qwen3-VL-32B on joint correctness (20.2 versus 21.0).
+Table~\ref{tab:subsets} shows the loss for each subset. The leaders are unique in the two main pools. The full pool loses $59.3/7$ points on average. In the zero-shot pool, the only nonzero term comes from VisualWebB. InternVL3.5-38B leads on answers (65.2) but trails Qwen3-VL-32B on joint correctness by 0.8 points (20.2 versus 21.0).
 
 \subsection{Sensitivity to candidates and close scores}
 
@@ -145,21 +145,21 @@ MAPPET-I-8B & 187/793 & 5/7 & 5.50\\
 All four & 296/1,147 & 5/7 & 8.47\\
 \bottomrule
 \end{tabular*}
-\caption{Adding attribution models to the same 15 zero-shot rows. Top counts subsets where the answer leader falls short of the best joint score. Each individual addition starts from the original 15.}
+\caption{Adding attribution models to the same 15 zero-shot rows. Top counts subsets where the answer leader falls short of the best joint score. Each individual addition starts from the original pool of 15 models.}
 \label{tab:additions}
 \end{table}
 
 \paragraph{Adding one specialist.}
-The largest reversal rate among the individual additions comes from VISA-7B. The largest mean loss comes from MAPPET-8B (Table~\ref{tab:additions}). On VisualMRC, VISA-7B ties the answer leader Qwen3-VL-32B at 36.6 jointly. This incurs zero loss. An arbitrary tie break could incorrectly count a change of winner.
+The largest reversal rate among the individual additions comes from VISA-7B. The largest mean loss comes from MAPPET-8B (Table~\ref{tab:additions}). On VisualMRC, VISA-7B ties the answer leader Qwen3-VL-32B at 36.6 jointly. This incurs zero loss. An arbitrary tie break could incorrectly count this outcome as a change of winner.
 
 \paragraph{Allowing near-tied models.}
-For a fixed pool and subset $s$, let
+For subset $s$ in a fixed pool, define the set of eligible models as
 \[
  T_s(\epsilon)=\{m:A_s(m)\geq \max_k A_s(k)-\epsilon\}.
 \]
-For each member, subtract its joint score from the best in the entire pool. Average the seven minima and the seven maxima separately to obtain the endpoints in Table~\ref{tab:tolerance}. Increasing $\epsilon$ can only expand the interval. We assign no probabilities to eligible choices.
+For each member, subtract its joint score from the best in the entire pool. Average the seven minima and the seven maxima separately to obtain the endpoints in Table~\ref{tab:tolerance}. Increasing $\epsilon$ can only expand the interval. We place no distribution on these choices.
 
-For the 15 zero-shot models and $\epsilon=0.1$, Qwen3-VL-32B narrowly leads InternVL3.5-8B on VisualMRC (68.2 to 68.1) and Qwen2.5-VL-32B on VISA (56.5 to 56.4). Their joint scores are 36.6 versus 2.9 and 18.3 versus 0.6. Taking the lower joint score in each case and adding the VisualWebB loss gives $(33.7+17.7+0.8)/7=7.46$ after rounding.
+For the 15 zero-shot models and $\epsilon=0.1$, Qwen3-VL-32B narrowly leads InternVL3.5-8B on VisualMRC (68.2 to 68.1) and Qwen2.5-VL-32B on VISA (56.5 to 56.4). Their joint scores are 36.6 versus 2.9 and 18.3 versus 0.6. Adding these two losses to the one on VisualWebB gives $(33.7+17.7+0.8)/7$, or a worst-case mean loss of 7.46 joint-score points across the seven subsets.
 
 
 \begin{table}[t]
@@ -187,15 +187,15 @@ Qwen2.5-VL-32B & 141/591 & 1/7 & 0.11\\
 \textbf{Qwen3-VL-32B} & \textbf{148/590} & \textbf{6/7} & \textbf{4.97}\\
 \bottomrule
 \end{tabular*}
-\caption{Leaving out one zero-shot model at a time. Each remaining pool has 14 models. Top and mean loss are defined as in Table~\ref{tab:loss}. The interval covers both ways to break a tie in the answer ranking.}
+\caption{Leaving out one zero-shot model at a time. Each remaining pool has 14 models. Top and mean loss are defined as in Table~\ref{tab:loss}. The interval covers both ways to break a tie in the answer ranking on VisualWebB.}
 \label{tab:loo}
 \end{table}
 
 \paragraph{Ties after deletion.}
-Table~\ref{tab:loo} recomputes every result from the remaining rows. After omitting InternVL3.5-38B, InternVL3.5-8B and Qwen2.5-VL-32B tie at an answer score of 64.0 on VisualWebB. Their joint scores are 17.6 and 19.3. Relative to the best joint score of 21.0, the resulting mean losses are $3.4/7$ and $1.7/7$. Both choices change the winner. The interval reflects tie breaking alone.
+Table~\ref{tab:loo} recomputes every result from the remaining rows. After omitting InternVL3.5-38B, InternVL3.5-8B and Qwen2.5-VL-32B tie at an answer score of 64.0 on VisualWebB. Their joint scores are 17.6 and 19.3. Relative to the best joint score of 21.0, the resulting mean losses are $3.4/7$ and $1.7/7$. Both choices change the winner. Only the tie break varies.
 
 \paragraph{Dependence on the leading model.}
-Removing Qwen3-VL-32B raises the zero-shot reversal rate from 21.9\% to 25.1\%. Its effect on selection is more pronounced. The answer winner loses on six subsets after removal, compared with one before. Removing any of the other fourteen models leaves that count at one.
+Removing Qwen3-VL-32B raises the zero-shot reversal rate from 21.9\% to 25.1\%. Its effect on selection is more pronounced. The answer winner loses on six subsets after removal, compared with one before. The count stays at one when any of the other fourteen zero-shot models is removed.
 
 \subsection{Choosing one system across domains}
 
@@ -218,11 +218,11 @@ MMLongBench-Doc & 29.0 & 27.6 & $-1.4$\\
 Mean & 25.93 & 37.01 & $\mathbf{+11.09}$\\
 \bottomrule
 \end{tabular*}
-\caption{Joint scores after selecting by mean answer score (Qwen3-VL-32B) or mean joint score (MAPPET-8B) on the other six DAB subsets. Differences are computed before rounding. A negative difference favors the answer-based choice.}
+\caption{Joint scores after selecting by mean answer score (Qwen3-VL-32B) or mean joint score (MAPPET-8B) on the other six DAB subsets. Differences are computed before rounding. A negative value favors the model selected by its mean answer score.}
 \label{tab:fixed}
 \end{table}
 
-A user who cannot switch models between domains can rank each model by its mean over all seven subsets. In the full pool, Qwen3-VL-32B wins on answers (63.96 versus 58.53 for MAPPET-8B). MAPPET-8B wins on joint score by 11.09 points. This exceeds 8.47 for separate choices. For instance, on VisualMRC the subset-specific answer winner also wins jointly. Fixing one model across domains removes this advantage.
+A user who cannot switch models between domains can rank each model by its mean over all seven subsets. In the full pool, Qwen3-VL-32B wins on answers (63.96 versus 58.53 for MAPPET-8B). MAPPET-8B wins on joint score by 11.09 points. This exceeds 8.47 for separate choices. For instance, on VisualMRC the subset-specific answer winner also wins jointly. Committing to one model for every domain eliminates that advantage.
 
 \paragraph{Leaving one subset out.}
 We select on six subsets and compare the two choices on the seventh. Both winners remain the same in every fold, so the mean signed difference is again 11.09 (Table~\ref{tab:fixed}). On MMLongBench-Doc, the joint-based choice trails by 1.4. Within the zero-shot pool both criteria always select Qwen3-VL-32B, yielding a difference of zero. We hold out a subset only from the selection calculation. The models may have seen related data in training, and the seven folds overlap.
@@ -271,7 +271,7 @@ Under the assumptions in Table~\ref{tab:threshold}, let $g>0$ be the number of c
 respectively. With a fixed hit count, every extra box reduces F1 when $h>0$, whereas recall stays fixed. The smallest passing hit counts are $\lfloor(g+e)/3\rfloor+1$ and $\lceil3g/5\rceil$. A requirement exceeding $g$ cannot be met. Figure~\ref{fig:boundary} plots both rules for $g=5$.
 
 \paragraph{From coverage to reliance.}
-DAB assesses annotations by showing only the evidence, masking it, or masking random regions \citep[Table~4]{dab}. CiteVQA uses masking to identify crucial evidence during construction \citep{citevqa}. Our proposed test tracks how a reader updates its answer and citations. These edits have not been run on models.
+DAB assesses annotations by showing only the evidence, masking it, or masking random regions \citep[Table~4]{dab}. CiteVQA uses masking to identify crucial evidence during construction \citep{citevqa}. Our proposed test tracks how a reader updates its answer and citations. We have not tested any model on these proposed pairs of edited documents.
 
 
 \subsection{Paired edits for document QA}
@@ -282,19 +282,19 @@ We propose three controlled edits to Figure~\ref{fig:margin}.
 Replace the restated profit of 104 with 112. Keep revenue at 800, the current margin at 15\%, and the note in place. The restated margin rises to 14\%, so the increase falls to one point. The citation should stay on the same note. A correct location can conceal a stale answer.
 
 \paragraph{Move the note.}
-Move the correction to a different page and update its cross-reference. Leave no copy on the original page. The answer should stay at two points and the citation should move. Check that retrieval found the new page before attributing a stale citation to the reader.
+Move the correction to a different page and update its cross-reference. Leave no copy on the original page. The answer should stay at two points and the citation should move. Check that retrieval found the new page before attributing a stale reference to the final answer generator.
 
 \paragraph{Edit a distractor.}
-Add another division with the same prior profit of 104. Change only that division's value to 120. Neither the answer nor the cited source for the target division should change. A response that tracks the distractor calls for checking the entity link.
+Add another division with the same prior profit of 104. Change only that division's value to 120. Neither the answer nor the cited source for the target division should change. If the response tracks the distractor, check which division the reader associated with the profit.
 
 \subsection{Controls and reporting}
 
-Hold the model, prompt, and decoding setup fixed. Regenerate all derived views, including OCR, cached crops, indexes, and structured tables. Have a second reader check that edits preserve answerability and record alternative sources. Include an irrelevant edit as a control. For deliberately unanswerable questions, allow abstention as in document evaluation settings such as DUDE and MMLongBench-Doc \citep{dude2023,mmlongbenchdoc2024}.
+Hold the model, prompt, and decoding setup fixed. Regenerate all derived views, including OCR, cached crops, indexes, and structured tables. Have a second reader check that edits preserve answerability and record alternative sources. Include an irrelevant edit as a control. For deliberately unanswerable questions, allow the reader to abstain, as in DUDE and MMLongBench-Doc \citep{dude2023,mmlongbenchdoc2024}.
 
-Report performance on both members and the fraction of pairs satisfying both expected behaviors. Conditioning on initially correct cases hides failures on original documents. For selective QA, report coverage and cluster uncertainty estimates by source document.
+Report performance on both members and the fraction of pairs satisfying both expected behaviors. Conditioning on initially correct cases hides failures on original documents. For selective QA, report coverage as well as accuracy. Cluster uncertainty estimates by document to account for dependence among questions about the same document.
 
 \paragraph{Comparing access policies.}
-Under matched page, pixel, token, and tool limits, compare direct reading, one retrieval pass, and iterative inspection. Record offline indexing cost separately from online latency. If another action reveals no new material, compare it with another reasoning pass on the same input.
+Under matched page, pixel, token, and tool limits, compare direct reading, one retrieval pass, and iterative inspection. Record offline indexing cost separately from online latency. If an action reveals no new evidence, compare it with another pass over the same material.
 
 \paragraph{Diagnosing a failed update.}
 After changing 104 to 112, supply page B if it was missing. Recovery suggests a retrieval problem. If B was present, check for stale OCR. A program using 96 ignores the correction. One using 112 but returning two points calls for an execution check. If the answer updates but the citation omits B, the remaining defect is attribution. With no intermediate records several causes can fit the same output.

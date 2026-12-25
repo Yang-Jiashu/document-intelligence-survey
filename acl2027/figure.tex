@@ -1,6 +1,11 @@
-\documentclass[11pt,border=6pt]{standalone}
+\documentclass[11pt,border=7pt]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{times,tikz}
+\usepackage{times,tikz,natbib,bibentry}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\setcitestyle{authoryear,round,aysep={,}}
+\bibliographystyle{acl_natbib}
 \begin{document}
+\nocite{*}
+\nobibliography{refs}
 \input{taxonomy}
 \end{document}
