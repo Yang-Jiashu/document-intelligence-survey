@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-26",
   "items": [
     {
       "adapter": "OCRBenchV2Adapter",
@@ -11,7 +11,7 @@
       "errorKind": "structure",
       "status": "needs-review",
       "message": "ocrbench-v2-full: OCRBench table 0 not found",
-      "date": "2026-12-25"
+      "date": "2026-12-26"
     }
   ]
 }
