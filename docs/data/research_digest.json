@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-25T10:34:40Z",
+  "generatedAt": "2026-12-26T09:59:54Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
     {
-      "id": "github:opendatalab/MinerU:497157076",
-      "title": "MinerU · MinerU 4.5.2",
+      "id": "github:opendatalab/MinerU:498079180",
+      "title": "MinerU · MinerU 4.5.4",
       "kind": "release",
-      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.2-released",
-      "published": "2026-12-25T09:30:04Z",
-      "updated": "2026-12-25T09:30:44Z",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.4-released",
+      "published": "2026-12-26T05:31:17Z",
+      "updated": "2026-12-26T05:31:56Z",
       "topics": [
         "layout",
         "ocr",
         "table"
       ],
-      "sourceFingerprint": "a6456456369e3f81919f0da323d24d02545865369503697026d1f8098be13ae4",
+      "sourceFingerprint": "ce4736d52a6bcb71fa1f872742ec6cebd27a19f70f83f5acca37fb3a6bec9295",
       "sourceBasis": "official-release-notes",
-      "summary": "改进命令行表格显示，方便在窄终端中区分文件，也方便将完整路径保存到文件。 - **终端显示。** 资源列表和服务状态等表格统一采用无边框布局，改善中英文混排时的列对齐。列表中的长路径从左侧省略，优先显示文件名。详情、监控目录和规则中的长字段会换行显示。 - **管道与重定向。** 将表格传给其他命令或写入文件时，保留完整路径，去掉行尾多余的空格。`--json` 输出格式保持不变。 --- CLI tables make it easier to tell files apart in narrow terminals and save full paths to a file. - **Terminal output.** Resource lists and server status now use borderless tables for ",
+      "summary": "带噪点的扫描件现在能更快地生成切图，结果包也更小。本版还修复了文档库并发入库和目录监听恢复时可能遗漏文件的问题。 - **扫描件切图。** 各档位生成的切图统一使用有损 WebP（`quality=90`、`method=0`）。在用户提供的 36 页合成扫描件上，本地测试中切图处理耗时从 2.56 秒降至 0.28 秒，默认结果包合计从 7.12 MB 降至 1.16 MB。实际收益取决于页面内容。有损压缩可能改变细线和色彩边缘的像素。#5927 - **文档库。** 多个刷新任务同时发现同一新文件时，文档库会一并保存文件哈希和首次解析任务。目录监听因错误中断后会自动重连，恢复时补扫一次，找回中断期间的变更。#5935 #5934 - **Word 和网页。** 保留 Word",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "a6456456369e3f81919f0da323d24d02545865369503697026d1f8098be13ae4",
+      "summarySourceFingerprint": "ce4736d52a6bcb71fa1f872742ec6cebd27a19f70f83f5acca37fb3a6bec9295",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -226,8 +226,8 @@
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 333,
-  "sourceLastAttempt": "2026-12-25T10:34:17Z",
+  "pendingCount": 335,
+  "sourceLastAttempt": "2026-12-26T09:59:30Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -243,7 +243,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-25",
+    "day": "2026-12-26",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
