@@ -28,7 +28,7 @@ keys = set(re.findall(r"^@\w+\{([^,]+),", (HERE/'refs.bib').read_text(), re.M))
 assert all(r['bibkey'] in keys for r in rows)
 assert len({r['bibkey'] for r in rows}) == 28
 W,H = 1100,646
-ink,muted,sepia = '#213441','#3B4D55','#614622'
+ink,muted,sepia = '#142735','#243540','#503310'
 colors=[('Representation','#935815','#FEF1CE'),('Acquisition','#116953','#DFF5E5'),
         ('Reasoning','#6A4299','#EAE2FE'),('Verification','#2E528F','#D6DCF3')]
 bold,roman='Times-Bold','Times-Roman'
@@ -127,15 +127,15 @@ def entry(x,y,r):
     glyph(x+8,y-14.5,op,0.54)
     x+=26
     name=r['name']
-    size=22
+    size=22.8
     w=stringWidth(name,bold,size)
     assert w<166,(name,w)
     c.setFillColor(HexColor(bg))
     c.roundRect(x-3,y-3.4,w+6,21.2,2,fill=1,stroke=0)
     text(x,y,name,size,bold)
     sub=r['focus']
-    assert stringWidth(sub,roman,16.9)<167,sub
-    text(x,y-20,sub,16.9,roman,muted)
+    assert stringWidth(sub,roman,18.4)<167,sub
+    text(x,y-20,sub,18.4,roman,muted)
     links.append((x-30,y-4,w+33,23,'https://arxiv.org/abs/'+r['arxiv']))
 
 def draw():
@@ -146,8 +146,8 @@ def draw():
     c.restoreState()
     text(63,617,'Large language models and systems for document QA',27,bold)
     text(1037,617,'2023–2026',23,bold,sepia,'right')
-    text(63,594,'Logos identify projects, model families or affiliated organizations.',17.5,roman,muted)
-    text(925,594,'Follow the scroll',17.5,roman,muted,'right')
+    text(63,594,'Dates mark first paper submissions. Logos identify projects, families or organizations.',17.5,roman,muted)
+    text(925,594,'Read in order',17.5,roman,muted,'right')
     for x,k in [(950,1),(984,-1),(1018,1)]:
         stroke(x-10*k,599,x+10*k,599,muted,1.4)
         for dy in (-4,4):
@@ -166,7 +166,7 @@ def draw():
         lab=calendar.month_abbr[t.month]
         if t.month!=u.month: lab+='–'+calendar.month_abbr[u.month]
         lab+=' '+str(u.year)
-        text(center,cy-6.0,lab,17.2,bold,sepia,'center')
+        text(center,cy-6.0,lab,18.3,bold,sepia,'center')
         if j<4:
             mid=center+97.5
             v=cy+([[4,-3,-5,1.0],[4,-2,-4,-1],[2,-1,-3,1]][r][j])
@@ -193,7 +193,8 @@ def write_tex():
         lines.append(r'\scrolltarget'+''.join('{%.3f}'%k for k in [x+2.42,y+2.42,w-4.84,h-4.84])+'{'+url+'}%')
     (HERE/'reading.tex').write_text('\n'.join(lines+[r'\end{picture}%',r'\endgroup','']))
     def ref(r):
-        return r'%s & \S3.%s & \citep{%s}'%(r['name'],r['operation'],r['bibkey'])
+        return r'%s & \href{https://arxiv.org/abs/%s}{%s} & \S3.%s & \citep{%s}'%(
+            r['name'],r['arxiv'],r['submitted'][2:],r['operation'],r['bibkey'])
     lines=['% Generated from timeline.csv. Read down the left half, then down the right.']
     for i,(a,b) in enumerate(zip(rows[:15],rows[15:])):
         if i in (5,10):lines.append(r'\addlinespace[3pt]')

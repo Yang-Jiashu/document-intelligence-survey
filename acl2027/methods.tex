@@ -7,8 +7,8 @@
 \newcommand{\band}[2]{\multicolumn{7}{@{}l}{\textcolor{#1}{\bfseries #2}}\\}
 \newcommand{\outrec}{\textcolor{jade}{\textbf{D}}}
 \newcommand{\logrec}{\textcolor{clay}{\textbf{I}}}
-\newcommand{\unspec}{\textcolor{black!70}{NR}}
-\newcommand{\na}{\textcolor{black!65}{--}}
+\newcommand{\unspec}{\textcolor{black!85}{NR}}
+\newcommand{\na}{\textcolor{black!78}{--}}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccl@{}}
 \toprule
 \textbf{System} & \textbf{Source unit} & \textbf{A} & \textbf{L} & \textbf{S} & \textbf{C} & \textbf{Evidence available for inspection}\\
@@ -43,6 +43,6 @@ VISA-7B & Region box & \outrec & \outrec & Set & \unspec & DAB scores the set of
 MAPPET-8B & Region box & \outrec & \outrec & Set & \unspec & DAB scores the set of boxes for the answer.\\
 \bottomrule
 \end{tabular*}
-\caption{Verification capabilities in 21 settings. A = answer, L = source location, S = claim-to-source link for checking support, C = executable computation. \outrec{} denotes a direct output, \logrec{} an intermediate record requiring access, Set an answer-level collection, NR undocumented in this setting, and -- outside the task. Codes describe what can be inspected. They do not certify correctness. Appendix~\ref{app:selection} gives coding rules and sources.}
+\caption{Author coding of 21 published settings. A = answer, L = source location, S = claim-to-source link for checking support, C = executable computation. \outrec{} denotes a direct output, \logrec{} an intermediate record requiring access, Set an answer-level collection, NR undocumented in this setting, and -- outside the task. Codes describe what can be inspected. They do not certify correctness. Appendix~\ref{app:selection} gives coding rules and sources.}
 \label{tab:systems}
 \end{table*}

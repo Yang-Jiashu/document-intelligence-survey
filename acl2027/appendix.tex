@@ -34,11 +34,11 @@ The 423 starting entries have 421 distinct titles after case and punctuation nor
 We selected work available by December 2026 on representing, selecting, interpreting, or checking document evidence. This includes earlier methods when their distinctions still matter. We excluded general visual QA, recognition and training studies without a direct link to document evidence. The sample cannot establish publication trends.
 
 \paragraph{Selection for comparison.}
-Table~\ref{tab:systems} samples 21 settings with identifiable outputs or internal records across the four branches. Table~\ref{tab:rules} contrasts eleven protocols that vary the unit or combination of checks. For reanalysis we need paired scores on the same models. CiteVQA reports page and region measures together. DocAttriBench (DAB) compares general and attribution models across seven subsets. We keep all models in both analyses.
+We chose 21 settings with identifiable outputs or intermediate records and eleven protocols with distinct checks. One paper may supply several settings. We use published scores for all 20 CiteVQA models and all 19 DocAttriBench (DAB) models. We had paired model means for each comparison. We did not collect item-level predictions or run any of the models.
 
 \subsection{Coding the capability matrix}
 
-We distinguish direct outputs (D) from intermediate records (I) that may require logging or a tool call. Set denotes boxes linked to the whole answer. NR means the record is undocumented in this setting. A dash marks a check outside the task. Each column is coded for the task and prompt in that row.
+We coded each task and prompt from the cited papers and public materials. D denotes a direct output and I an intermediate record. Set denotes boxes linked to an entire answer. NR means undocumented in this setting. A dash marks a check outside the task. This coding requires judgment, especially when records are optional outputs.
 
 \paragraph{Representation.}
 DocLLM consumes OCR locations \citep{wang2024docllm}. DocOwl2 can cite pages in explanations \citep{ye2024docowl2}. DeepSeek-OCR and MinerU2.5 can locate transcribed content \citep{deepseek2025ocr,liu2025mineru25}. Only the second example links a QA statement to a page.
@@ -74,7 +74,7 @@ DocAttriBench & DocVQA & 55/167 & 32.9\% & \pctbar{13.16} & 42/126 (33.3\%)\\
  & \textbf{All seven subsets} & \textbf{296/1,147} & \textbf{25.8\%} & \pctbar{10.32} & 171/824 (20.8\%)\\
 \bottomrule
 \end{tabular*}
-\caption{How often does the model with the higher answer score lose under joint scoring? We count strict reversals among untied pairs within each row. Bars show the rate on a common scale. The last column requires an answer gap of at least five points. CiteVQA uses its published overall scores. DAB totals count a pair once per eligible subset.}
+\caption{Recomputed reversals between mean answer and joint scores. Each row excludes ties on either score. The last column also requires an answer gap of five points or more. CiteVQA Overall uses the reported aggregate columns. DAB totals count each model pair once for every subset where both comparisons are untied.}
 \label{tab:reversal}
 \end{table*}
 
@@ -93,7 +93,7 @@ DocLens can cite a page in a candidate rationale. The final answer need not incl
 We use Tables~2 and~12 of CiteVQA v2 and Table~5 of DAB as printed to one decimal place. We never compare scores across papers. CiteVQA Overall is a separate published result. For DAB we exclude the Avg column. Table~5 groups VISA-7B with the three MAPPET variants, although Section~4.2 also lists it among zero-shot models. We follow the table headings and report the alternative with VISA-7B added separately.
 
 \paragraph{Denominators.}
-In CiteVQA, 20 models yield 190 pairs. Table~\ref{tab:loc} drops pairs tied on any of the four localization scores. Dropping ties only in the two columns being compared gives 26/190 reversals for page versus box recall, 2/188 for box recall versus precision, and 1/189 for box recall versus F1 on Overall. Panel (b) joins the same models by name across the two source tables and retains answer ties.
+Each CiteVQA row compares the same 20 models ($190$ pairs). Table~\ref{tab:loc} excludes ties on any of four measures. Excluding ties only on the two measures compared gives 26/190 for page versus box recall, 2/188 for box recall versus precision and 1/189 for box recall versus F1 on Overall. The 188 pairs in Table~\ref{tab:reversal} exclude ties on mean answer score or on SAA instead.
 
 In DAB, 19 models yield 171 pairs per subset before ties. A pair can contribute once per subset. Table~\ref{tab:reversal} drops ties on either answer or joint score. Requiring a five-point answer gap retains 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. The five-point margin tests sensitivity to the size of the reported score difference. It has no special statistical interpretation.
 
@@ -219,7 +219,7 @@ MMLongBench-Doc & 29.0 & 27.6 & $-1.4$\\
 Mean & 25.93 & 37.01 & $\mathbf{+11.09}$\\
 \bottomrule
 \end{tabular*}
-\caption{Joint scores after selecting by mean answer score (Qwen3-VL-32B) or mean joint score (MAPPET-8B) on the other six DAB subsets. Differences are computed before rounding. A negative value favors the model selected by its mean answer score.}
+\caption{Reported joint scores for models selected on the other six subsets. We compute $\Delta J$ before rounding. The totals are 181.5 and 259.1, so the mean gap is $77.6/7=11.09$ points to two decimals.}
 \label{tab:fixed}
 \end{table}
 
@@ -339,7 +339,7 @@ The aggregate columns alone cannot verify the weighting assumption or recover th
 \node[anchor=west] at (8.27,1.85){SAA only};
 \node[anchor=west] at (8.27,.5){Neither};
 \end{tikzpicture}
-\caption{Acceptance for five crucial regions. At three hits, a fourth extra box changes the decision under DAB. The recall branch of SAA still passes. These are logical outcomes under the assumptions in Table~\ref{tab:threshold}.}
+\caption{Constructed grid for five crucial regions. Of 42 cases, 18 pass both, one passes DAB alone, three pass SAA alone and 20 fail both. The cell counts depend on the chosen grid of hits and extra boxes.}
 \label{fig:boundary}
 \end{figure}
 
@@ -393,16 +393,16 @@ After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was
 \section{Timeline sources and retrieval structures}
 \label{app:timeline}
 \centering
-\small
+\footnotesize
 \renewcommand{\arraystretch}{1.2}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{\hskip 12pt}lll@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{\hskip 10pt}llll@{}}
 \toprule
-\textbf{Model or system} & \textbf{Role} & \textbf{Source} & \multicolumn{1}{l}{\textbf{Model or system}} & \textbf{Role} & \textbf{Source}\\
+\textbf{System} & \textbf{arXiv v1} & \textbf{Role} & \textbf{Study} & \textbf{System} & \textbf{arXiv v1} & \textbf{Role} & \textbf{Study}\\
 \midrule
 \input{using}
 \end{tabular*}
-\caption{Sources for Figure~\ref{fig:scroll}, read down each half. Role identifies the operation illustrated in the survey. DocOwl abbreviates mPLUG-DocOwl. Dates use the first arXiv submission of each source. For GPT-5.4 and Gemini 3.1 Pro Preview we date the CiteVQA evaluation. For VISA-7B and MAPPET-8B we date DocAttriBench. The first submission of each study may differ from the model release date and the formal publication date.}
+\caption{Sources for Figure~\ref{fig:scroll}. Dates (YY-MM-DD, UTC) link to the first submission record of each paper. The four evaluation entries use the dates of CiteVQA (GPT-5.4 and Gemini-3.1-Pro-Preview) and DAB (VISA-7B and MAPPET-8B). These dates can differ from model releases and publication years. DocOwl denotes mPLUG-DocOwl. Qwen3-VL refers to the family. Table~1 specifies the 32B checkpoint used for the comparison.}
 \label{tab:timeline}
 \end{table*}
 
@@ -412,3 +412,83 @@ After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was
 \caption{Three indexes for the same question, reproduced from \citet[Figure~11]{yang2026beyondocr}. A flat index returns matching passages. A tree retains their parent sections. A graph can connect mentions across sections, such as the two occurrences of operating profit in Figure~\ref{fig:margin}. Highlighting identifies retrieved objects.}
 \label{fig:index}
 \end{figure*}
+\clearpage
+\section{Diagnostics and sensitivity}
+\label{app:audit}
+
+\subsection{Which record would resolve an error?}
+
+A wrong margin can arise before a system ever performs arithmetic. Table~\ref{tab:diagnoses} lists checks a reader can make if intermediate records are available. Several errors may coexist. A missing citation alone cannot tell us whether the system retrieved the note.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\columnwidth}{@{}P{1.81cm}Y@{}}
+\toprule
+\textbf{Failure} & \textbf{What to inspect in the report example}\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{clay}{\textbf{Representation}}}\\
+OCR & Compare the digits of 104 with the scan.\\
+Row or year & Check the labels attached to 96.\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{jade}{\textbf{Acquisition}}}\\
+Missing page & Look for page 13 in the retrieved pages.\\
+Wrong crop & Check that the crop includes Note~7.\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{iris}{\textbf{Reasoning}}}\\
+Stale input & Identify which profit enters the ratio.\\
+Arithmetic & Recompute $15-100(104/800)$ by hand.\\
+Unit & Distinguish points from relative growth.\\
+\midrule
+\multicolumn{2}{@{}l}{\textcolor{steel}{\textbf{Verification}}}\\
+Broken link & Trace each cited input to its own claim.\\
+Missing fact & Check that the citations jointly include the correction and both years' inputs.\\
+\bottomrule
+\end{tabularx}
+\caption{Diagnostic questions for a constructed example. The entries describe possible failures, with no frequency estimates or assigned causes.}
+\label{tab:diagnoses}
+\end{table}
+
+\paragraph{Where the numbers come from.}
+Tables~1, 2, 7 and 15 summarize our reading of the papers. Sections~4.1--4.3 quote published comparisons. We recompute rankings, losses and bounds in Tables~3, 5, 6 and 8--14 from printed scores, retaining the original scores for individual models. Figures~3 and 4 and Table~4 use constructed examples. We did not digitize plots or generate predictions.
+
+\paragraph{What a check can miss.}
+A system can quote the right inputs yet compute a relative change instead of a point difference. Conversely, an evaluator can reject a valid alternative source that falls outside the annotated boxes. A reviewer needs the question, response and source to resolve either case.
+
+\newpage
+\subsection{Sensitivity of the reported patterns}
+
+\paragraph{CiteVQA.}
+Of the 20 models, 19 appear in at least one of the 26 Overall page--box reversals. No model appears in more than five. Removing each model in turn gives rates from 21/169 to 26/169. All four switches in Table~\ref{tab:loc}b involve a Qwen variant paired with Kimi-K2.5 or Gemma-4-31B. These four comparisons therefore provide limited evidence about other model families.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,font=\sffamily\footnotesize,text=ink]
+\node[anchor=west,font=\bfseries\small] at (0,184) {(a) CiteVQA \enspace Reversed / eligible pairs};
+\foreach \x/\k/\n/\a/\y in {13/0/26/188/46.10,50/1/17/176/32.20,87/2/12/161/24.85,124/3/7/144/16.20,161/4/3/128/7.81,198/5/2/118/5.65}{
+ \fill[steel!78] (\x-9,112) rectangle (\x+9,112+\y);
+ \node[anchor=south] at (\x,115+\y) {\n/\a};
+ \node at (\x,104) {\k};}
+\draw[ink!60] (0,112)--(211,112);
+\node at (105.5,91) {Minimum gap in both recall scores (points)};
+\node[anchor=west,font=\bfseries\small] at (0,69) {(b) DAB \enspace Cells with a positive lower bound};
+\draw[ink!60] (0,3)--(211,3);
+\draw[jade,thick] (15,51)--(60,44)--(105,33)--(150,14)--(195,3);
+\foreach \x/\k/\y in {15/0.50/48,60/0.55/41,105/0.60/30,150/0.65/11,195/0.70/0}{
+ \fill[jade] (\x,3+\y) circle(2.2);
+ \node[anchor=south] at (\x,7+\y) {\y};
+ \node at (\x,-6) {\k};}
+\node at (105.5,-19) {Answer cutoff $t$ with box cutoff fixed at $0.5$};
+\end{tikzpicture}
+\caption{Sensitivity to score gaps and cutoffs. Bar heights show the percentage of eligible pairs that reverse. The curve counts model--subset combinations out of 133, each with a bound computed from published means.}
+\label{fig:stability}
+\end{figure}
+
+\paragraph{Stricter answer thresholds.}
+With the assumptions of Appendix~\ref{app:bound}, let $B_t=100\Pr(X>t)$ for $0.5\le t<1$. Then $A\le100t+(1-t)B_t$. Passing both checks at $t$ implies passing both at $0.5$. Hence the published joint rate still gives an upper bound. With tildes denoting printed scores, the share $100\Pr(X>t,Y\le0.5)$ is at least
+\[
+  \max\!\left(0,\frac{\widetilde A-0.05-100t}{1-t} -\widetilde J-0.05\right).
+\]
+At $t=0.70$ all bounds reach zero. The means then leave open how often a strong answer fails the box check. Figure~\ref{fig:stability}b measures what the means imply, without estimating new joint scores or recommending a particular answer threshold.

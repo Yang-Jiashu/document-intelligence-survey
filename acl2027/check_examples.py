@@ -30,3 +30,10 @@ scores_a, scores_b = (5,5,3), (4,4,4)
 assert sum(scores_a) > sum(scores_b)
 assert sum(x >= 4 for x in scores_a) < sum(x >= 4 for x in scores_b)
 print("Threshold formulas and answer-score example verified.")
+
+# Figure 4 samples the full 6-by-7 grid, not a histogram of model outputs.
+from collections import Counter
+states = Counter((3*h > 5+e, 5*h >= 15) for e in range(7) for h in range(6))
+assert states == Counter({(False, False): 20, (True, True): 18,
+                          (True, False): 1, (False, True): 3})
+print("Figure 4 cases (DAB, SAA)", states)

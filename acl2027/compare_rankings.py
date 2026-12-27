@@ -316,6 +316,55 @@ def leader_crosstab(localization, responses):
     return cells
 
 
+def stability_checks(localization, responses, full):
+    """Descriptive checks on published means. Pairs share models."""
+    paired = []
+    switches = []
+    for x, y in combinations(localization, 2):
+        delta = [a-b for a, b in zip(localization[x], localization[y])]
+        if 0 in delta:
+            continue
+        page, box = (x, y) if delta[0] > 0 else (y, x)
+        flip = delta[0] * delta[1] < 0
+        paired.append((page, box, min(abs(delta[0]), abs(delta[1])), flip))
+        if (flip and responses[page][0] > responses[box][0]
+                and responses[page][1] < responses[box][1]):
+            switches.append((page, box))
+    def ratio(rows):
+        return sum(row[3] for row in rows), len(rows)
+    margins = [ratio([r for r in paired if r[2] >= k]) for k in range(6)]
+    assert margins == [(26,188), (17,176), (12,161), (7,144), (3,128), (2,118)]
+    print("CiteVQA Overall | minimum gap in both recall columns | reversals/eligible")
+    for k, (n, d) in enumerate(margins):
+        print(k, f"{n}/{d}", f"{100*n/d:.1f}%", sep=" | ")
+    omitted = {m: ratio([r for r in paired if m not in r[:2]]) for m in localization}
+    values = sorted(omitted.values(), key=lambda p: p[0] / p[1])
+    low, high = values[0], values[-1]
+    assert (low, high) == ((21,169), (26,169))
+    print("Deletion range", low, high, "Page-to-box switches", switches)
+    assert set(switches) == {('Qwen3.6-Plus', 'Gemma-4-31B'),
+                             ('Qwen3.5-397B-A17B', 'Kimi-K2.5'),
+                             ('Qwen3.5-27B', 'Kimi-K2.5'),
+                             ('Qwen3-VL-32B', 'Gemma-4-31B')}
+    participants = Counter(m for x, y, d, flip in paired if flip for m in (x,y))
+    assert len(participants) == 19 and max(participants.values()) == 5
+    print("Participation in 26 pairs", participants)
+
+    # X is the individual answer score on [0,1]. For t >= 50,
+    # P(X > t/100, Y > .5) <= J/100. The original J stays fixed.
+    # Compare integer numerators so a rounding boundary stays exactly zero.
+    def numerator(a, j, t):
+        return 100*(a-D('0.05')-t) - (100-t)*(j+D('0.05'))
+    cells = [sum(numerator(a,j,t)>0 for pool in full.values() for a,j,_ in pool.values())
+             for t in range(50,71,5)]
+    assert cells == [48,41,30,11,0]
+    print("DAB positive bounds for answer cutoffs 50:5:70", cells)
+    totals = [sum(pool[m][1] for pool in full.values())
+              for m in ('Qwen3-VL-32B','MAPPET-8B')]
+    assert totals == [D('181.5'),D('259.1')]
+    print("Seven joint-score sums", totals, "gap", round((totals[1]-totals[0])/7,2))
+
+
 def main():
     scores, loc = read_data()
     print('CiteVQA | page recall vs box recall | box recall vs box F1 | common pairs')
@@ -363,6 +412,7 @@ def main():
         tolerance_analysis(name, pools)
         fixed_model_analysis(name, pools)
     specialist_analysis(full, zero)
+    stability_checks(overall, cv, full)
     fixed_size_pools(full, zero)
     evidence_failure_bounds(full)
     print('Zero-shot leave-one-out | omitted | reversals | changes | mean loss')

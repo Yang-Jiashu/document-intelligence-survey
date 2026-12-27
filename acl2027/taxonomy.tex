@@ -1,8 +1,8 @@
 % Figure 2 uses the palette, symbols and project marks of Figure 1.
 % Keep the four questions in sync with the financial report in Figure 3.
 \begingroup%
-\definecolor{docink}{HTML}{213441}%
-\definecolor{refink}{HTML}{3B4D55}%
+\definecolor{docink}{HTML}{142735}%
+\definecolor{refink}{HTML}{243540}%
 \definecolor{gilt}{HTML}{AD905F}%
 \definecolor{parch}{HTML}{F9EED5}%
 \definecolor{umber}{HTML}{614622}%
@@ -16,7 +16,7 @@
   subtopic/.style={rounded corners=2pt,minimum width=92pt,minimum height=16pt,
      font=\rmfamily\bfseries\fontsize{9.25}{10}\selectfont},
   branch/.style={line width=.62pt,rounded corners=3.1pt,draw=accent!76!white},
-  entry/.style={anchor=base west,font=\rmfamily\bfseries\fontsize{9.1}{10}\selectfont}]
+  entry/.style={anchor=base west,font=\rmfamily\bfseries\fontsize{9.3}{10}\selectfont}]
 \path[use as bounding box] (0,0) rectangle (455,292.6);
 % The scroll is the common parent. Its branches classify roles, not stages.
 \path[fill=parch,draw=gilt,line width=.6pt]
@@ -85,8 +85,8 @@
 \treeurl{bai2025qwen3vl}{https://arxiv.org/abs/2511.21631}
 \treeurl{ye2024docowl2}{https://arxiv.org/abs/2409.03420}
 \treeurl{deepseek2025ocr}{https://arxiv.org/abs/2510.18234}
-\treeurl{liu2025mineru25}{https://arxiv.org/abs/2509.22186}
-\treeurl{wang2025bookrag}{https://arxiv.org/abs/2512.03413}
+\treeurl{liu2025mineru25}{https://aclanthology.org/2026.acl-industry.3/}
+\treeurl{wang2025bookrag}{https://www.vldb.org/pvldb/vol19/p2358-wang.pdf}
 \treeurl{faysse2024colpali}{https://arxiv.org/abs/2407.01449}
 \treeurl{li2025regionrag}{https://arxiv.org/abs/2510.27261}
 \treeurl{zhu2025doclens}{https://arxiv.org/abs/2511.11552}
@@ -105,7 +105,7 @@
 \treeurl{finqa}{https://aclanthology.org/2021.emnlp-main.300/}
 \treeurl{chen2024hiqa}{https://arxiv.org/abs/2402.01767}
 \newcommand{\brandmark}[2]{\includegraphics[width=#1pt,height=9pt,keepaspectratio]{logos/#2.png}}
-\newcommand{\itemref}[1]{\nobreak\hspace{3pt}{\normalfont\rmfamily\fontsize{8.55}{9.5}\selectfont\color{refink}\treecite{#1}}}
+\newcommand{\itemref}[1]{\nobreak\hspace{3pt}{\normalfont\rmfamily\fontsize{8.75}{9.5}\selectfont\color{refink}\treecite{#1}}}
 \newcommand{\sample}[4]{%
  \node at (253,#1){\study{#4}{\brandmark{9.4}{#2}}};
  \node[entry] at (261,#1+2.7){\study{#4}{#3}\itemref{#4}};}
