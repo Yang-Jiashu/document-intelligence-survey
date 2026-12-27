@@ -1,2 +1,116 @@
-% Original illustration from doc/figs/fig13.pdf with its fonts embedded.
-\includegraphics[width=\textwidth,trim=0 32bp 0 0,clip]{fig13.pdf}%
+% The open report is the input. The calculation and citation comparison
+% are reference material, withheld in the proposed tests in Appendix C.
+\begingroup%
+\definecolor{reportink}{HTML}{213441}%
+\definecolor{reportmuted}{HTML}{465965}%
+\definecolor{oldink}{HTML}{915111}%
+\definecolor{oldwash}{HTML}{FFEDBE}%
+\definecolor{newink}{HTML}{096550}%
+\definecolor{newwash}{HTML}{DBF3E9}%
+\definecolor{noteink}{HTML}{2E528F}%
+\definecolor{foil}{HTML}{AF905B}%
+\definecolor{vellum}{HTML}{F9EED5}%
+\definecolor{sepia}{HTML}{614622}%
+\definecolor{pageedge}{HTML}{B6AB95}%
+\definecolor{paperwhite}{HTML}{FFFEFA}%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,
+  text=reportink,inner sep=0pt,outer sep=0pt,
+  font=\rmfamily\fontsize{9}{10}\selectfont,
+  st/.style={font=\rmfamily\bfseries\fontsize{10.4}{11}\selectfont},
+  med/.style={font=\rmfamily\bfseries\fontsize{9.2}{10}\selectfont},
+  muted/.style={text=reportmuted,font=\rmfamily\fontsize{8.4}{9}\selectfont},
+  number/.style={font=\rmfamily\bfseries\fontsize{14}{15}\selectfont},
+  folio/.style={text=sepia,font=\rmfamily\itshape\fontsize{8.3}{9}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (456,178);
+% The same parchment detail appears in Figures 1 and 2.
+\path[draw=foil,line width=.55pt,fill=vellum]
+  (6,3) .. controls (128,-1.2) and (315,6.6) .. (450,2.4)
+  -- (450,21.7) .. controls (310,26) and (150,17.4) .. (6,22) --cycle;
+\draw[white,line width=1.1pt] (7,4.4) .. controls (128,.2) and (315,8) .. (449,3.8);
+\draw[foil!35!vellum,line width=1.7pt] (7,20.6) .. controls (150,16) and (310,24.6) .. (449,20.3);
+\foreach \x in {5.4,450.6}{
+ \foreach \y in {1.38,23.1}
+   \path[fill=foil,draw=sepia,line width=.25pt] (\x,\y) ellipse (1.85pt and .88pt);
+ \path[fill=foil!35!vellum,draw=foil,line width=.55pt,rounded corners=.78pt]
+    (\x-1.82,2.2) rectangle (\x+1.82,22.3);
+ \draw[white,line width=.65pt](\x-.87,3.6)--(\x-.87,20.8);}
+\node[text=sepia,font=\rmfamily\bfseries\fontsize{11.55}{12}\selectfont] at (228,12.25)
+ {How much did the operating margin rise from 2023 to 2024?};
+% Layered page edges and a narrow gutter separate the two sources.
+\path[fill=reportink!92,rounded corners=1.6pt]
+ (2,36.5)--(255,36.5)--(255,135)--(139,135)
+ .. controls (135,139) and (122,139) .. (118,135)--(2,135)--cycle;
+\foreach \offset/\tintpct in {4.7/25,2.5/11,0/0}{
+ \foreach \dir in {-1,1}{
+ \begin{scope}[shift={(128.5,0)},xscale=\dir]
+ \path[draw=pageedge,fill=pageedge!\tintpct!paperwhite,line width=.45pt]
+ (0,35+\offset) ..controls (26,27+\offset) and (82,33+\offset).. (122+\offset*.35,31.7+\offset)
+ -- (122+\offset*.35,128.1+\offset)
+ ..controls (67,129+\offset) and (24,124+\offset).. (0,132+\offset)--cycle;
+ \end{scope}}}
+\shade[left color=paperwhite,right color=pageedge!36!paperwhite] (121,35.6) rectangle (128.4,129.6);
+\shade[right color=paperwhite,left color=pageedge!36!paperwhite] (128.6,35.6) rectangle (136,129.6);
+\draw[pageedge,line width=.45pt](128.5,35.3)--(128.5,131.7);
+\newcommand{\sourcebadge}[4]{%
+  \fill[#1] (#2,#3) circle (5.55pt);
+  \node[med,white] at (#2,#3-.2) {#4};}
+\sourcebadge{oldink}{19.8}{44.5}{A}
+\sourcebadge{newink}{146.5}{44.5}{B}
+\node[st,anchor=west] at (30,44.5){Operating results};
+\node[st,anchor=west] at (156.7,44.5){Note 7};
+\node[muted,anchor=east] at (242,44.5){Restatement};
+\foreach \x in {14,141}{
+ \draw[pageedge,line width=.58pt] (\x,54)--(\x+101,54);}
+\foreach \x/\n in {65/12,192/13}{
+ \node[folio] at (\x,120.9) {\n};
+ \draw[pageedge,line width=.4pt] (\x-17,121)--(\x-8,121) (\x+8,121)--(\x+17,121);}
+% Page 12, including the uncorrected 2023 column.
+\node[muted,anchor=west] at (13,62){USD million};
+\node[med] at (81.25,62){2024};
+\node[med] at (107,62){2023};
+\draw[pageedge!80,line width=.4pt] (13,68)--(118,68);
+\draw[pageedge!80,line width=.4pt] (13,97)--(118,97);
+\foreach \y/\field/\val in {75/Revenue/{1,000},89/Operating profit/150,106/Margin/15\%}{
+ \node[anchor=west] at (13,\y){{\fontsize{8.45}{9}\selectfont\field}};
+ \node at (81.25,\y){\val};}
+\node at (107,75){800};
+\foreach \y/\v in {89/96,106/12\%}{
+ \fill[oldwash,rounded corners=1.5pt] (95.8,\y-5.3) rectangle (118.2,\y+5.3);
+ \node[med,text=oldink] at (107,\y){\v};}
+% Page 13 supplies the new numerator.
+\node[med] at (191.5,65.2){2023 operating profit};
+\node[number,text=oldink] at (161,82){96};
+\draw[-{Stealth[length=4pt,width=4pt]},line width=.95pt,newink] (175.5,82)--(204,82);
+\fill[newwash,rounded corners=2pt] (208,73.6) rectangle (236,90.4);
+\node[number,text=newink] at (222,82){104};
+\node at (191.5,99.8){Revenue unchanged};
+\node at (191.5,109.8){at USD \textbf{800} million.};
+% Reference calculations.
+\node[st,anchor=west] at (270,36.5){Reference calculation};
+\draw[reportmuted!55,line width=.55pt](270,45.2)--(453,45.2);
+\newcommand{\equationrow}[6]{%
+ \node[med,anchor=west,text=#1] at (270,#2){#3};
+ \node[anchor=west] at (270,#2+13.2){2023 margin};
+ \node[anchor=west] at (326,#2+13.2){\textbf{\textcolor{#1}{#4}} / 800 = \textbf{\textcolor{#1}{#5\%}}};
+ \node[anchor=west] at (270,#2+25.8){Change};
+ \node[anchor=west] at (326,#2+25.8){15\% $-$ \textbf{\textcolor{#1}{#5\%}}};
+ \draw[draw=#1!42!white,line width=.55pt](398,#2+3)--(398,#2+28);
+ \node[text=#1,font=\rmfamily\bfseries\fontsize{17.2}{19}\selectfont] at (426,#2+15){+#6\,{\fontsize{10.5}{11}\selectfont pp}};}
+\equationrow{oldink}{54.6}{Table alone (A)}{96}{12}{3}
+\draw[reportmuted!32,line width=.5pt] (270,89.9)--(453,89.9);
+\equationrow{newink}{99.9}{Table and Note 7 (A + B)}{104}{13}{2}
+% Test support for an identical answer under two citation choices.
+\draw[noteink!38,line width=.6pt] (3,144.5)--(453,144.5);
+\node[st,align=left,anchor=west,text=noteink] at (5,161.5){Can we verify the\\answer \textquotedblleft +2 pp\textquotedblright?};
+\draw[noteink!30,line width=.5pt] (105,151.8)--(105,171.6);
+\newcommand{\verdict}[5]{%
+  \fill[#1] (#2,156.1) circle (4.4pt);
+  \begin{scope}[shift={(#2,156.1)}]
+  \draw[white,line width=1.05pt] #3;
+  \end{scope}
+  \node[med,anchor=west,text=#1] at (#2+9.4,156.1){#4};
+  \node[anchor=west] at (#2+9.4,168.5){#5};}
+\verdict{oldink}{121}{(-1.6,-1.6)--(1.6,1.6) (-1.6,1.6)--(1.6,-1.6)}{Table cited alone}{The table omits the correction.}
+\verdict{newink}{288}{(-2.2,.1)--(-.6,1.7)--(2.4,-1.65)}{Table and Note 7 cited}{We can verify the revised margin.}
+\end{tikzpicture}%
+\endgroup%

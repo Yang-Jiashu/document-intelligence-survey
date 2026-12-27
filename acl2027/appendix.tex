@@ -13,14 +13,14 @@
 \midrule
 \citet{ding} & Integration of text, vision and layout, and training strategies\\
 \citet{gao2025scalingbeyondcontext} & Retrieval granularity and finer evaluation of visual evidence\\
-\citet{xu} & Managing evidence across pages and assessing grounding\\
+\citet{xu} & How four architecture families manage evidence across pages\\
 \citet{tong} & Tasks in long-document QA\\
 \citet{yang2026beyondocr} & Inputs, context, evidence units, inference and evaluation across document tasks\\
 \midrule
 \citet{smudge} & Ranking changes after matching answers to positions in OCR text\\
 \citet{kwon} & Ranking quality and regret when selecting a model from a task description\\
 \midrule
-\textbf{\textcolor{ink}{This survey}} & How four operations on evidence determine what can be checked and how scores affect model choice\\
+\textbf{\textcolor{ink}{This survey}} & Which records a reader can check and what choosing by answer quality costs under joint scoring\\
 \bottomrule
 \end{tabularx}
 \caption{Five surveys and two studies of model selection. Each row gives the main comparison and its scope.}
@@ -287,7 +287,7 @@ DAB validates annotations with evidence-only and masking tests \citep[Table~4]{d
 
 \subsection{Paired edits for document QA}
 
-We propose three edits to the source pages A and B in Figure~\ref{fig:margin}. The calculation on the right is the reference solution and is withheld from the model.
+We propose three edits to the report in Figure~\ref{fig:margin}. Show the model only the question and pages A and B. Withhold the calculations and citation checks.
 
 \paragraph{Change the decisive value.}
 Replace the restated profit of 104 with 112. Keep revenue at 800, the current margin at 15\%, and the note in place. The restated margin rises to 14\%, so the increase falls to one point. The citation should stay on the same note. A correct location can conceal a stale answer.

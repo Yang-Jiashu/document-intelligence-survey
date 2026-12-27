@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A document reader can cite the right table and still leave a numerical answer difficult to check. The table may report the original value, a note on another page may correct it, and the answer may depend on both. We survey how multimodal document question answering systems represent, acquire, reason over, and verify such evidence. Across 90 works, we examine the records that pass between these operations and the properties that benchmarks score. We compare 21 system settings and eleven evaluation protocols, then trace two choices through published model results. On CiteVQA, page and region recall rank 26 of 188 model pairs differently. In these 26 pairs, the joint answer and attribution score favors the better page retriever eleven times and the better region locator fifteen times. On DocAttriBench, selecting by answer score costs 8.47 joint-score points on average across seven subsets. The loss falls to 0.11 points among the zero-shot models. These comparisons show how the evidence a reader needs to inspect affects the choice of a model.
+Would we choose the same document question answering system if readers had to verify its answers? A system can give the correct change in operating margin yet cite only a table that omits a decisive correction. We organize 90 works by how systems represent, acquire, reason over, and verify document evidence. We compare the records available in 21 system settings with the checks required by eleven evaluation protocols. We then reanalyze published scores, holding the candidate models fixed within each comparison. On CiteVQA, page and region recall rank 26 of 188 model pairs differently. On two DocAttriBench subsets, roughly one in three pairs change order when answers and evidence are scored jointly. Yet selecting the answer leader costs 22 joint-score points on SlideVQA and none on MMLongBench-Doc. Across seven subsets the mean loss is 8.47 points among all 19 models and 0.11 among 15 zero-shot models. The cost of choosing by answer quality depends on which models are available and which documents they must read.
 \end{abstract}
 
 \section{Introduction}
@@ -33,19 +33,19 @@ A financial report lists operating margins of 12\% in 2023 and 15\% in 2024. By 
 \label{fig:scroll}
 \end{figure*}
 
-How could a document question answering (QA) system justify this answer? Citing the table alone directs a reader to the wrong comparison. The note lets the reader identify the revised numerator and verify the reported change (Figure~\ref{fig:margin}).
+Suppose two document question answering (QA) systems both report the correct increase. One cites the table alone. The other also cites the note. Only the second gives a reader enough evidence to reproduce the reported change (Figure~\ref{fig:margin}).
 
-Figure~\ref{fig:scroll} traces how large language models handle document evidence. DocLLM associates text with locations \citep{wang2024docllm}. Multimodal large language models (MLLMs) can read tables directly from images \citep{ye2024docowl2,bai2025qwen3vl}. When evidence spans documents \citep{m3docvqa2024}, a reader can retrieve pages, inspect regions, or query tables \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each operation can preserve a number while losing the link to its source.
+Figure~\ref{fig:scroll} illustrates how large language models handle document evidence. DocLLM links text to locations \citep{wang2024docllm}. Multimodal large language models (MLLMs) read page images \citep{ye2024docowl2,bai2025qwen3vl}. Across documents \citep{m3docvqa2024}, systems retrieve pages, inspect regions, or query tables \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Which links to these sources survive in the answer a user sees?
 
 \subsection{Scope and Relation to Existing Surveys}
 
-Recent surveys organize the literature by how MLLMs combine visual, textual, and layout features \citep{ding}, by the modality and granularity of retrieval \citep{gao2025scalingbeyondcontext}, and by the tasks and architectures for reading long documents \citep{tong,xu}. \citet{yang2026beyondocr} compare document systems by their inputs, context, evidence units, inference procedures, and evaluation targets. They distinguish checking an answer from locating evidence, establishing support for a claim, and verifying a calculation.
+Recent surveys cover multimodal fusion \citep{ding}, retrieval granularity \citep{gao2025scalingbeyondcontext}, and long-document tasks \citep{tong}. \citet{xu} compare four families of architectures for managing evidence across pages. They explain how correct answers can mask retrieval failures. Their performance table shows which benchmarks each family covers \citep[Appendix~E.1]{xu}.
 
-We build on that distinction by asking when the choice of check changes the choice of model. DocVQA scores the answer string \citep{docvqa2020}. SMuDGE also considers where that string occurs \citep{smudge}. In our example, the answer need not appear anywhere in the report. Should the evaluator require both pages, the relevant cells and note, or a complete calculation?
+Our unit of comparison is the record a reader can inspect. Two systems can retrieve the same page, yet only one may cite it in the answer. \citet{yang2026beyondocr} distinguish answer quality, evidence location, claim support, and calculation. DocVQA scores the answer string \citep{docvqa2020}. SMuDGE shows how checking its position can change rankings \citep{smudge}. In our example the answer appears on neither page. A reader must trace the inputs of the calculation back to the table and the correction in Note~7.
 
 \subsection{Comparison and Contributions}
 
-We organize 90 works by four operations on evidence and compare the records available in 21 settings with eleven evaluation protocols. We then track the same model pairs across changes in localization granularity on CiteVQA \citep{citevqa} and measure the cost of choosing by answer score on DocAttriBench \citep{dab}. We distinguish changes in pairwise order from changes in the highest-scoring model for a task.
+We map four evidence operations to the records exposed in 21 settings and the checks in eleven protocols. We then ask when a change in ranking affects the model a user would choose. On CiteVQA \citep{citevqa}, we follow the same model pairs across page and region recall. On DocAttriBench \citep{dab}, we hold the candidates fixed within each subset and measure the gap in joint performance between the answer leader and the best model under joint scoring.
 
 \section{Background}
 \label{sec:background}
@@ -95,8 +95,8 @@ Acquisition determines which parts of a document reach the reader for a particul
 
 \begin{figure*}[t]
 \centering
-\input{overview}
-\caption{A constructed example from the materials of \citet{yang2026beyondocr}. The table (A) alone implies an increase of three percentage points. Using the revised profit in Note~7 (B) gives an increase of two percentage points.}
+\resizebox{\textwidth}{!}{\input{overview}\unskip}
+\caption{A constructed report adapted from \citet{yang2026beyondocr}. Note~7 revises the profit used to compute the 2023 margin. Both responses give the correct increase of two percentage points (pp), but only one cites the correction.}
 \label{fig:margin}
 \end{figure*}
 
@@ -182,7 +182,7 @@ FinQA evaluates both execution results and symbolic program equivalence \citep{f
 
 \subsection{Comparative Analysis and Trade-offs}
 
-Table~\ref{tab:systems} records what passes from one operation to the next. ColPali matches individual patches to query tokens but returns a page ranking. RegionRAG selects a crop for the reader. A tight crop can preserve fine print while excluding the column heading that identifies the reporting year.
+Table~\ref{tab:systems} distinguishes internal records from outputs a reader can inspect. For instance, \citet[Table~3]{xu} describe how DocLens navigates pages and locates elements. Its candidate rationales can cite pages, but the final answer need not include the same page references \citep{zhu2025doclens}.
 
 All six question answering systems in the acquisition group retain locations internally. Only DocLens documents a link from a candidate claim to its source in the rationale. All five reasoning settings expose code, while the five grounded QA settings return boxes without an executable trace. To reproduce the corrected margin, a reviewer needs a link between the two records. The program must identify Note~7 on page 13 as the source of 104.
 
@@ -286,7 +286,7 @@ Consider five disjoint gold regions, all crucial, with $h$ exact hits and $e$ di
 \section{Evaluation and Model Selection}
 \label{sec:selection}
 
-We follow pairs that disagree on page and box recall, then measure the loss in joint performance from choosing a model by answer quality alone.
+Within each comparison we score the same models under two rules. A pair can reverse order even when both rules select the same winner.
 
 \subsection{Granularity of Localization}
 
@@ -376,7 +376,7 @@ Joint metrics also threshold answer scores. Even with perfect citations, scores 
 
 \section{Conclusion}
 
-The table locates the original profit, the note supplies the correction, and the calculation shows how it changes the answer. Each record supports a different check. In published comparisons, the choice of evidence unit can reverse model rankings. The cost of selecting a model by answer quality depends on the other systems available to the user.
+A reader who sees the table alone cannot verify the two-point increase. The note supplies the missing input. Our survey connects what a reader can verify to the choice of a model. Switching from answer to joint scoring reverses about a third of untied pairs on both SlideVQA and MMLongBench-Doc. Choosing by answer score costs 22 joint points on the former and none on the latter. We recommend reporting the winner under each rule and the gap in joint scores for the same set of candidates.
 
 \section*{Limitations}
 

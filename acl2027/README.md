@@ -7,11 +7,11 @@ The main text, conclusion and limitations occupy eight pages. References start o
 
 ## Reading the survey
 
-Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 places 30 [models and systems](reading.pdf) along the scroll from [Beyond OCR](../docs/paper.pdf), Figure 2. Read the rows right, left and right, taking the upper entry in each pair first. The timeline reuses the decorative ribbon and [selected logos](logos/README.md). Each entry shows a project, family or organization mark beside the name. The small icon beside the description and the name background identify the operation illustrated by each example across Sections 3.1–3.4. A single role highlights the example's use in the survey. A model can perform several operations.
+Section 1 distinguishes the records available to a reader from the architectures that manage evidence across pages. Section 3.5 illustrates the distinction using DocLens. Section 5 measures pairwise ranking reversals and the cost of choosing by answer quality within a fixed candidate pool. Figure 1 on page 2 places 30 [models and systems](reading.pdf) along the scroll from [Beyond OCR](../docs/paper.pdf), Figure 2. Read the rows right, left and right, taking the upper entry in each pair first. The timeline reuses the decorative ribbon and [selected logos](logos/README.md). Each entry shows a project, family or organization mark beside the name. The small icon beside the description and the name background identify the operation illustrated by each example across Sections 3.1–3.4. A single role highlights the example's use in the survey. A model can perform several operations.
 
 Click a name or logo to open the corresponding paper. [Timeline data](timeline.csv) gives the dates, roles, arXiv identifiers and bibliography keys. Table 13 in Appendix D maps the 30 entries to 28 of the 90 cited studies. Dates refer to the first arXiv submission of the cited study. GPT-5.4 and Gemini 3.1 Pro Preview use the date of CiteVQA. VISA-7B and MAPPET-8B use the date of DocAttriBench. These dates can differ from model release dates.
 
-Figure 3 on page 4 reuses the [original financial example](../doc/figs/fig13.pdf) with embedded fonts in [fig13.pdf](fig13.pdf). The table on page 12 and Note 7 on page 13 of the constructed report supply the inputs. The calculation on the right is the reference solution. Appendix C specifies which parts a model would see in the proposed tests.
+[Figure 3 on page 4](fig13.pdf) redraws the [original financial example](../doc/figs/fig13.pdf) as a two-page report. The table on page 12 and Note 7 on page 13 supply the inputs. Correcting profit from 96 to 104 changes the increase in margin from three to two percentage points. The bottom row holds the two-point answer fixed and varies the citations. Appendix C withholds the reference calculations and citation checks in the proposed tests.
 
 Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. [Figure 2 on page 3](figure.pdf) keeps the branching structure of the [earlier whiteboard taxonomy](../figs_by_qixingyu/fig11.pdf). Its four questions connect the operations to the financial example in Figure 3. It groups 26 rows under 13 subcategories and cites 24 studies. Names and logos open the papers. In the review PDF, the author and year link to the bibliography. For the two model pairs under evidence location, the references point to their evaluations.
 
@@ -33,13 +33,14 @@ Run from this directory with TeX Live and Python 3.9+.
 ```sh
 latexmk -pdf -halt-on-error main.tex
 latexmk -pdf -halt-on-error figure.tex
+pdflatex -halt-on-error -jobname=fig13 report-example.tex
 python3 check_examples.py
 python3 compare_rankings.py
 ```
 
 To edit the timeline, update `timeline.csv` and run `python3 build_timeline.py` before compiling the manuscript. This optional step needs PyMuPDF, ReportLab, Ghostscript and the original `../docs/paper.pdf` (Git blob `0659f10f3c3ec08247393a7519df49b0cc434637`). To supply a different path to that PDF, pass it as the first argument. The script generates the vector artwork in `reading.pdf`, the links for pdfLaTeX in `reading.tex` and the rows of Table 13 in `using.tex`.
 
-On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The financial illustration is included through `overview.tex`. The paper and standalone taxonomy share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
+On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The manuscript and the standalone financial illustration share the TikZ source in `overview.tex`. The paper builds directly from this source, with no separate graphics build required. The paper and standalone taxonomy share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
 
 To check paragraph endings in the numbered review layout, install PyMuPDF and run `python3 check_tails.py main.pdf --threshold 50 --display`. The script measures the width of the final rendered line against the available width for each paragraph and caption. The threshold excludes headings, bibliography entries, table cells and displayed math. Lines before a display are printed separately. Recheck the paragraph and caption counts if the layout or template changes.
 
