@@ -13,7 +13,7 @@ Click a name or logo to open the corresponding paper. [Timeline data](timeline.c
 
 Figure 3 on page 4 reuses the [original financial example](../doc/figs/fig13.pdf) with embedded fonts in [fig13.pdf](fig13.pdf). The table on page 12 and Note 7 on page 13 of the constructed report supply the inputs. The calculation on the right is the reference solution. Appendix C specifies which parts a model would see in the proposed tests.
 
-Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. Figure 2 on page 3 adapts the horizontal layout, branch colors, braces and bulleted groups of the [earlier whiteboard taxonomy](../figs_by_qixingyu/fig11.pdf). The new tree uses the four operations below and gives 26 examples across 13 subcategories, citing 24 works. For evidence location the citations refer to evaluations of the named models.
+Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. [Figure 2 on page 3](figure.pdf) keeps the branching structure of the [earlier whiteboard taxonomy](../figs_by_qixingyu/fig11.pdf). Its four questions connect the operations to the financial example in Figure 3. It groups 26 rows under 13 subcategories and cites 24 studies. Names and logos open the papers. In the review PDF, the author and year link to the bibliography. For the two model pairs under evidence location, the references point to their evaluations.
 
 | Section | Operation | Question |
 | --- | --- | --- |

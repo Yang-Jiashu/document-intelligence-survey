@@ -1,4 +1,4 @@
-LobeHub icons (Alibaba, Ant Group, AWS, Gemini, Huawei, OpenAI)
+LobeHub icons (Adobe, Alibaba, Ant Group, AWS, Gemini, Huawei, OpenAI)
 
 MIT License
 

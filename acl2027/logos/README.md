@@ -1,6 +1,6 @@
-# Figure 1 logo sources
+# Logo sources for Figures 1 and 2
 
-Names, dates, source papers and mark keys appear in [timeline.csv](../timeline.csv). Each mark identifies a project, family or affiliated organization. For studies involving multiple institutions, we show one affiliation to fit the scroll. The small symbol by the description and the colored name background indicate the operation.
+For the timeline, names, dates, source papers and mark keys appear in [timeline.csv](../timeline.csv). Each mark identifies a project, family or affiliated organization. For studies involving multiple institutions, we show one affiliation to fit the scroll. The small symbol by the description and the colored name background indicate the operation.
 
 ## From the earlier survey
 
@@ -40,3 +40,15 @@ The local PNGs are small, white-background renditions for this figure. The origi
 | MAPPET-8B | DocAttriBench project | [dab.png](https://github.com/aimagelab/DocAttriBench/blob/main/docs/images/favicon.png) |
 | RouteDRAG | Beijing Institute of Technology | [bit.png](https://github.com/BIT-thesis/LaTeX-template/blob/master/BIT-thesis-manual/figures/BIT.png) |
 | DocSkill | Ant Group | [antgroup.svg](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/antgroup-color.svg) |
+
+## Figure 2
+
+The [taxonomy](../taxonomy.tex) uses 21 marks. Eighteen repeat the project, family or organization used for the same entry in Figure 1, including DocOwl2 under its full name. The files in `tree/` include the eight marks extracted from the compiled scroll for direct inclusion in LaTeX. The other shared marks use the same local PNGs as Figure 1.
+
+| Additional entry | Mark and affiliation | Source |
+| --- | --- | --- |
+| [TAP4LLM](https://aclanthology.org/2024.findings-emnlp.603/) | Microsoft | Figure 1, also used for PULSAR |
+| [CABINET](https://arxiv.org/abs/2402.01155) | Adobe, MDSR Lab | [LobeHub Adobe icon](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/adobe-color.svg) |
+| [BookRAG](https://arxiv.org/abs/2512.03413) | The Chinese University of Hong Kong, Shenzhen | [Shield from the university signature](https://github.com/maobin-xu/CUHKSZ-PhD-Thesis-Template/blob/main/setting/figure/CUSZ-01logo-CMYK.png) |
+
+The magnifier beside HiQA identifies the retrieval operation. The check marks label evaluation examples. Both symbols match Figure 1. In the evidence location rows, the reference covers both models. It links to the evaluation paper.

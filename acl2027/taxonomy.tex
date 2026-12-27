@@ -1,57 +1,170 @@
-% Layout follows the original whiteboard taxonomy in figs_by_qixingyu/fig11.pdf.
-% The four evidence operations and citations are specific to this manuscript.
+% Figure 2 uses the palette, symbols and project marks of Figure 1.
+% Keep the four questions in sync with the financial report in Figure 3.
 \begingroup%
-\definecolor{treeink}{HTML}{1F2329}%
-\definecolor{rootpink}{HTML}{FEE3E2}%
-\definecolor{branchgold}{HTML}{FEF1CE}%
-\definecolor{branchgreen}{HTML}{DFF5E5}%
-\definecolor{branchpurple}{HTML}{EAE2FE}%
-\definecolor{branchblue}{HTML}{D6DCF3}%
-\ifdefined\hypersetup\hypersetup{citecolor=treeink}\fi%
-\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,
-  text=treeink,font=\sffamily\bfseries\fontsize{9.1}{10.3}\selectfont,
-  box/.style={rounded corners=1.6pt,align=center},
-  branch/.style={box,minimum width=77pt,minimum height=29pt},
-  subtopic/.style={box,minimum width=95pt,minimum height=19pt},
-  wire/.style={draw=black,line width=.54pt,line cap=round,line join=round},
-  arrow/.style={wire,-{Straight Barb[length=2.7pt,width=3.9pt]}},
-  leaf/.style={anchor=west,font=\sffamily\fontsize{9.0}{10}\selectfont}]
-% Each group has a horizontal title and branches to its own subtopics.
-\newcommand{\groupnode}[5]{%
-  \draw[arrow] (85,#3) -- (97,#3);
-  \node[branch,fill=#1] at (136,#3) {Evidence\\#2};
-  \draw[wire] (174.5,#3) -- (187.5,#3) (187.5,#4) -- (187.5,#5);}
-\newcommand{\work}[4]{%
-  \fill[treeink] (#1,#2) circle (.97pt);
-  \node[leaf] at (#1+5.4,#2) {\textbf{#3}~\citep{#4}};}
-\newcommand{\topic}[7]{%
-  \draw[arrow] (187.5,#2) -- (200,#2);
-  \node[subtopic,fill=#1] at (248,#2) {#3};
-  \draw[wire] (303,#2-10.6) .. controls (299.4,#2-10.6) and (299.4,#2-8.6) .. (299.4,#2-6.8)
-    -- (299.4,#2-2.7) .. controls (299.4,#2-1.1) and (298.9,#2-.35) .. (297.6,#2)
-    .. controls (298.9,#2+.35) and (299.4,#2+1.1) .. (299.4,#2+2.7)
-    -- (299.4,#2+6.8) .. controls (299.4,#2+8.6) and (299.4,#2+10.6) .. (303,#2+10.6);
-  \work{309}{#2-5.3}{#4}{#5}%
-  \work{309}{#2+5.3}{#6}{#7}}
-\node[box,minimum width=73pt,minimum height=31pt,fill=rootpink] at (36.5,150.5)
-  {Multimodal\\Document QA};
-\draw[wire] (73,150.5) -- (85,150.5) (85,24) -- (85,277);
-\groupnode{branchgold}{Representation}{24}{0}{48}
-\topic{branchgold}{0}{Text and layout}{DocLLM}{wang2024docllm}{LayoutLLM}{luo2024layoutllm}
-\topic{branchgold}{24}{Page images}{Qwen3-VL}{bai2025qwen3vl}{mPLUG-DocOwl2}{ye2024docowl2}
-\topic{branchgold}{48}{Structured parsing}{DeepSeek-OCR}{deepseek2025ocr}{MinerU2.5}{liu2025mineru25}
-\groupnode{branchgreen}{Acquisition}{105}{81}{129}
-\topic{branchgreen}{81}{Text hierarchies}{HiQA}{chen2024hiqa}{BookRAG}{wang2025bookrag}
-\topic{branchgreen}{105}{Pages and regions}{ColPali}{faysse2024colpali}{RegionRAG}{li2025regionrag}
-\topic{branchgreen}{129}{Adaptive inspection}{DocLens}{zhu2025doclens}{DocPilot}{liang2026docpilotinteractiveagentorchestration}
-\groupnode{branchpurple}{Reasoning}{186}{162}{210}
-\topic{branchpurple}{162}{Table selection}{TAP4LLM}{liu2024tap4llm}{CABINET}{patnaik2024cabinet}
-\topic{branchpurple}{186}{Tables and prose}{TAT-LLM}{zhu2024tat}{TableRAG}{yu2025tablerag}
-\topic{branchpurple}{210}{Program execution}{TinyChart}{zhang2024tinychart}{PoTable}{potable2024}
-\groupnode{branchblue}{Verification}{277}{241}{313}
-\topic{branchblue}{241}{Answer correctness}{DocVQA}{docvqa2020}{SlideVQA}{slidevqa2023}
-\topic{branchblue}{265}{Evidence location}{GPT-5.4, Gemini 3.1 Pro}{citevqa}{VISA-7B, MAPPET-8B}{dab}
-\topic{branchblue}{289}{Claim support}{MiRAGE}{mirage}{CiteVQA relevance}{citevqa}
-\topic{branchblue}{313}{Computation}{FinQA execution}{finqa}{FinQA equivalence}{finqa}
+\definecolor{docink}{HTML}{213441}%
+\definecolor{refink}{HTML}{3B4D55}%
+\definecolor{gilt}{HTML}{AD905F}%
+\definecolor{parch}{HTML}{F9EED5}%
+\definecolor{umber}{HTML}{614622}%
+\definecolor{tone1}{HTML}{935815}\definecolor{wash1}{HTML}{FEF1CE}%
+\definecolor{tone2}{HTML}{116953}\definecolor{wash2}{HTML}{DFF5E5}%
+\definecolor{tone3}{HTML}{6A4299}\definecolor{wash3}{HTML}{EAE2FE}%
+\definecolor{tone4}{HTML}{2E528F}\definecolor{wash4}{HTML}{D6DCF3}%
+\ifdefined\hypersetup\hypersetup{citecolor=refink,urlcolor=docink}\fi%
+\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,line cap=round,
+  line join=round,text=docink,font=\rmfamily\fontsize{9}{10}\selectfont,
+  subtopic/.style={rounded corners=2pt,minimum width=92pt,minimum height=16pt,
+     font=\rmfamily\bfseries\fontsize{9.25}{10}\selectfont},
+  branch/.style={line width=.62pt,rounded corners=3.1pt,draw=accent!76!white},
+  entry/.style={anchor=base west,font=\rmfamily\bfseries\fontsize{9.1}{10}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (455,292.6);
+% The scroll is the common parent. Its branches classify roles, not stages.
+\path[fill=parch,draw=gilt,line width=.6pt]
+ (4,4) .. controls (9,76) and (-.2,211) .. (4,288.6)
+ --(23,288.6) .. controls (18.8,211) and (28,76) .. (23,4) --cycle;
+\draw[white,line width=1.2pt] (5.4,5) .. controls (10.4,76) and (1.2,211) .. (5.4,287);
+\draw[gilt!34!parch,line width=1.6pt] (21.5,5) .. controls (26.5,76) and (17.3,211) .. (21.5,287);
+\foreach \y in {4,288.6}{
+ \foreach \x in {1.8,25.2}
+    \path[fill=gilt,draw=umber,line width=.25pt] (\x,\y) ellipse (.95pt and 1.65pt);
+ \path[draw=gilt,fill=parch!67!gilt,line width=.5pt,rounded corners=.65pt]
+    (2.8,\y-1.6) rectangle (24.2,\y+1.6);
+ \draw[white,line width=.55pt](3.4,\y-.87)--(23.6,\y-.87);}
+\node[rotate=90,text=umber,font=\rmfamily\bfseries\fontsize{12}{13}\selectfont]
+ at (13.7,146.3) {Multimodal Document QA};
+\foreach \x/\y/\s in {14.6/71/-1,12.4/221.6/1}{
+ \fill[gilt] (\x,\y-1.8)--(\x+1.35,\y)--(\x,\y+1.8)--(\x-1.35,\y)--cycle;
+ \draw[gilt!70!parch,line width=.48pt] (\x,\y+4*\s)--(\x,\y+21*\s);}
+% Same four shapes as the legend of the timeline.
+\newcommand{\opmark}[4]{%
+ \begin{scope}[shift={(#2,#3)},scale=#4,line width=1pt]
+ \ifcase#1\or
+   \foreach \x/\y/\w/\h in {-4/-4/8/2.5,-4/-.5/3/4.5,0/-.5/4/4.5}
+    \fill[accent,rounded corners=.45pt] (\x,\y) rectangle ++(\w,\h);
+ \or
+   \draw[accent,line width=1.22pt](-.95,-.95)circle(3pt) (1.3,1.3)--(4,4);
+ \or
+   \draw[accent] (-3,-3)--(3,0)--(-3,3);
+   \foreach \x/\y in {-3/-3,-3/3,3/0}\fill[accent](\x,\y)circle(1.7pt);
+ \or
+   \fill[accent](0,0)circle(4.5pt);
+   \draw[white](-2,0)--(-.5,1.6)--(2.35,-1.85);
+ \fi
+ \end{scope}}
+\newcommand{\operation}[7]{%
+ \colorlet{accent}{tone#1}\colorlet{wash}{wash#1}
+ \draw[draw=gilt,line width=.6pt] (#7,#2)--(33,#2);
+ \fill[accent](33,#2)circle(1.3pt);
+ \opmark{#1}{71}{#2-18}{1}
+ \node[text=accent,font=\rmfamily\bfseries\fontsize{9.2}{10}\selectfont] at (87,#2-18){\S3.#1};
+ \node[text=accent,font=\rmfamily\bfseries\fontsize{11.35}{12}\selectfont] at (81,#2-6.1){#5};
+ \node[align=center,text=docink,font=\rmfamily\itshape\fontsize{8.85}{9.8}\selectfont] at (81,#2+11.1){#6};
+ \draw[branch](128,#2)--(137,#2);
+ \ifnum#1=4 \draw[branch](137,238.9)--(146,238.9) (137,260.4)--(146,260.4);
+ \else \draw[branch](137,#2)--(146,#2);\fi
+ \draw[branch](146,#3)--(137,#3)--(137,#4)--(146,#4);
+ \fill[accent](137,#2)circle(1.15pt);}
+\newcommand{\labelrow}[2]{%
+ \node[subtopic,fill=wash] at (192,#1){#2};
+ \draw[accent!76!white,line width=.62pt] (246,#1-9)
+  ..controls (241.5,#1-9) and (246,#1-1) .. (240.2,#1)
+  ..controls (246,#1+1) and (241.5,#1+9) .. (246,#1+9);}
+% Names and logos open the studies. In the review PDF the author-year
+% labels separately link to bibliography entries.
+\providecommand{\treecite}[1]{\citep{#1}}
+\newcommand{\treeurl}[2]{\expandafter\def\csname study:#1\endcsname{#2}}
+% Inset each clickable area before pdfTeX applies its one-point link margin.
+\newsavebox{\linkcontent}
+\newcommand{\study}[2]{%
+ \sbox{\linkcontent}{#2}%
+ \raisebox{0pt}[\ht\linkcontent][\dp\linkcontent]{%
+   \href{\csname study:#1\endcsname}{%
+     \raisebox{0pt}[\dimexpr\ht\linkcontent-1.15pt\relax][\dimexpr\dp\linkcontent-1.15pt\relax]{\usebox{\linkcontent}}}}}
+\treeurl{wang2024docllm}{https://arxiv.org/abs/2401.00908}
+\treeurl{luo2024layoutllm}{https://arxiv.org/abs/2404.05225}
+\treeurl{bai2025qwen3vl}{https://arxiv.org/abs/2511.21631}
+\treeurl{ye2024docowl2}{https://arxiv.org/abs/2409.03420}
+\treeurl{deepseek2025ocr}{https://arxiv.org/abs/2510.18234}
+\treeurl{liu2025mineru25}{https://arxiv.org/abs/2509.22186}
+\treeurl{wang2025bookrag}{https://arxiv.org/abs/2512.03413}
+\treeurl{faysse2024colpali}{https://arxiv.org/abs/2407.01449}
+\treeurl{li2025regionrag}{https://arxiv.org/abs/2510.27261}
+\treeurl{zhu2025doclens}{https://arxiv.org/abs/2511.11552}
+\treeurl{liang2026docpilotinteractiveagentorchestration}{https://arxiv.org/abs/2610.21327}
+\treeurl{liu2024tap4llm}{https://aclanthology.org/2024.findings-emnlp.603/}
+\treeurl{patnaik2024cabinet}{https://arxiv.org/abs/2402.01155}
+\treeurl{zhu2024tat}{https://arxiv.org/abs/2401.13223}
+\treeurl{yu2025tablerag}{https://arxiv.org/abs/2506.10380}
+\treeurl{zhang2024tinychart}{https://arxiv.org/abs/2404.16635}
+\treeurl{potable2024}{https://arxiv.org/abs/2412.04272}
+\treeurl{docvqa2020}{https://openaccess.thecvf.com/content/WACV2021/papers/Mathew_DocVQA_A_Dataset_for_VQA_on_Document_Images_WACV_2021_paper.pdf}
+\treeurl{slidevqa2023}{https://arxiv.org/abs/2301.04883}
+\treeurl{citevqa}{https://arxiv.org/abs/2605.12882}
+\treeurl{dab}{https://arxiv.org/abs/2609.20574}
+\treeurl{mirage}{https://aclanthology.org/2026.emnlp-main.1765/}
+\treeurl{finqa}{https://aclanthology.org/2021.emnlp-main.300/}
+\treeurl{chen2024hiqa}{https://arxiv.org/abs/2402.01767}
+\newcommand{\brandmark}[2]{\includegraphics[width=#1pt,height=9pt,keepaspectratio]{logos/#2.png}}
+\newcommand{\itemref}[1]{\nobreak\hspace{3pt}{\normalfont\rmfamily\fontsize{8.55}{9.5}\selectfont\color{refink}\treecite{#1}}}
+\newcommand{\sample}[4]{%
+ \node at (253,#1){\study{#4}{\brandmark{9.4}{#2}}};
+ \node[entry] at (261,#1+2.7){\study{#4}{#3}\itemref{#4}};}
+\newcommand{\criterion}[3]{%
+ \fill[accent](253,#1)circle(3.55pt);
+ \draw[white,line width=.87pt](251.45,#1)--(252.65,#1+1.25)--(254.9,#1-1.4);
+ \node[entry] at (261,#1+2.7){\study{#3}{#2}\itemref{#3}};}
+\newcommand{\paired}[6]{%
+ \node at (253,#1){\study{#6}{\brandmark{9.4}{#2}}};
+ \node[entry] at (261,#1+2.7){\study{#6}{#3}\hspace{4pt}\study{#6}{\raisebox{\dimexpr 2.7pt-.5\height\relax}{\brandmark{10}{#4}}\hspace{2pt}#5}\itemref{#6}};}
+\foreach \y in {66.4,135.4,204.4}
+ \draw[gilt!34!white,line width=.45pt] (35,\y)--(453,\y);
+%
+\operation{1}{31.9}{10.4}{53.4}{Representation}{What does 96 measure,\\and for which year?}{24.1}
+\labelrow{10.4}{Text and layout}
+\sample{5.4}{chase}{DocLLM}{wang2024docllm}
+\sample{15.4}{alibaba}{LayoutLLM}{luo2024layoutllm}
+\labelrow{31.9}{Page images}
+\sample{26.9}{tree/qwen}{Qwen3-VL}{bai2025qwen3vl}
+\sample{36.9}{tree/owl}{mPLUG-DocOwl2}{ye2024docowl2}
+\labelrow{53.4}{Structured parsing}
+\sample{48.4}{tree/deepseek}{DeepSeek-OCR}{deepseek2025ocr}
+\sample{58.4}{tree/miner}{MinerU2.5}{liu2025mineru25}
+%
+\operation{2}{100.9}{79.4}{122.4}{Acquisition}{Did we retrieve both\\the table and Note 7?}{24.2}
+\labelrow{79.4}{Text hierarchies}
+\opmark{2}{253}{74.4}{.8}
+\node[entry] at (261,77.1){\study{chen2024hiqa}{HiQA}\itemref{chen2024hiqa}};
+\sample{84.4}{tree/cuhksz}{BookRAG}{wang2025bookrag}
+\labelrow{100.9}{Pages and regions}
+\sample{95.9}{tree/colpali}{ColPali}{faysse2024colpali}
+\sample{105.9}{ustc}{RegionRAG}{li2025regionrag}
+\labelrow{122.4}{Adaptive inspection}
+\sample{117.4}{tree/google}{DocLens}{zhu2025doclens}
+\sample{127.4}{tree/pilot}{DocPilot}{liang2026docpilotinteractiveagentorchestration}
+%
+\operation{3}{169.9}{148.4}{191.4}{Reasoning}{Did we use the revised\\profit of 104?}{22.7}
+\labelrow{148.4}{Table selection}
+\sample{143.4}{tree/microsoft}{TAP4LLM}{liu2024tap4llm}
+\sample{153.4}{tree/adobe}{CABINET}{patnaik2024cabinet}
+\labelrow{169.9}{Tables and prose}
+\sample{164.9}{nus-mark}{TAT-LLM}{zhu2024tat}
+\sample{174.9}{huawei}{TableRAG}{yu2025tablerag}
+\labelrow{191.4}{Program execution}
+\sample{186.4}{alibaba}{TinyChart}{zhang2024tinychart}
+\sample{196.4}{ustc}{PoTable}{potable2024}
+%
+\operation{4}{249.65}{217.4}{281.9}{Verification}{Do the sources justify\\a two-point increase?}{21.9}
+\labelrow{217.4}{Answer correctness}
+\criterion{212.4}{DocVQA}{docvqa2020}
+\criterion{222.4}{SlideVQA}{slidevqa2023}
+\labelrow{238.9}{Evidence location}
+\paired{233.9}{openai}{GPT-5.4}{gemini}{Gemini 3.1 Pro}{citevqa}
+\paired{243.9}{tree/qwen}{VISA-7B}{dab}{MAPPET-8B}{dab}
+\labelrow{260.4}{Claim support}
+\criterion{255.4}{MiRAGE}{mirage}
+\criterion{265.4}{CiteVQA relevance}{citevqa}
+\labelrow{281.9}{Computation}
+\criterion{276.9}{FinQA execution}{finqa}
+\criterion{286.9}{FinQA equivalence}{finqa}
 \end{tikzpicture}%
 \endgroup

@@ -2,6 +2,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{times,tikz,natbib,bibentry}
 \usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\treecite}[1]{\begin{NoHyper}\citep{#1}\end{NoHyper}}
 \setcitestyle{authoryear,round,aysep={,}}
 \bibliographystyle{acl_natbib}
 \begin{document}
