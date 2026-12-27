@@ -17,14 +17,14 @@ dong2026qianfanocrunifiedendtoendmodel,Qianfan-OCR: A Unified End-to-End Model f
 du2025paddleocrvl,PaddleOCR-VL: Boosting multilingual document parsing via a 0.9B ultra-compact vision-language model,Evidence Representation,key,du2025paddleocrvl,Paddleocr-vl: Boosting multilingual document parsing via a 0.9 b ultra-compact vision-language model
 dude2023,Document understanding dataset and evaluation (DUDE),Controls and reporting,key,dude2023,Document understanding dataset and evaluation (dude)
 faysse2024colpali,ColPali: Efficient document retrieval with vision language models,Introduction,key,faysse2024colpali,Colpali: Efficient document retrieval with vision language models
-fever,FEVER: A large-scale dataset for fact extraction and verification,Challenges and Future Directions,additional,,
+fever,FEVER: A large-scale dataset for fact extraction and verification,What Can Joint Scores Establish?,additional,,
 finqa,FinQA: A Dataset of Numerical Reasoning over Financial Data,Evidence Verification,additional,,
 gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding,Scope and Relation to Existing Surveys,key,gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding
 got_ocr_2024,General OCR Theory: Towards OCR-2.0 via a unified end-to-end model,Evidence Representation,key,got_ocr_2024,General ocr theory: Towards ocr-2.0 via a unified end-to-end model
 hu2024mplugdocowl15,mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding,Evidence Representation,key,hu2024mplugdocowl15,mplug-docowl 1.5: Unified structure learning for ocr-free document understanding
 huang2026docskillskillintegratedagenticreasoning,DocSkill: Skill-Integrated Agentic Reasoning for Multilingual Multi-Hop Document Question Answering,Evidence Acquisition,key,huang2026docskillskillintegratedagenticreasoning,DocSkill: Skill-Integrated Agentic Reasoning for Multilingual Multi-Hop Document Question Answering
 kong2024opentab,OpenTab: Advancing large language models as open-domain table reasoners,Evidence Reasoning,key,kong2024opentab,Opentab: Advancing large language models as open-domain table reasoners
-kwon,"Good Rankings, Poor Choices? Rethinking Language-Only Vision-Language Model Selection",Answer Quality and Joint Performance,additional,,
+kwon,"Good Rankings, Poor Choices? Rethinking Language-Only Vision-Language Model Selection",When Does the Winner Change?,additional,,
 leavenodocumentbehind2024,Leave No Document Behind: Benchmarking Long-Context LLMs with Extended Multi-Doc QA,Multi-Page and Multi-Document QA,key,leavenodocumentbehind2024,Leave no document behind: Benchmarking long-context llms with extended multi-doc qa
 lee2023pix2struct,Pix2Struct: Screenshot parsing as pretraining for visual language understanding,Evidence Representation,key,lee2023pix2struct,Pix2struct: Screenshot parsing as pretraining for visual language understanding
 lewis2020rag,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Evidence Acquisition,key,lewis2020rag,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks

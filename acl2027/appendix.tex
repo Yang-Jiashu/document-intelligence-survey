@@ -23,7 +23,7 @@
 \textbf{\textcolor{ink}{This survey}} & Which records a reader can check and what choosing by answer quality costs under joint scoring\\
 \bottomrule
 \end{tabularx}
-\caption{Five surveys and two studies of model selection. Each row gives the main comparison and its scope.}
+\caption{Five surveys and two studies of ranking or model selection, grouped by the questions they address.}
 \label{tab:prior}
 \end{table}
 
@@ -158,7 +158,7 @@ For subset $s$ in a fixed pool, define the set of eligible models as
 \[
  T_s(\epsilon)=\{m:A_s(m)\geq \max_k A_s(k)-\epsilon\}.
 \]
-For each member, subtract its joint score from the best in the entire pool. Average the seven minima and the seven maxima separately to obtain the endpoints in Table~\ref{tab:tolerance}. Increasing $\epsilon$ can only expand the interval. We place no distribution on these choices.
+For each member, subtract its joint score from the best in the entire pool. Average the seven minima and the seven maxima separately to obtain the endpoints in Table~\ref{tab:tolerance}. Increasing $\epsilon$ can only expand the interval. No choice probabilities are assumed.
 
 For the 15 zero-shot models and $\epsilon=0.1$, Qwen3-VL-32B narrowly leads InternVL3.5-8B on VisualMRC (68.2 to 68.1) and Qwen2.5-VL-32B on VISA (56.5 to 56.4). Their joint scores are 36.6 versus 2.9 and 18.3 versus 0.6. Adding these two losses to the one on VisualWebB gives $(33.7+17.7+0.8)/7$, or a worst-case mean loss of 7.46 joint-score points across the seven subsets.
 
@@ -230,6 +230,84 @@ We select on six subsets and compare the two choices on the seventh. Both winner
 
 \paragraph{Separate and joint evaluation.}
 For binary answer and location checks with pass rates $a$ and $\ell$ on the same items, the joint pass rate satisfies $\max(0,a+\ell-1)\leq p_{\rm joint}\leq\min(a,\ell)$. If each check passes on 80 of 100 questions, then 60 to 80 can pass both, depending on which errors coincide. These bounds do not apply to mean F1 scores.
+
+\clearpage
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{All 19} & \multicolumn{2}{c@{}}{Zero-shot 15}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Tolerance & Best & Worst & Best & Worst\\
+\midrule
+0 & 8.47 & 8.47 & 0.11 & 0.11\\
+\textbf{0.1} & 8.47 & 11.64 & \textbf{0.11} & \textbf{7.46}\\
+0.5 & 8.47 & 11.77 & 0.11 & 7.46\\
+1 & 8.47 & 11.77 & 0.11 & 7.46\\
+2 & 7.94 & 11.77 & 0.00 & 7.83\\
+5 & 5.66 & 21.74 & 0.00 & 20.50\\
+\bottomrule
+\end{tabular*}
+\caption{Best and worst mean losses on DAB when any model within the stated number of answer points of the leader is eligible in each of the seven subsets.}
+\label{tab:tolerance}
+\end{table}
+
+\subsection{Comparing pools of the same size}
+\label{app:pools}
+
+The 15 zero-shot models differ from the full pool in both size and composition. To keep size fixed, we take every subset of 15 models from the 19 rows of DAB Table~5 \citep{dab}. This yields $\binom{19}{15}=3{,}876$ pools. Within each one we keep the same candidates for all seven subsets, select the answer and joint leaders separately on each subset, and average the seven losses with equal weights.
+
+\paragraph{Ties and rounding.}
+Only 14 pools have a tie for first place on answers, all on VisualWebB. For each of these pools we compute the loss twice, choosing first the tied model with the higher joint score and then the one with the lower score. We sort the unrounded pool means under each rule before rounding the four reported summaries.
+
+Both rules give the same four summary values. The minimum, next distinct value, median and maximum are 0.11, 3.04, 8.47 and 19.47 points. Only the original zero-shot pool attains the minimum. The median for pools of 15 happens to match the loss with all 19 models. The pools share candidates and cannot be treated as independent samples.
+
+\paragraph{What a restricted pool tells us.}
+Consider the zero-shot pool. Qwen3-VL-32B wins jointly on all seven subsets. Only on VisualWebB would a user choosing by answers select a different model. Once Qwen3-VL-32B is removed, six subsets have different winners under the two rules (Table~\ref{tab:loo}).
+
+The gap depends on both ends of the comparison. A new model can set a higher joint score without changing the answer leader. Alternatively, it can replace the answer leader while leaving the best joint score unchanged. Either event changes the loss if the two selected joint scores move apart.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+DAB subset & Positive & Largest (\%)\\
+\midrule
+DocVQA & 10/19 & 31.25\\
+VisualMRC & 9/19 & 33.15\\
+VISA & 3/19 & 12.05\\
+SlideVQA & 10/19 & 38.65\\
+VisualWebB & 12/19 & 28.05\\
+LongDocURL & 0/19 & 0.00\\
+MMLongBench-Doc & 4/19 & 15.35\\
+\bottomrule
+\end{tabular*}
+\caption{Conditional lower bounds from DAB Table~5. Positive counts models for which the bound exceeds zero after rounding allowances. The last column gives the largest lower bound in each subset.}
+\label{tab:bound}
+\end{table}
+
+\newpage
+\subsection{Bounding failures of the box check}
+\label{app:bound}
+
+Let $X\in[0,1]$ denote the fraction of reference spans matched on a question and $Y$ the box F1. DAB requires both scores to exceed $0.5$ \citep[Sec.~4.1]{dab}. Assume the means use the same questions and weights. For a fixed model and subset, write $A=100\,\mathrm{E}[X]$, $B=100\,\Pr(X>0.5)$ and $J=100\,\Pr(X>0.5,Y>0.5)$ for the mean answer score, answer pass rate and joint pass rate on a common scale.
+
+\paragraph{Derivation.}
+An answer that passes can score at most one. Every other answer scores at most one half. Taking expectations gives the following inequalities for the mean and the joint score
+\[
+  A \le B+\tfrac12(100-B),\qquad J\le B.
+\]
+Thus $B-J$, the percentage passing the answer check but failing the box check, is at least $\max(0,2A-100-J)$. If $A$ and $J$ are each rounded to the nearest tenth, the displayed $2A-J$ can exceed its true value by at most $2(0.05)+0.05=0.15$. We subtract this allowance from the expression before taking its maximum with zero.
+
+\paragraph{Example.}
+For Qwen3-VL-32B on the SlideVQA subset the lower bound is $2(73.2)-100-22.4-0.15=23.85$ percent of all questions. A bound of zero leaves the failure rate undetermined. Table~\ref{tab:bound} reports the bounds separately for each subset.
+
+\paragraph{Interpretation.}
+The aggregate columns alone cannot verify the weighting assumption or recover the exact pass rate $B$. The bound concerns a single model. It does not apportion a score difference between two models or measure whether the cited boxes suffice to reproduce a calculation. Reporting $B$ would let readers compare rankings while holding the answer threshold fixed for every candidate.
 
 \clearpage
 \section{Evidence coverage and source reliance}

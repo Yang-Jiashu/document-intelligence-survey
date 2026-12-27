@@ -15,7 +15,7 @@ from collections import defaultdict, Counter
 from decimal import Decimal as D
 from itertools import combinations
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
 CV, DAB = 'CiteVQA', 'DAB'
@@ -116,6 +116,76 @@ def common_localization(loc):
         assert all(c['eligible'] == n for c in results)
         assert [c['reversed'] for c in results] == reversals
         print(setting, *map(show, results), sep=' | ')
+
+
+def citevqa_selection(scores):
+    """Report Overall independently of its three component scenarios."""
+    print('CiteVQA | answer pick | Ans | SAA | joint pick | Ans | SAA | SAA loss')
+    expected = {'Single': '14.3', 'Multi-1': '22.8', 'Multi-N': '16.5', 'Overall': '17.0'}
+    for scenario, loss in expected.items():
+        pool = scores[CV, scenario]
+        a, = answer_candidates(pool)
+        best, (j,) = joint_leaders(pool)
+        gap = best - pool[a][1]
+        assert (a, j) == ('GPT-5.4', 'Gemini-3.1-Pro-Preview')
+        assert gap == D(loss)
+        print(scenario, a, *pool[a][:2], j, *pool[j][:2], gap, sep=' | ')
+
+
+def fixed_size_pools(full, zero):
+    """Keep the same 15 candidates across all seven DAB subsets in each pool."""
+    baseline = frozenset(zero['DocVQA'])
+    totals = {}
+    ties = Counter()
+    for models in combinations(full['DocVQA'], 15):
+        low = high = 0
+        for subset, rows in full.items():
+            pool = {m: rows[m] for m in models}
+            candidates = answer_candidates(pool)
+            if len(candidates) > 1:
+                ties[subset] += 1
+            scores = [pool[m][1] for m in candidates]
+            best, _ = joint_leaders(pool)
+            low += best - max(scores)
+            high += best - min(scores)
+        totals[frozenset(models)] = low, high
+
+    assert len(totals) == 3876 and ties == {'VisualWebB': 14}
+    assert sum(lo < hi for lo, hi in totals.values()) == 14
+    print('DAB pools of 15', len(totals), '| answer ties by subset', dict(ties))
+    print('Tie rule | minimum | second | median | maximum | unique minimizing pool')
+    for i, rule in enumerate(('best joint', 'worst joint')):
+        # Work with exact sums up to the final division, including for the median.
+        values = sorted(t[i] for t in totals.values())
+        assert totals[baseline][i] == values[0] < values[1]
+        stats = [round(x / len(full), 2) for x in
+                 (values[0], values[1], median(values), values[-1])]
+        assert stats == list(map(D, ('0.11', '3.04', '8.47', '19.47')))
+        print(rule, *stats, 'zero-shot', sep=' | ')
+
+
+def evidence_failure_bounds(full):
+    """Lower bounds assuming common questions and weights for DAB A and J."""
+    # For B = 100 * P(answer > 0.5), 2A - 100 <= B. Rounding A and J
+    # to one decimal can inflate 2A - 100 - J by up to 3 * 0.05 points.
+    bounds = {(s, m): max(0, 2*a - 100 - j - D('0.15'))
+              for s, pool in full.items() for m, (a, j, _) in pool.items()}
+    positive = sum(x > 0 for x in bounds.values())
+    example = bounds['SlideVQA', 'Qwen3-VL-32B']
+    assert (positive, len(bounds), example) == (48, 133, D('23.85'))
+    print(f'DAB positive lower bounds | {positive}/{len(bounds)} model-subset cells')
+    print('SlideVQA | Qwen3-VL-32B | answer pass, box fail | lower bound (%)', example)
+    summaries = {
+        'DocVQA': (10, '31.25'), 'VisualMRC': (9, '33.15'), 'VISA': (3, '12.05'),
+        'SlideVQA': (10, '38.65'), 'VisualWebB': (12, '28.05'),
+        'LongDocURL': (0, '0.00'), 'MMLongB-Doc': (4, '15.35'),
+    }
+    print('DAB | positive bounds | maximum lower bound (%)')
+    for s, (count, largest) in summaries.items():
+        row = [bounds[s, m] for m in full[s]]
+        result = sum(x > 0 for x in row), max(row)
+        assert result == (count, D(largest))
+        print(s, *result, sep=' | ')
 
 
 def tolerance_analysis(name, pools):
@@ -277,6 +347,7 @@ def main():
         print(row, *values, sum(values), sep=' | ')
     assert counts(compare(cv)) == (40, 188)
     assert counts(compare(cv, min_gap=5)) == (14, 137)
+    citevqa_selection(scores)
     full = {k: v for (s, k), v in scores.items() if s == DAB}
     zero = {k: {m: v for m, v in pool.items() if v[2] == 'zero-shot'}
             for k, pool in full.items()}
@@ -292,6 +363,8 @@ def main():
         tolerance_analysis(name, pools)
         fixed_model_analysis(name, pools)
     specialist_analysis(full, zero)
+    fixed_size_pools(full, zero)
+    evidence_failure_bounds(full)
     print('Zero-shot leave-one-out | omitted | reversals | changes | mean loss')
     for omitted in zero['DocVQA']:
         pools = {k: {m: v for m, v in pool.items() if m != omitted}
