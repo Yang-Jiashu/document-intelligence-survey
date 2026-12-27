@@ -1,10 +1,12 @@
 """Rebuild Figure 1 and the Appendix D source index from timeline.csv.
 
-Run in acl2027 with Python, PyMuPDF, ReportLab and Ghostscript. Only the
-original decorative ribbon is reused. Labels, glyphs and links are new.
+Run in acl2027 with Python, PyMuPDF, ReportLab and Ghostscript. The ribbon
+and selected marks come from Beyond OCR. See logos/README.md for sources.
 """
 from pathlib import Path
 from datetime import date
+from io import BytesIO
+from reportlab.lib.utils import ImageReader
 import calendar
 import csv
 import re
@@ -82,10 +84,47 @@ def glyph(x,y,op,scale=1):
         c.line(-1,-3.3,4.6,3.5)
     c.restoreState()
 
+def load_marks():
+    """Match logos to neighboring labels on the two Beyond OCR scrolls."""
+    marks = {}
+    anchors = {2: {'owl':'DocOwl', 'monkey':'TextMonkey', 'miner':'MinerU2.5',
+                   'deepseek':'DeepSeek-OCR', 'qwen':'Qwen-VL'},
+               3: {'colpali':'ColPali', 'visrag':'VisRAG', 'tablegpt':'TableGPT2',
+                   'vidorag':'ViDoRAG', 'pilot':'DocPilot', 'google':'TAPAS',
+                   'microsoft':'TAPEX'}}
+    with fitz.open(source) as doc:
+        for i, labels in anchors.items():
+            page = doc[i]
+            images = page.get_image_info(xrefs=True)
+            masks = {item[0]:item[1] for item in page.get_images()}
+            for key, name in labels.items():
+                word = next(w for w in page.get_text('words') if w[4].rstrip('†') == name)
+                x, y = word[0]-3.79, word[1]+4.30
+                matches = [im for im in images if abs(im['bbox'][2]-x)<1 and abs(im['bbox'][1]-y)<1]
+                assert len(matches)==1, (name, matches)
+                ref = matches[0]['xref']
+                image = fitz.Pixmap(doc, ref)
+                if masks[ref]:
+                    image = fitz.Pixmap(image, fitz.Pixmap(doc, masks[ref]))
+                marks[key] = ImageReader(BytesIO(image.tobytes("png")))
+    for path in sorted((HERE/'logos').glob('*.png')):
+        marks[path.stem] = ImageReader(str(path))
+    assert set(marks) == {row['mark'] for row in rows}
+    return marks
+
 def entry(x,y,r):
     op=int(r['operation'])
     color,bg=colors[op-1][1:]
-    glyph(x+9,y+7,op)
+    # Place the mark beside the name and the operation beside the description.
+    key = r['mark']
+    mark = marks[key]
+    size = {'chase':19, 'microsoft':19, 'aws':24, 'dab':26,
+            'google':24, 'qwen':23, 'alibaba':24, 'ustc':22}.get(key,22)
+    width, height = mark.getSize()
+    scale = size / max(width, height)
+    width, height = width*scale, height*scale
+    c.drawImage(mark,x+8-width/2,y+7.5-height/2,width,height,mask='auto')
+    glyph(x+8,y-14.5,op,0.54)
     x+=26
     name=r['name']
     size=22
@@ -97,14 +136,22 @@ def entry(x,y,r):
     sub=r['focus']
     assert stringWidth(sub,roman,16.9)<167,sub
     text(x,y-20,sub,16.9,roman,muted)
-    links.append((x-3,y-4,w+6,23,'https://arxiv.org/abs/'+r['arxiv']))
+    links.append((x-30,y-4,w+33,23,'https://arxiv.org/abs/'+r['arxiv']))
 
 def draw():
     c.saveState()
+    c.translate(0, 2.8)
+    c.scale(1, .965)
     c.addLiteral(ribbon())
     c.restoreState()
-    text(63,614,'Large language models and systems for document QA',27,bold)
-    text(1037,614,'2023–2026',23,bold,sepia,'right')
+    text(63,617,'Large language models and systems for document QA',27,bold)
+    text(1037,617,'2023–2026',23,bold,sepia,'right')
+    text(63,594,'Logos identify projects, model families or affiliated organizations.',17.5,roman,muted)
+    text(925,594,'Follow the scroll',17.5,roman,muted,'right')
+    for x,k in [(950,1),(984,-1),(1018,1)]:
+        stroke(x-10*k,599,x+10*k,599,muted,1.4)
+        for dy in (-4,4):
+            stroke(x+3*k,599+dy,x+10*k,599,muted,1.4)
     # One pair per station, top entry first. Month ranges use arXiv v1 dates.
     for i in range(15):
         r,j=divmod(i,5)
@@ -112,6 +159,7 @@ def draw():
         center=157+j*195
         cy=[[472,478,471,463.5,466],[275,281.6,275.8,268.4,268.6],
             [80,84,79,74.9,78]][r][j]
+        cy=cy*.965+2.8
         a,b=rows[2*i:2*i+2]
         t,u=map(lambda row:date.fromisoformat(row['submitted']),(a,b))
         assert t.year==u.year
@@ -125,11 +173,11 @@ def draw():
             k=-1 if r==1 else 1
             for dy in (-3.8,3.8):
                 stroke(mid-2.8*k,v+dy,mid+2*k,v,'#A88752',1.45)
-        offset=[100,110,110][r]
+        offset=[98,108,109][r]
         x=center-89
         entry(x,cy+offset,a)
         entry(x,cy+offset-49,b)
-        stroke(center,cy+17,center,cy+offset-78,'#B6A280',1.1)
+        stroke(center,cy+16,center,cy+offset-76,'#B6A280',1.1)
     for i,x in enumerate([77,350,595,837]):
         label,col,_=colors[i]
         glyph(x,24,i+1,1.06)
@@ -157,6 +205,7 @@ with tempfile.TemporaryDirectory() as td:
     raw=Path(td)/'raw.pdf'
     embedded=Path(td)/'embedded.pdf'
     links=[]
+    marks=load_marks()
     c=Canvas(str(raw),pagesize=(W,H),invariant=True)
     draw()
     c.showPage()
