@@ -227,6 +227,25 @@ def fixed_model_analysis(name, pools):
     assert differences['MMLongB-Doc'] == (D('-1.4') if name == 'all' else 0)
 
 
+def leader_crosstab(localization, responses):
+    """Track the same Overall pairs across CiteVQA Tables 12 and 2."""
+    assert localization.keys() == responses.keys()
+    cells = Counter()
+    for x, y in combinations(localization, 2):
+        diff = [a - b for a, b in zip(localization[x], localization[y])]
+        # Use the same four-way tie exclusion as Table 3a.
+        if 0 in diff or diff[0] * diff[1] >= 0:
+            continue
+        page, box = (x, y) if diff[0] > 0 else (y, x)
+
+        def winner(column):
+            delta = responses[page][column] - responses[box][column]
+            return 'Page' if delta > 0 else 'Box' if delta < 0 else 'Tie'
+
+        cells[winner(0), winner(1)] += 1
+    return cells
+
+
 def main():
     scores, loc = read_data()
     print('CiteVQA | page recall vs box recall | box recall vs box F1 | common pairs')
@@ -247,6 +266,15 @@ def main():
     for key, pool in scores.items():
         print(*key, show(compare(pool)), show(compare(pool, min_gap=5)))
     cv = scores[CV, 'Overall']
+    matched = leader_crosstab(overall, cv)
+    assert sum(matched.values()) == 26
+    assert matched == Counter({('Page', 'Page'): 11, ('Page', 'Box'): 4,
+                               ('Box', 'Box'): 10, ('Tie', 'Box'): 1})
+    print('CiteVQA Overall | Page vs box reversals | SAA leader')
+    print('Answer leader | Page | Box | Tie | Total')
+    for row in ('Page', 'Box', 'Tie'):
+        values = [matched[row, col] for col in ('Page', 'Box', 'Tie')]
+        print(row, *values, sum(values), sep=' | ')
     assert counts(compare(cv)) == (40, 188)
     assert counts(compare(cv, min_gap=5)) == (14, 137)
     full = {k: v for (s, k), v in scores.items() if s == DAB}

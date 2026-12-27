@@ -19,39 +19,39 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Multimodal large language models can answer questions about documents by reading page images, retrieving passages, and executing programs over tables. As these approaches converge, systems that produce the same answer often provide different evidence for it. Existing surveys describe advances in document encoding and retrieval, but the connection between the evidence a method preserves and the evidence a benchmark evaluates remains unclear. In this survey, we organize 90 works around four operations on document evidence, namely representation, acquisition, reasoning, and verification. We compare the outputs of 21 system configurations with the requirements of eleven evaluation protocols. We further analyze published results on CiteVQA and DocAttriBench to examine how the choice of evidence affects model rankings. On CiteVQA, switching from page to region recall reverses 26 of 188 model pairs, whereas switching from region recall to precision reverses only two. Finally, we discuss how to trace computations to sources and test whether models rely on the cited evidence.
+A document reader can cite the right table and still leave a numerical answer difficult to check. The table may report the original value, a note on another page may correct it, and the answer may depend on both. We survey how multimodal document question answering systems represent, acquire, reason over, and verify such evidence. Across 90 works, we examine the records that pass between these operations and the properties that benchmarks score. We compare 21 system settings and eleven evaluation protocols, then trace two choices through published model results. On CiteVQA, page and region recall rank 26 of 188 model pairs differently. In these 26 pairs, the joint answer and attribution score favors the better page retriever eleven times and the better region locator fifteen times. On DocAttriBench, selecting by answer score costs 8.47 joint-score points on average across seven subsets. The loss falls to 0.11 points among the zero-shot models. These comparisons show how the evidence a reader needs to inspect affects the choice of a model.
 \end{abstract}
 
 \section{Introduction}
 
-Document question answering (QA) requires models to interpret text in relation to the visual structure of a document. In a financial statement, the position of a number determines its reporting period, a column heading specifies its unit, and a footnote may revise its value. Early work on document images therefore incorporated spatial information into language representations \citep{xu2019layoutlm} and evaluated the ability to recover answers from individual document images \citep{docvqa2020}.
+A financial report lists last year's operating profit as 96 on revenue of 800. A note revises the profit to 104. With this year's margin at 15\%, how much did the margin increase? The table implies three points. The correction raises the prior margin to 13\%, so the increase is two percentage points.
 
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{overview}\unskip}
-\caption{Representative work by year of the cited version (a) and a two-page example (b). Using the restated profit reduces the estimated increase in operating margin from three to two percentage points (c).}
+\caption{Three responses to a constructed question. The citation in (a) omits the correction. The regions in (b) supply the three inputs. The calculation in (c) links each input to a source and shows how to verify the result.}
 \label{fig:margin}
 \end{figure*}
 
-Multimodal large language models (MLLMs) now answer questions across pages that combine tables, figures, and prose \citep{ye2024docowl2,bai2025qwen3vl,m3docvqa2024}. Visual retrievers select pages directly from their images \citep{faysse2024colpali}, while tool-augmented models inspect individual regions and execute queries over structured data \citep{zhu2025doclens,yu2025tablerag}. Benchmarks increasingly assess the locations associated with an answer \citep{smudge,dab}. For instance, CiteVQA treats a table and its accompanying notes as distinct sources of evidence for an answer \citep{citevqa}.
+Figure~\ref{fig:margin} shows how a document question answering (QA) system might justify this answer. The table alone contradicts it. Adding the note lets a reader reconstruct the result. The calculation also shows which year's revenue the model used.
 
-As illustrated in Figure~\ref{fig:margin}, progress in each of these directions raises a common question. \emph{What evidence must a system preserve for a reader to verify its answer?} A table may contain all the numbers needed for a calculation except for a correction on another page. A model can apply the correction and return the right answer while citing only the table. Even locating both pages leaves open which of the two values entered the calculation.
+These distinctions arise at several points in a multimodal system. An encoder can preserve the position of a value relative to its heading \citep{xu2019layoutlm}. A multimodal large language model (MLLM) can read the entire table from an image \citep{ye2024docowl2,bai2025qwen3vl}. When the evidence spans documents \citep{m3docvqa2024}, a retriever may select pages for a reader that inspects regions or runs a query \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each step can retain the number and lose the link to its source.
 
-Recent surveys have examined how MLLMs integrate textual, visual, and layout features during training \citep{ding} and how multimodal retrieval-augmented generation (RAG) varies with the modality and granularity of retrieval \citep{gao2025scalingbeyondcontext}. For long documents, \citet{tong} organize methods by task, while \citet{xu} examine how different architectures manage evidence across pages under context constraints. We focus on the information that remains available for verification after the model produces an answer. Two systems may cite identical regions, yet one may list the sources together while the other links each claim to a particular source. A metric that scores the union of cited regions assigns both responses the same score for evidence localization.
+\subsection{Scope and Relation to Existing Surveys}
 
-To compare methods and evaluation criteria within a common framework, we organize the literature by the operations that models perform on evidence. Section~\ref{sec:background} defines the task and scope. Section~\ref{sec:checks} presents the taxonomy, followed by applications and benchmarks in Section~\ref{sec:applications}. Sections~\ref{sec:selection} and~\ref{sec:tests} examine model selection and open challenges. Our survey makes three contributions.
+Recent surveys organize the literature by how MLLMs combine visual, textual, and layout features \citep{ding}, by the modality and granularity of retrieval \citep{gao2025scalingbeyondcontext}, and by the tasks and architectures for reading long documents \citep{tong,xu}. \citet{yang2026beyondocr} compare document systems by their inputs, context, evidence units, inference procedures, and evaluation targets. They distinguish checking an answer from locating evidence, establishing support for a claim, and verifying a calculation.
 
-\noindent\textbf{$\bullet$\enspace An evidence-centric taxonomy.} We organize 90 works into four complementary categories and explain how methods from different categories interact within a document QA system.
+We build on that distinction by asking when the choice of check changes the choice of model. DocVQA scores the answer string \citep{docvqa2020}. SMuDGE also considers where that string occurs \citep{smudge}. In our example, the answer need not appear anywhere in the report. Should the evaluator require both pages, the relevant cells and note, or a complete calculation?
 
-\noindent\textbf{$\bullet$\enspace A comparison of methods and protocols.} We relate the records available in 21 system configurations to eleven scoring protocols and identify which errors each protocol can detect.
+\subsection{Comparison and Contributions}
 
-\noindent\textbf{$\bullet$\enspace An analysis of model selection.} We quantify how changing the granularity of localization and requiring evidence alongside answers affect model rankings on CiteVQA and DocAttriBench.
+We organize 90 works by four operations on evidence and compare the records available in 21 settings with eleven evaluation protocols. We then track the same model pairs across changes in localization granularity on CiteVQA \citep{citevqa} and measure the cost of choosing by answer score on DocAttriBench \citep{dab}. We distinguish changes in pairwise order from changes in the highest-scoring model for a task.
 
 \section{Background}
 \label{sec:background}
 \subsection{Multimodal Document QA}
 
-Given a question $q$ and a set of documents $D$, a model generates an answer comprising claims $c_1,\ldots,c_n$. A grounded response can associate each claim $c_i$ with a set of sources $E_i$ in $D$. Depending on the task, these sources may be passages, pages, or bounding boxes \citep{qasper,slidevqa2023,citevqa}. An answer-level annotation retains the union $E=\bigcup_i E_i$, which can obscure the individual links.
+Given a question $q$ and a set of documents $D$, a model generates an answer comprising claims $c_1,\ldots,c_n$. A grounded response can associate each claim $c_i$ with a set of sources $E_i$ in $D$. Depending on the task, these sources may be passages, pages, or bounding boxes \citep{qasper,slidevqa2023,citevqa}. An answer-level annotation retains the union $E=\bigcup_i E_i$, which can obscure the links to individual claims.
 
 \begin{figure*}[t]
 \centering
@@ -62,7 +62,7 @@ Given a question $q$ and a set of documents $D$, a model generates an answer com
 
 \subsection{Evidence and Attribution}
 
-We distinguish a source's \emph{location} from its \emph{support} for a claim. A location identifies where to look. Support depends on whether the content at that location justifies the claim, possibly in combination with other sources. For derived answers, the computation connecting the sources to the claim may itself require verification. A valid derivation establishes sufficiency. Whether the model actually relied on the cited sources during generation is a separate question \citep{wallat}.
+We distinguish a source's \emph{location} from its \emph{support} for a claim. A location identifies where to look. Support depends on whether the content at that location justifies the claim, possibly in combination with other sources. For derived answers, the computation connecting the sources to the claim may itself require verification. A valid derivation establishes sufficiency. Whether the model actually relied on the cited sources during generation is a separate empirical question \citep{wallat}.
 
 Our survey covers methods that preserve, select, combine, or evaluate document evidence. We include work on individual components, such as table reasoning, when it clarifies an operation shared by multimodal systems. Appendix~\ref{app:selection} compares the scope of this review with earlier surveys.
 
@@ -71,13 +71,10 @@ Our survey covers methods that preserve, select, combine, or evaluate document e
 
 Figure~\ref{fig:taxonomy} groups methods by the operation they perform. Representation encodes the document, acquisition selects evidence for a question, reasoning derives an answer, and verification assesses the answer and its justification. The categories apply to individual operations within a system. For example, TableRAG retrieves relevant text and tables during acquisition and combines SQL results with text during reasoning \citep{yu2025tablerag}. An iterative reader may return to acquisition when a partial answer reveals the need for another source.
 
-\input{methods}
-
-
 \subsection{Evidence Representation}
 \label{sec:representation}
 
-Document representations differ in how they associate content with its position on the page. Three approaches have emerged, depending on whether the model operates on recognized tokens, visual features, or explicitly parsed document elements.
+The value 96 in Figure~\ref{fig:margin} belongs to the prior year. Its superscript refers to a correction. The year follows from the column position, while the link to the note depends on a single character. Encoders differ in how they preserve these two relations.
 
 \subsubsection{Text and Layout}
 
@@ -94,15 +91,24 @@ Document parsers convert images into text, tables, and markup for downstream use
 \subsection{Evidence Acquisition}
 \label{sec:acquisition}
 
-Acquisition determines which parts of a document reach the reader for a particular question. RAG \citep{lewis2020rag} allows a reader to select textual or visual evidence in a single pass or through a sequence of adaptive retrieval decisions.
+Acquisition determines which parts of a document reach the reader for a particular question. Retrieval-augmented generation (RAG) \citep{lewis2020rag} allows a reader to select textual or visual evidence in a single pass or over successive queries.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.86\textwidth]{retrieval.pdf}
+\caption{Three indexes for the same question. A passage match, a path through sections, and a set of linked entities provide different context for the reader. Reproduced from \citet[Figure~11]{yang2026beyondocr}.}
+\label{fig:index}
+\end{figure*}
+
+\input{methods}
 
 \subsubsection{Text Hierarchies}
 
-HiQA and BookRAG exploit hierarchical structure to contextualize individual passages \citep{chen2024hiqa,wang2025bookrag}. PDFTriage uses the organization of a PDF to answer structural queries \citep{saad2024pdftriage}, while PECAN adjusts retrieval over a weighted hierarchy \citep{wang2024garlic}. These methods help distinguish repeated headings in long reports, provided the parser associates each passage with the correct section.
+A search for \emph{operating margin} may miss a note filed under \emph{restatements}. Figure~\ref{fig:index} shows how an index can add context. HiQA propagates metadata down a hierarchy. BookRAG also links entities across sections \citep{chen2024hiqa,wang2025bookrag}. PDFTriage uses document structure \citep{saad2024pdftriage}, while PECAN searches a weighted hierarchy of passages \citep{wang2024garlic}.
 
 \subsubsection{Pages and Regions}
 
-ColPali \citep{faysse2024colpali} ranks page images by matching query tokens to visual patches. PULSAR \citep{constable2026pulsarpooledunifiedlateinteraction} reduces the cost of this interaction by retrieving candidates with pooled vectors before reranking. VisRAG and VDocRAG supply visual evidence to a generator \citep{yu2024visrag,tanaka2025vdocrag}. RegionRAG \citep{li2025regionrag} instead allocates resolution to selected areas. Such crops preserve fine print at the risk of excluding nearby labels. Complementary visual and textual searches can recover missing context \citep{suri2025visdom,tong2025hkrag}.
+ColPali \citep{faysse2024colpali} ranks page images by matching query tokens to visual patches. PULSAR \citep{constable2026pulsarpooledunifiedlateinteraction} reduces the cost of this interaction by retrieving candidates with pooled vectors before reranking. VisRAG and VDocRAG supply visual evidence to a generator \citep{yu2024visrag,tanaka2025vdocrag}. RegionRAG \citep{li2025regionrag} instead allocates resolution to selected areas. Such crops preserve fine print at the risk of excluding nearby labels. Complementary visual and textual searches can recover missing context from nearby text \citep{suri2025visdom,tong2025hkrag}.
 
 \subsubsection{Adaptive Inspection}
 
@@ -111,11 +117,11 @@ When one source points to another, retrieval can depend on intermediate findings
 \subsection{Evidence Reasoning}
 \label{sec:reasoning}
 
-Reasoning transforms retrieved material into an answer. We distinguish methods that identify relevant operands, combine heterogeneous sources, and express the derivation as an executable program.
+Which profit enters the calculation in Figure~\ref{fig:margin}? An extra passage changes the value of an operand from 96 to 104. It leaves the operation and the denominator unchanged. This distinction separates selecting inputs from executing a program.
 
 \subsubsection{Table Content Selection}
 
-Visual table recognition and table-aware language modeling provide access to rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Given a question, models can decompose the table into smaller units \citep{ye2023large}. TAP4LLM samples and packs rows, CABINET estimates content relevance, and TabSQLify formulates SQL queries to simplify the table \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. In each case, the selection must preserve the headers and qualifiers needed to interpret each of the selected values.
+Visual table recognition and table-aware language modeling provide access to rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Given a question, models can decompose the table into smaller units \citep{ye2023large}. TAP4LLM samples and packs rows, CABINET estimates content relevance, and TabSQLify formulates SQL queries to simplify the table \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. In each case, the selection must preserve the headers and qualifiers needed to interpret the values in each selected cell.
 
 \subsubsection{Combining Tables and Prose}
 
@@ -125,42 +131,42 @@ OpenTab \citep{kong2024opentab} executes queries over retrieved tables. Multi-ta
 
 DePlot translates plots into tables \citep{liu2023deplot}, enabling language models to reason over extracted values. TinyChart \citep{zhang2024tinychart} generates Python programs directly from charts. Chain-of-Table and PoTable expose intermediate table states \citep{zhang2023chainoftable,potable2024}, while TaPERA generates programs for individual subquestions \citep{zhao2024tapera}. Executing these programs makes the arithmetic reproducible. Establishing where each operand originated additionally requires a mapping to the source document.
 
-
 \subsection{Evidence Verification}
 \label{sec:rules}
 
 Verification compares a prediction with a reference answer, the source document, or an executable derivation. The four criteria require different kinds of information from a system (Table~\ref{tab:rules}).
 
 \begin{table*}[t]
-\small
-\setlength{\tabcolsep}{4pt}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.13}
-\begin{tabularx}{\textwidth}{@{}P{.215\textwidth}P{.18\textwidth}Y Y@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
-\textbf{Protocol} & \textbf{Unit inspected} & \textbf{Selected scoring rule} & \textbf{What can remain unresolved}\\
+\textbf{Protocol} & \textbf{Unit} & \textbf{Reported criterion} & \textbf{What remains uncertain}\\
 \midrule
-DocVQA \citep{docvqa2020} & Answer string & Accuracy and normalized edit similarity (ANLS) & The same string occurs in two different rows.\\
-SMuDGE \citep{smudge} & Answer and OCR positions & Combines type-aware similarity with spatial grounding & A derived answer may have no source string to locate.\\
-MP-DocVQA \citep{mp} & Answer and page & Page accuracy reported separately from QA scores & A correct page contains the wrong column.\\
-QASPER \citep{qasper} & Answer and supporting units & Answer-F1 and Evidence-F1 reported separately & Aggregate scores need not show success on the same items.\\
-SlideVQA \citep{slidevqa2023} & Answer and slide set & Joint exact match and joint F1 combine the two predictions. & A matching slide set does not validate the operation.\\
+DocVQA \citep{docvqa2020} & String & Accuracy, edit similarity & Same string in two rows\\
+SMuDGE \citep{smudge} & OCR positions & Position and answer type & Computed values absent\\
+MP-DocVQA \citep{mp} & Answer, page & Separate QA and page scores & Wrong column on right page\\
+QASPER \citep{qasper} & Answer, passages & Separate F1 scores & Joint success per question\\
+SlideVQA \citep{slidevqa2023} & Answer, slides & Joint exact match and joint F1 & Wrong operation\\
 \midrule
-ViDoRe, original \citep{faysse2024colpali} & Ranked pages & nDCG@5 evaluates a ranking against relevance judgments. & No generated answer enters this score.\\
-DocScope \citep{scope} & Pages, regions, facts, answer & Separate evaluation of the stages of a reasoning trajectory & Accurate intermediate facts can admit several derivations.\\
-DocAttriBench \citep{dab} & Answer spans and boxes & Overall correctness requires answer accuracy and box F1 each above 0.5. & A missing critical box can coexist with sufficient F1.\\
-CiteVQA \citep{citevqa} & Answer, boxes and judged relevance & An answer gate plus either a relevance or a recall gate & Passing via recall need not require every crucial element.\\
+ViDoRe \citep{faysse2024colpali} & Ranked pages & nDCG@5 & Generated answer quality\\
+DocScope \citep{scope} & Reasoning steps & Scores at each step & Ambiguous derivation\\
+DocAttriBench \citep{dab} & Spans, boxes & Answer accuracy and box F1 & A crucial box may be missing\\
+CiteVQA \citep{citevqa} & Answer, boxes & Answer and (relevance or recall) & Partial coverage may suffice\\
 \midrule
-MiRAGE \citep{mirage} & Subclaims and citations & CiteF1 checks precision and completeness of citations. & A cited claim can be supported even if the model ignored the source.\\
-FinQA \citep{finqa} & Result and symbolic program & Execution accuracy and program equivalence & Equal values in different cells can conceal a source error.\\
+MiRAGE \citep{mirage} & Cited subclaims & Precision and coverage & Reliance on a cited source\\
+FinQA \citep{finqa} & Result, program & Execution and equivalence & Repeated cell values\\
 \bottomrule
-\end{tabularx}
-\caption{Eleven protocols, grouped by the objects evaluated. The last column gives logical limits of the named checks, not observed error rates. ViDoRe isolates retrieval. MiRAGE is a cross-modal comparison for claim support.}
+\end{tabular*}
+\caption{Eleven evaluation protocols. The final column describes limits of the selected criteria. ViDoRe scores page retrieval. MiRAGE illustrates how to check whether a citation supports an individual claim.}
 \label{tab:rules}
 \end{table*}
 
 \subsubsection{Answer Correctness}
 
-DocVQA evaluates answer strings with exact matches and normalized edit similarity \citep{docvqa2020}. MP-DocVQA and QASPER also score the predicted page or passages \citep{mp,qasper}. Separate averages leave open how often both predictions succeed on the same questions. SlideVQA \citep{slidevqa2023} extends the joint evaluation in HotpotQA \citep{hotpot} to answers and their supporting slides.
+DocVQA evaluates answer strings with exact matches and normalized edit similarity \citep{docvqa2020}. MP-DocVQA and QASPER also score the predicted page or passages \citep{mp,qasper}. Separate averages leave open how often both predictions succeed on the same questions. SlideVQA jointly scores answers and supporting slides \citep{slidevqa2023}.
 
 \subsubsection{Evidence Location}
 
@@ -176,9 +182,9 @@ FinQA evaluates both execution results and symbolic program equivalence \citep{f
 
 \subsection{Comparative Analysis and Trade-offs}
 
-Table~\ref{tab:systems} compares the evidence available across 21 settings. Representing a page at high resolution can preserve the coordinates of every cell. Subsequent retrieval may expose only the page identifier. Conversely, region retrieval gives a precise location but can remove the surrounding headers needed for interpretation. These trade-offs depend on which records survive the transition between operations.
+Table~\ref{tab:systems} records what passes from one operation to the next. ColPali matches individual patches to query tokens but returns a page ranking. RegionRAG selects a crop for the reader. A tight crop can preserve fine print while excluding the column heading that identifies the reporting year.
 
-Among the six acquisition systems that generate answers, all retain intermediate locations. Only DocLens documents a link between a candidate claim and its source in the rationale. The five table and chart reasoning systems expose executable code, whereas the five grounded QA settings return boxes without documenting an executable derivation. Together these observations identify a missing connection between the sources users can inspect and the computations developers can reproduce.
+All six question answering systems in the acquisition group retain locations internally. Only DocLens documents a link from a candidate claim to its source in the rationale. All five reasoning settings expose code, while the five grounded QA settings return boxes without an executable trace. To reproduce the corrected margin, a reviewer needs a link between the two records. The program must identify the note on page B as the source of 104.
 
 \section{Applications and Benchmarks}
 \label{sec:applications}
@@ -193,11 +199,65 @@ The effect of combining modalities also varies across corpora. Adding text to im
 
 Long-document benchmarks test readers across layouts and document lengths \citep{docbench2024,mlongdoc2024,longdocurl2024}. Paraphrased queries stress retrieval \citep{realmmrag2025}, whereas multi-hop questions require combining sources \citep{dochopqa2025}. Filtering risks losing evidence when every available document contributes to the final answer \citep{leavenodocumentbehind2024}.
 
-VELD-QA and DocScope distinguish localization from subsequent interpretation \citep{veld,scope}. This distinction helps explain why retrieval improvements need not translate into comparable QA gains. On MMLongBench-Doc, DocLens with a Gemini-2.5-Pro navigator achieves 97.3\% page recall and 67.6\% answer accuracy. Supplying the gold pages raises accuracy to 69.1\% \citep[Table~3]{zhu2025doclens}.
+VELD-QA and DocScope distinguish localization from subsequent interpretation \citep{veld,scope}. This distinction helps explain why retrieval improvements need not translate into comparable QA gains. On MMLongBench-Doc, DocLens with a Gemini-2.5-Pro navigator achieves 97.3\% page recall and 67.6\% answer accuracy. Supplying the gold pages raises answer accuracy to 69.1\% \citep[Table~3]{zhu2025doclens}.
 
 \subsection{Numerical and Tabular QA}
 
-T$^2$-RAGBench evaluates reasoning over text and tables \citep{t2ragbench2025}. DocTabQA further requires assembling information into an output table \citep{wang2024doctabqa}. In financial QA, FinQANet with RoBERTa-large improves from 61.24 to 70.00 execution accuracy with gold retrieval \citep[Table~2]{finqa}. Here the remaining errors arise despite access to the annotated evidence. Checking selected cells and operations separately would distinguish extraction from arithmetic errors.
+T$^2$-RAGBench evaluates questions over text and tables \citep{t2ragbench2025}. DocTabQA requires assembling the result into a table \citep{wang2024doctabqa}. On FinQA, supplying gold evidence to FinQANet with RoBERTa-large raises execution accuracy from 61.24 to 70.00 \citep[Table~2]{finqa}. The 8.76-point gain measures the effect of replacing retrieved facts under this protocol. Cell selection and arithmetic can both still fail.
+
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{hgreen}{HTML}{2D776B}
+\definecolor{hrule}{HTML}{9DB6C1}
+\definecolor{hink}{HTML}{203543}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=-1pt,text=hink,inner sep=0pt,outer sep=0pt,
+  font=\sffamily\fontsize{8.8}{10}\selectfont,
+  bold/.style={font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont},
+  ttl/.style={font=\bfseries\fontsize{10.5}{12}\selectfont,anchor=west},
+  edge/.style={line width=.48pt,draw=hrule}]
+\node[ttl] at (0,5) {(a) Reversals relative to box recall};
+\node[ttl] at (253,5) {(b) The 26 page--box reversals};
+\draw[edge,draw=hrule!50] (241,0)--(241,114);
+\node[bold,anchor=west] at (0,33) {Setting};
+\node[bold] at (83,33) {Pairs};
+\node[bold] at (142,33) {Page R};
+\node[bold] at (183,33) {Box P};
+\node[bold] at (217,33) {Box F1};
+\draw[edge] (0,42)--(232,42) (0,94)--(232,94);
+\newcommand{\locrow}[6]{%
+ \node[anchor=west] at (0,#1) {#2};
+ \node at (83,#1) {#3};
+ \fill[hgreen!14] (104,#1-3.1) rectangle (139.1,#1+3.1);
+ \fill[hgreen] (104,#1-3.1) rectangle (104+1.35*#4,#1+3.1);
+ \node[anchor=east,text=hgreen,bold] at (156,#1) {#4};
+ \node at (183,#1) {#5};
+ \node at (217,#1) {#6};}
+\locrow{52}{Single}{187}{26}{4}{1}
+\locrow{68}{Multi, one}{188}{24}{2}{2}
+\locrow{84}{Multi, several}{187}{17}{2}{1}
+\locrow{105}{\textbf{Overall}}{\textbf{188}}{26}{\textbf{2}}{\textbf{1}}
+\node at (384,18) {Higher joint score};
+\draw[edge] (348,25)--(420,25);
+\node[bold,anchor=west] at (253,33) {Higher answer score};
+\foreach \x/\lab in {364/Page,404/Box,445/Total}{\node[bold] at (\x,33) {\lab};}
+\draw[edge] (253,42)--(460,42) (253,94)--(460,94);
+\newcommand{\scorecell}[3]{%
+ \fill[hgreen!#3] (#1-17,#2-6.3) rectangle (#1+17,#2+6.3);}
+\scorecell{364}{52}{27}\scorecell{404}{52}{13}
+\scorecell{364}{68}{2}\scorecell{404}{68}{25}
+\scorecell{364}{84}{2}\scorecell{404}{84}{6}
+\foreach \y/\row/\p/\b/\n in {52/Page leader/11/4/15,68/Box leader/0/10/10,84/Tie/0/1/1}{
+ \node[anchor=west] at (253,\y) {\row};
+ \node at (364,\y) {\p};\node at (404,\y) {\b};\node[bold] at (445,\y) {\n};}
+\node[bold,anchor=west] at (253,105) {Total};
+\foreach \x/\n in {364/11,404/15,445/26}{\node[bold] at (\x,105) {\n};}
+\end{tikzpicture}}%
+\endgroup
+\caption{CiteVQA \citep[Tables~2 and~12]{citevqa}. Panel (a) compares box recall with page recall (R), box precision (P) and box F1. Multi-document questions have one or several gold documents. Panel (b) follows the 26 reversals in the Overall row. Page and Box identify the model with higher recall at the corresponding level.}
+\label{tab:loc}
+\end{table*}
 
 \subsection{Joint Evaluation of Answers and Sources}
 
@@ -223,40 +283,20 @@ Hits & Extra & Box F1 & Recall & DAB & SAA\\
 
 Consider five disjoint gold regions, all crucial, with $h$ exact hits and $e$ disjoint distractors. Assume both answers pass and the relevance score is below four. Box F1 is $2h/(5+h+e)$ and recall is $h/5$. DAB therefore requires $3h>5+e$, whereas SAA accepts $h\geq3$. As Table~\ref{tab:threshold} shows, neither rule implies the other. Two exact hits alone pass DAB. Three hits with four distractors pass only SAA. Appendix~\ref{app:boundary} derives the general conditions.
 
-
 \section{Evaluation and Model Selection}
 \label{sec:selection}
 
-We reanalyze published scores to examine how the unit of evidence affects model rankings and how much joint performance is lost when selecting a model solely on the basis of answer quality.
+We follow pairs that disagree on page and box recall, then measure the loss in joint performance from choosing a model by answer quality alone.
 
 \subsection{Granularity of Localization}
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-& & \multicolumn{3}{c@{}}{Box recall compared with}\\
-\cmidrule(l){3-5}
-Setting & Pairs & Page R & Box P & Box F1\\
-\midrule
-Single & 187 & 26 & 4 & 1\\
-Multi, one & 188 & 24 & 2 & 2\\
-Multi, several & 187 & 17 & 2 & 1\\
-\midrule
-\textbf{Overall} & \textbf{188} & \textbf{26} & \textbf{2} & \textbf{1}\\
-\bottomrule
-\end{tabular*}
-\caption{CiteVQA reversals on identical pairs untied on all four metrics \citep[Table~12]{citevqa}. R and P denote recall and precision. Multi-document settings have one or several gold documents. Overall uses the aggregate scores reported for all questions in the study.}
-\label{tab:loc}
-\end{table}
+CiteVQA reports page recall, box recall, box precision, and box F1 for 20 models \citep[Table~12]{citevqa}. Page recall counts distinct pages containing crucial evidence. Box recall counts crucial regions at an intersection over union of at least $0.5$. Box precision also credits auxiliary evidence. Box F1 is averaged over individual questions.
 
-CiteVQA reports page recall, box recall, box precision, and box F1 for 20 models \citep[Table~12]{citevqa}. Page recall counts distinct pages containing crucial evidence. Box recall counts crucial regions at an intersection over union of at least $0.5$. Box precision also credits auxiliary evidence. F1 is averaged over individual questions.
+We count each unordered pair once. If the differences between two models satisfy $\Delta X\Delta Y<0$, the metrics $X$ and $Y$ rank them in opposite orders. Of 188 model pairs untied on all four localization metrics, 26 reverse between page and box recall. Only two reverse between box recall and precision, and one between box recall and F1 (Table~\ref{tab:loc}a).
 
-For metrics $X$ and $Y$, a reversal occurs when the score differences for a fixed pair of models satisfy $\Delta X\Delta Y<0$. Table~\ref{tab:loc} compares the same unordered pairs, excluding ties on any of the four metrics. Overall, switching from page to box recall reverses 26 of 188 pairs. At a fixed granularity, switching from box recall to precision reverses only two pairs, and switching to F1 reverses one. The contrast persists in all three settings. Since F1 incorporates recall, the comparison with precision provides a more direct test of how the choice of metric affects the resulting model rankings.
+Gemini-3-Flash-Preview leads Gemini-3.1-Pro-Preview on page recall (91.8 vs.\ 87.9). Pro leads on box recall (66.0 vs.\ 45.4), answer score (86.1 vs.\ 84.5), and SAA (76.0 vs.\ 65.4). Pro already leads on answers before attribution enters the score.
 
-For example, Gemini-3-Flash-Preview leads Gemini-3.1-Pro-Preview on page recall (91.8 vs.\ 87.9). At the region level, Pro leads on recall (66.0 vs.\ 45.4), precision (59.9 vs.\ 33.7), and F1 (58.9 vs.\ 34.5). Thus the two models exchange positions when the task changes from navigating a document to highlighting the relevant evidence.
+Among the 26 reversals in Table~\ref{tab:loc}b, the box leader wins jointly in 15 pairs. It also leads on answers in ten and ties in one. Only four pairs switch from the page leader on answers to the box leader on SAA. Eleven favor the page leader on both. SAA incorporates box recall, so this agreement partly reflects the scoring rule itself.
 
 \subsection{Answer Quality and Joint Performance}
 
@@ -279,7 +319,7 @@ Zero-shot $-$ Qwen3-VL-32B & 148/590 & 6/7 & 4.97\\
 \label{tab:loss}
 \end{table}
 
-A ranking reversal need not affect the highest scoring model. Adapting simple regret \citep{kwon}, we measure the cost of selecting the answer leader $m_s^A$ from a pool $M$ on subset $s$. For joint score $J_s$, we define the loss in points as
+A ranking reversal need not affect the highest-scoring model. Adapting simple regret \citep{kwon}, we measure the cost of selecting the answer leader $m_s^A$ from a pool $M$ on subset $s$. For joint score $J_s$, we define the loss in points as
 \[
   L_s(M)=\max_{m\in M} J_s(m)-J_s(m_s^A).
 \]
@@ -289,7 +329,7 @@ We select independently within each of the seven DAB subsets and average their l
 On SlideVQA, 61 of 170 untied pairs reverse. Qwen3-VL-32B leads MAPPET-8B on answers (73.2 vs.\ 66.1) but trails jointly (22.4 vs.\ 44.4), yielding a loss of 22.0 points. On MMLongBench-Doc, 51 of 164 pairs reverse, yet Qwen3-VL-32B leads on both measures. The loss is zero despite the similar reversal rates.
 
 \paragraph{Composition of the candidate pool.}
-For the full pool of 19 models, the mean loss is 8.47 points (Table~\ref{tab:loss}). MAPPET-8B wins jointly on all five subsets with different leaders. Excluding it reduces the loss to 6.63 points. Among the 15 zero-shot entries in DAB, Qwen3-VL-32B wins jointly on all seven subsets and leads on answers in six. Mean loss falls to 0.11 points. Removing Qwen3-VL-32B raises it to 4.97 points, while adding MAPPET-8B to the original zero-shot pool raises it to 7.90. Even in the zero-shot pool, 151 of 688 pairwise comparisons reverse (21.9\%). Frequent reversals can thus coexist with a small loss in the joint score of the model selected by answer quality.
+Across all 19 models the mean loss is 8.47 points (Table~\ref{tab:loss}). MAPPET-8B wins jointly in all five subsets with different leaders. Excluding it reduces the loss to 6.63. Among the 15 zero-shot models, Qwen3-VL-32B wins jointly on every subset and leads on answers in six. Mean loss falls to 0.11 despite 151 reversals in 688 comparisons. Removing Qwen3-VL-32B raises the loss to 4.97. Adding MAPPET-8B to the original zero-shot pool raises it to 7.90.
 
 \begin{table}[t]
 \centering
@@ -323,7 +363,7 @@ Choosing one model across all seven subsets increases the gap to 11.09 joint poi
 \label{sec:tests}
 
 \paragraph{Connecting evidence across operations.}
-Existing methods often record where a value appeared or how a result was computed. Linking operands to their original cells, headers, and qualifications would enable a reviewer to trace a numerical answer through retrieval and execution. In Figure~\ref{fig:margin}, the decisive link connects the numerator of the prior margin to the note that supersedes the table.
+Linking operands to their original cells, headers, and qualifications would let a reviewer trace a numerical answer through retrieval and execution. In Figure~\ref{fig:margin}, the numerator of the prior margin must point to the revised profit of 104 on page B.
 
 \paragraph{Evaluating evidence sufficiency.}
 A fixed recall threshold treats all omissions alike. Following FEVER \citep{fever}, an alternative is to annotate minimal sets of facts, each sufficient to derive the answer. A citation set would receive credit for covering any complete derivation, with unrelated citations penalized separately. Valid routes include the table with its correction or a statement giving both revised margins (Appendix~\ref{app:edits}).
@@ -336,12 +376,11 @@ Joint metrics also threshold answer scores. Even with perfect citations, scores 
 
 \section{Conclusion}
 
-This survey organizes multimodal document QA around evidence representation, acquisition, reasoning, and verification. Our comparison identifies a gap between the records that methods preserve and the links that evaluation requires. The analyses of CiteVQA and DocAttriBench show how the unit of localization and the set of competing models influence which system a benchmark favors.
+The table locates the original profit, the note supplies the correction, and the calculation shows how it changes the answer. Each record supports a different check. In published comparisons, the choice of evidence unit can reverse model rankings. The cost of selecting a model by answer quality depends on the other systems available to the user.
 
 \section*{Limitations}
 
 This narrative survey draws on published results. The capability matrix describes documented settings, and its coding lacks an independent agreement estimate. Model pairs share systems and subsets reuse candidates. The counts therefore describe the reported scores at their published precision and do not establish statistical significance or causal effects of training. The constructed cases and proposed edits require validation on real documents across domains, languages, and layouts.
-
 
 \clearpage
 \bibliography{refs}

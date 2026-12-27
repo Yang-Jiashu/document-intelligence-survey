@@ -14,7 +14,8 @@
 \citet{ding} & Integration of text, vision and layout, and training strategies\\
 \citet{gao2025scalingbeyondcontext} & Retrieval granularity and finer evaluation of visual evidence\\
 \citet{xu} & Managing evidence across pages and assessing grounding\\
-\citet{tong} & Long-document tasks from parsing to generation and evaluation\\
+\citet{tong} & Tasks in long-document QA\\
+\citet{yang2026beyondocr} & Inputs, context, evidence units, inference and evaluation across document tasks\\
 \midrule
 \citet{smudge} & Ranking changes after matching answers to positions in OCR text\\
 \citet{kwon} & Ranking quality and regret when selecting a model from a task description\\
@@ -22,12 +23,12 @@
 \textbf{\textcolor{ink}{This survey}} & How four operations on evidence determine what can be checked and how scores affect model choice\\
 \bottomrule
 \end{tabularx}
-\caption{Four related surveys and two studies of model ranking and selection. Rows summarize the principal question and scope of each of the six studies.}
+\caption{Five surveys and two studies of model selection. Each row gives the main comparison and its scope.}
 \label{tab:prior}
 \end{table}
 
 \paragraph{Bibliographic record.}
-Of 423 starting entries, 421 had distinct titles after lowercasing and retaining only letters and digits. We matched 72 of our 90 citations by BibTeX key and four more by normalized title. The 14 additions cover surveys, protocols, citation faithfulness and model selection. This retrospective mapping tracks provenance. Unmatched entries do not tell us how many papers failed any particular screening criterion.
+The 423 starting entries have 421 distinct titles after case and punctuation normalization. We matched 72 of our 90 citations by BibTeX key and four more by normalized title. The 14 additions cover surveys, protocols, citation faithfulness and model selection. This retrospective mapping tracks provenance. An unmatched entry need not have failed an inclusion criterion.
 
 \paragraph{Inclusion.}
 We selected work available by December 2026 on representing, selecting, interpreting, or checking document evidence. This includes earlier methods when their distinctions still matter. We excluded general visual QA, recognition and training studies without a direct link to document evidence. The sample cannot establish publication trends.
@@ -92,7 +93,7 @@ DocLens can cite a page in a candidate rationale. The final answer need not incl
 We use Tables~2 and~12 of CiteVQA v2 and Table~5 of DAB as printed to one decimal place. We never compare scores across papers. CiteVQA Overall is a separate published result. For DAB we exclude the Avg column. Table~5 groups VISA-7B with the three MAPPET variants, although Section~4.2 also lists it among zero-shot models. We follow the table headings and report the alternative with VISA-7B added separately.
 
 \paragraph{Denominators.}
-In CiteVQA, 20 models yield 190 pairs. Table~\ref{tab:loc} drops pairs tied on any of the four localization scores. Dropping ties only in the two columns being compared gives 26/190 reversals for page versus box recall, 2/188 for box recall versus precision, and 1/189 for box recall versus F1 on Overall. The small F1 count alone would be hard to interpret because F1 includes recall.
+In CiteVQA, 20 models yield 190 pairs. Table~\ref{tab:loc} drops pairs tied on any of the four localization scores. Dropping ties only in the two columns being compared gives 26/190 reversals for page versus box recall, 2/188 for box recall versus precision, and 1/189 for box recall versus F1 on Overall. Panel (b) joins the same models by name across the two source tables and retains answer ties.
 
 In DAB, 19 models yield 171 pairs per subset before ties. A pair can contribute once per subset. Table~\ref{tab:reversal} drops ties on either answer or joint score. Requiring a five-point answer gap retains 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. The five-point margin tests sensitivity to the size of the reported score difference. It has no special statistical interpretation.
 

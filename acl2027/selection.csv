@@ -4,14 +4,14 @@ bai2025qwen3vl,Qwen3-VL Technical Report,Introduction,key,bai2025qwen3vl,Qwen3-V
 chen2024hiqa,HiQA: A hierarchical contextual augmentation RAG for multi-documents QA,Evidence Acquisition,key,chen2024hiqa,Hiqa: A hierarchical contextual augmentation rag for multi-documents qa
 chen2025hear,HEAR: A Holistic Extraction and Agentic Reasoning Framework for Document Understanding,Evidence Acquisition,key,chen2025hear,HEAR: A Holistic Extraction and Agentic Reasoning Framework for Document Understanding
 chen2026routedraglearningroutecontrol,RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG,Evidence Acquisition,key,chen2026routedraglearningroutecontrol,RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG
-citevqa,CiteVQA: Benchmarking Evidence Attribution for Trustworthy Document Intelligence,Introduction,normalized title,ma2026citevqabenchmarkingevidenceattribution,CiteVQA: Benchmarking Evidence Attribution for Trustworthy Document Intelligence
+citevqa,CiteVQA: Benchmarking Evidence Attribution for Trustworthy Document Intelligence,Comparison and Contributions,normalized title,ma2026citevqabenchmarkingevidenceattribution,CiteVQA: Benchmarking Evidence Attribution for Trustworthy Document Intelligence
 constable2026pulsarpooledunifiedlateinteraction,PULSAR: Pooled Unified Late-interaction Search And Retrieval for Enterprise Visual Document RAG,Evidence Acquisition,key,constable2026pulsarpooledunifiedlateinteraction,PULSAR: Pooled Unified Late-Interaction Search and Retrieval for Enterprise Visual Document RAG
-dab,DocAttriBench: Benchmarking answer grounding in document visual question answering,Introduction,additional,,
+dab,DocAttriBench: Benchmarking answer grounding in document visual question answering,Comparison and Contributions,additional,,
 deepseek2025ocr,DeepSeek-OCR: Contexts Optical Compression,Evidence Representation,key,deepseek2025ocr,Deepseek-ocr: Contexts optical compression
-ding,"A Survey on MLLM-based Visually Rich Document Understanding: Methods, Challenges, and Emerging Trends",Introduction,additional,,
+ding,"A Survey on MLLM-based Visually Rich Document Understanding: Methods, Challenges, and Emerging Trends",Scope and Relation to Existing Surveys,additional,,
 docbench2024,DocBench: A Benchmark for Evaluating LLM-based Document Reading Systems,Multi-Page and Multi-Document QA,key,docbench2024,Docbench: A benchmark for evaluating llm-based document reading systems
 dochopqa2025,DocHop-QA: Towards Multi-Hop Reasoning over Multimodal Document Collections,Multi-Page and Multi-Document QA,key,dochopqa2025,DocHop-QA: Towards Multi-Hop Reasoning over Multimodal Document Collections
-docvqa2020,DocVQA: A dataset for VQA on document images,Introduction,key,docvqa2020,Docvqa: A dataset for vqa on document images
+docvqa2020,DocVQA: A dataset for VQA on document images,Scope and Relation to Existing Surveys,key,docvqa2020,Docvqa: A dataset for vqa on document images
 dong2025doc,Doc-Researcher: A unified system for multimodal document parsing and deep research,Evidence Acquisition,key,dong2025doc,Doc-researcher: A unified system for multimodal document parsing and deep research
 dong2026qianfanocrunifiedendtoendmodel,Qianfan-OCR: A Unified End-to-End Model for Document Intelligence,Evidence Representation,key,dong2026qianfanocrunifiedendtoendmodel,Qianfan-OCR: A Unified End-to-End Model for Document Intelligence
 du2025paddleocrvl,PaddleOCR-VL: Boosting multilingual document parsing via a 0.9B ultra-compact vision-language model,Evidence Representation,key,du2025paddleocrvl,Paddleocr-vl: Boosting multilingual document parsing via a 0.9 b ultra-compact vision-language model
@@ -19,9 +19,8 @@ dude2023,Document understanding dataset and evaluation (DUDE),Controls and repor
 faysse2024colpali,ColPali: Efficient document retrieval with vision language models,Introduction,key,faysse2024colpali,Colpali: Efficient document retrieval with vision language models
 fever,FEVER: A large-scale dataset for fact extraction and verification,Challenges and Future Directions,additional,,
 finqa,FinQA: A Dataset of Numerical Reasoning over Financial Data,Evidence Verification,additional,,
-gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding,Introduction,key,gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding
+gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding,Scope and Relation to Existing Surveys,key,gao2025scalingbeyondcontext,Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding
 got_ocr_2024,General OCR Theory: Towards OCR-2.0 via a unified end-to-end model,Evidence Representation,key,got_ocr_2024,General ocr theory: Towards ocr-2.0 via a unified end-to-end model
-hotpot,"HotpotQA: A dataset for diverse, explainable multi-hop question answering",Evidence Verification,additional,,
 hu2024mplugdocowl15,mPLUG-DocOwl 1.5: Unified Structure Learning for OCR-free Document Understanding,Evidence Representation,key,hu2024mplugdocowl15,mplug-docowl 1.5: Unified structure learning for ocr-free document understanding
 huang2026docskillskillintegratedagenticreasoning,DocSkill: Skill-Integrated Agentic Reasoning for Multilingual Multi-Hop Document Question Answering,Evidence Acquisition,key,huang2026docskillskillintegratedagenticreasoning,DocSkill: Skill-Integrated Agentic Reasoning for Multilingual Multi-Hop Document Question Answering
 kong2024opentab,OpenTab: Advancing large language models as open-domain table reasoners,Evidence Reasoning,key,kong2024opentab,Opentab: Advancing large language models as open-domain table reasoners
@@ -59,12 +58,12 @@ realmmrag2025,REAL-MM-RAG: A Real-World Multi-Modal Retrieval Benchmark,Multi-Pa
 saad2024pdftriage,"PDFTriage: Question Answering over Long, Structured Documents",Evidence Acquisition,key,saad2024pdftriage,"Pdftriage: Question answering over long, structured documents"
 scope,DocScope: Benchmarking verifiable reasoning for trustworthy long-document understanding,Evidence Verification,additional,,
 slidevqa2023,SlideVQA: A dataset for document visual question answering on multiple images,Multimodal Document QA,key,slidevqa2023,Slidevqa: A dataset for document visual question answering on multiple images
-smudge,Where is this coming from? Making groundedness count in the evaluation of Document VQA models,Introduction,additional,,
+smudge,Where is this coming from? Making groundedness count in the evaluation of Document VQA models,Scope and Relation to Existing Surveys,additional,,
 su2024tablegpt2,TableGPT2: A Large Multimodal Model with Tabular Data Integration,Evidence Reasoning,key,su2024tablegpt2,Tablegpt2: A large multimodal model with tabular data integration
 suri2025visdom,VisDoM: Multi-Document QA with Visually Rich Elements Using Multimodal Retrieval-Augmented Generation,Evidence Acquisition,key,suri2025visdom,Visdom: Multi-document qa with visually rich elements using multimodal retrieval-augmented generation
 t2ragbench2025,T$^2$-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation,Numerical and Tabular QA,key,t2ragbench2025,T$^2$-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation
 tanaka2025vdocrag,VDocRAG: Retrieval-augmented generation over visually-rich documents,Evidence Acquisition,key,tanaka2025vdocrag,Vdocrag: Retrieval-augmented generation over visually-rich documents
-tong,"A task-centric survey of long-document visual question answering: Taxonomy, evolution, and future directions",Introduction,additional,,
+tong,"A task-centric survey of long-document visual question answering: Taxonomy, evolution, and future directions",Scope and Relation to Existing Surveys,additional,,
 tong2025hkrag,HKRAG: Holistic Knowledge Retrieval-Augmented Generation Over Visually-Rich Documents,Evidence Acquisition,key,tong2025hkrag,HKRAG: Holistic Knowledge Retrieval-Augmented Generation Over Visually-Rich Documents
 veld,VELD-QA: A Large-Scale Dataset for Visual Evidence Grounding and Question Answering in Long Documents,Multi-Page and Multi-Document QA,additional,,
 wallat,Correctness is not Faithfulness in Retrieval Augmented Generation Attributions,Evidence and Attribution,additional,,
@@ -76,8 +75,9 @@ wang2025bookrag,BookRAG: A Hierarchical Structure-aware Index-based Approach for
 wang2025vidorag,ViDoRAG: Visual document retrieval-augmented generation via dynamic iterative reasoning agents,Evidence Acquisition,key,wang2025vidorag,Vidorag: Visual document retrieval-augmented generation via dynamic iterative reasoning agents
 wei2026deepseekocr2visualcausal,DeepSeek-OCR 2: Visual Causal Flow,Evidence Representation,key,wei2026deepseekocr2visualcausal,DeepSeek-OCR 2: Visual Causal Flow
 wu2025molorag,MoLoRAG: Bootstrapping document understanding via multi-modal logic-aware retrieval,Evidence Acquisition,key,wu2025molorag,Molorag: Bootstrapping document understanding via multi-modal logic-aware retrieval
-xu,Managing Evidence at Document Scale: A Survey of Multi-Page Visually Rich Document Understanding,Introduction,additional,,
+xu,Managing Evidence at Document Scale: A Survey of Multi-Page Visually Rich Document Understanding,Scope and Relation to Existing Surveys,additional,,
 xu2019layoutlm,LayoutLM: Pre-training of text and layout for document image understanding,Introduction,key,xu2019layoutlm,Layoutlm: Pre-training of text and layout for document image understanding
+yang2026beyondocr,Beyond OCR: A Survey of Document Intelligence,Scope and Relation to Existing Surveys,additional,,
 ye2023docowl,mPLUG-DocOwl: Modularized multimodal large language model for document understanding,Evidence Representation,key,ye2023docowl,mplug-docowl: Modularized multimodal large language model for document understanding
 ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning,Evidence Reasoning,key,ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning
 ye2024docowl2,mPLUG-DocOwl2: High-resolution compressing for OCR-free multi-page document understanding,Introduction,key,ye2024docowl2,mplug-docowl2: High-resolution compressing for ocr-free multi-page document understanding
