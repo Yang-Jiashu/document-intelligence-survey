@@ -311,14 +311,22 @@ Compare direct reading, one retrieval pass, and iterative inspection under match
 After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was available, check for stale OCR. A program using 96 ignores the correction. Using 112 but returning two points suggests an execution error. If the answer changes correctly but the citation omits the note, the remaining error concerns attribution.
 
 \clearpage
-\begin{figure*}[p]
-\section{Document reasoning and retrieval}
+\begin{table*}[p]
+\section{Timeline sources and retrieval structures}
 \label{app:timeline}
 \centering
-\resizebox{\textwidth}{!}{\input{using}\unskip}
-\caption{The companion to Figure~\ref{fig:scroll} follows work on using documents \citep[Figure~3]{yang2026beyondocr}. For example, ColPali ranks pages, OpenTab queries tables, and CiteVQA checks attributed answers. Each name links to the paper. For highlighted entries, the year links to a model release. A dagger indicates component or adapter weights.}
-\label{fig:using}
-\end{figure*}
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{\hskip 12pt}lll@{}}
+\toprule
+\textbf{Model or system} & \textbf{Role} & \textbf{Source} & \multicolumn{1}{l}{\textbf{Model or system}} & \textbf{Role} & \textbf{Source}\\
+\midrule
+\input{using}
+\end{tabular*}
+\caption{Sources for Figure~\ref{fig:scroll}, read down each half. Role identifies the operation illustrated in the survey. DocOwl abbreviates mPLUG-DocOwl. Dates use the first arXiv submission of each source. For GPT-5.4 and Gemini 3.1 Pro Preview we date the CiteVQA evaluation. For VISA-7B and MAPPET-8B we date DocAttriBench. The first submission of each study may differ from the model release date and the formal publication date.}
+\label{tab:timeline}
+\end{table*}
 
 \begin{figure*}[p]
 \centering

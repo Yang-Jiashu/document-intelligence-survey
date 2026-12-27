@@ -29,13 +29,13 @@ A financial report lists operating margins of 12\% in 2023 and 15\% in 2024. By 
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{reading}\unskip}
-\caption{A timeline of document models and benchmarks from \citet[Figure~2]{yang2026beyondocr}. Follow the scroll right, left, then right. Names link to papers. Years below highlighted names link to model weights.}
+\caption{Thirty models and systems by evidence operation. Each date range spans the first arXiv submissions for a pair of entries. Names link to studies in Table~\ref{tab:timeline}. Scroll design adapted from \citet[Figure~2]{yang2026beyondocr}.}
 \label{fig:scroll}
 \end{figure*}
 
 How could a document question answering (QA) system justify this answer? Citing the table alone directs a reader to the wrong comparison. The note lets the reader identify the revised numerator and verify the reported change (Figure~\ref{fig:margin}).
 
-Figure~\ref{fig:scroll} traces the shift from recognizing text to reading whole pages. LayoutLM associates words with positions \citep{xu2019layoutlm}. Multimodal large language models (MLLMs) can read tables directly from images \citep{ye2024docowl2,bai2025qwen3vl}. When evidence spans documents \citep{m3docvqa2024}, a reader can retrieve pages, inspect regions, or query tables \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each operation can preserve a number while losing the link to its source.
+Figure~\ref{fig:scroll} traces how large language models handle document evidence. DocLLM associates text with locations \citep{wang2024docllm}. Multimodal large language models (MLLMs) can read tables directly from images \citep{ye2024docowl2,bai2025qwen3vl}. When evidence spans documents \citep{m3docvqa2024}, a reader can retrieve pages, inspect regions, or query tables \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each operation can preserve a number while losing the link to its source.
 
 \subsection{Scope and Relation to Existing Surveys}
 
@@ -64,7 +64,7 @@ Given a question $q$ and a set of documents $D$, a model generates an answer com
 
 A location identifies where to look. Support depends on whether the cited content justifies a claim. Either page in our example gives the 2023 revenue, but only the note supplies the corrected profit. A valid derivation establishes sufficiency. Whether the model used those sources during generation is a separate question \citep{wallat}.
 
-Appendix~\ref{app:selection} describes how we selected 90 works. Figures~\ref{fig:scroll} and~\ref{fig:using} give a broader chronology \citep{yang2026beyondocr}. They date each work by its first public version. For example, LayoutLM appeared in 2019 and was published in 2020 \citep{xu2019layoutlm}.
+Appendix~\ref{app:selection} describes how we selected 90 works. Figure~\ref{fig:scroll} highlights one role per system. For example, Qwen3-VL encodes pages and its 32B variant also appears in a verification study (Table~\ref{tab:systems}).
 
 \section{An Evidence-Centric Taxonomy}
 \label{sec:checks}
@@ -112,7 +112,7 @@ ColPali \citep{faysse2024colpali} ranks page images by matching query tokens to 
 
 \subsubsection{Adaptive Inspection}
 
-When one source points to another, retrieval can depend on intermediate findings. MoLoRAG models logical relations among sources \citep{wu2025molorag}. ViDoRAG and DocLens alternate inspection with reasoning \citep{wang2025vidorag,zhu2025doclens}. Recent agents coordinate parsing and search \citep{chen2025hear,dong2025doc}, learn to invoke tools or reuse skills \citep{liang2026docpilotinteractiveagentorchestration,huang2026docskillskillintegratedagenticreasoning}, and decide when to stop \citep{chen2026routedraglearningroutecontrol}. In Figure~\ref{fig:margin}, stopping after the first table would leave the subsequent correction unread.
+When one source points to another, retrieval can depend on intermediate findings. MoLoRAG models logical relations among sources \citep{wu2025molorag}. ViDoRAG and DocLens alternate inspection with reasoning \citep{wang2025vidorag,zhu2025doclens}. Agents coordinate parsing and search \citep{chen2025hear,dong2025doc}. DocPilot and DocSkill learn to use tools or reuse skills \citep{liang2026docpilotinteractiveagentorchestration,huang2026docskillskillintegratedagenticreasoning}. RouteDRAG decides when to stop \citep{chen2026routedraglearningroutecontrol}. In Figure~\ref{fig:margin}, stopping at the first table would miss the correction.
 
 \subsection{Evidence Reasoning}
 \label{sec:reasoning}
@@ -121,7 +121,7 @@ In Figure~\ref{fig:margin}, the note changes an operand from 96 to 104. It leave
 
 \subsubsection{Table Content Selection}
 
-Visual table models expose rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Readers can decompose the table \citep{ye2023large}, sample rows with TAP4LLM, rank content with CABINET, or simplify it with SQL in TabSQLify \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. Each selection must preserve the row and column headers that identify the chosen values.
+TabPedia and TableGPT2 model rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Readers can decompose the table \citep{ye2023large}, sample rows with TAP4LLM, rank content with CABINET, or simplify it with SQL in TabSQLify \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. Each selection must preserve the row and column headers that identify the chosen values.
 
 \subsubsection{Combining Tables and Prose}
 
@@ -129,7 +129,7 @@ OpenTab \citep{kong2024opentab} executes queries over retrieved tables. Multi-ta
 
 \subsubsection{Program Execution}
 
-DePlot translates plots into tables \citep{liu2023deplot}, enabling language models to reason over extracted values. TinyChart \citep{zhang2024tinychart} generates Python programs directly from charts. Chain-of-Table and PoTable expose intermediate table states \citep{zhang2023chainoftable,potable2024}, while TaPERA generates programs for individual subquestions \citep{zhao2024tapera}. Executing these programs makes the arithmetic reproducible. Establishing where each operand originated additionally requires a mapping to the source document.
+DePlot translates plots into tables \citep{liu2023deplot}, enabling language models to reason over extracted values. TinyChart \citep{zhang2024tinychart} generates Python programs directly from charts. Chain-of-Table and PoTable expose intermediate table states \citep{zhang2023chainoftable,potable2024}, while TaPERA generates programs for individual subquestions \citep{zhao2024tapera}. Replaying a program checks its arithmetic. We can verify the inputs by tracing each operand to its source cell or passage.
 
 \subsection{Evidence Verification}
 \label{sec:rules}
@@ -174,7 +174,7 @@ Location can be evaluated at the level of pages, regions, or individual tokens. 
 
 \subsubsection{Claim Support}
 
-Recent work integrates attribution into reasoning \citep{liu2025look} or extracts alignments from attention heads \citep{multattr}. MiRAGE \citep{mirage} evaluates individual subclaims against their citations. Swapping $E_1$ and $E_2$ preserves the union $E$ even when the exchange invalidates both of the original claim-to-source links.
+Look As You Think (LAT) integrates attribution into reasoning \citep{liu2025look}. MultAttnAttrib extracts alignments from attention heads \citep{multattr}. MiRAGE \citep{mirage} evaluates individual subclaims against their citations. Swapping $E_1$ and $E_2$ preserves their union $E$ but can invalidate both links to the source.
 
 \subsubsection{Computation}
 
@@ -199,7 +199,7 @@ The effect of combining modalities also varies across corpora. Adding text to im
 
 Long-document benchmarks test readers across layouts and document lengths \citep{docbench2024,mlongdoc2024,longdocurl2024}. Paraphrased queries stress retrieval \citep{realmmrag2025}, whereas multi-hop questions require combining sources \citep{dochopqa2025}. Filtering risks losing evidence when every available document contributes to the final answer \citep{leavenodocumentbehind2024}.
 
-VELD-QA and DocScope distinguish localization from subsequent interpretation \citep{veld,scope}. This distinction helps explain why retrieval improvements need not translate into comparable QA gains. On MMLongBench-Doc, DocLens with a Gemini-2.5-Pro navigator achieves 97.3\% page recall and 67.6\% answer accuracy. Supplying the gold pages raises answer accuracy to 69.1\% \citep[Table~3]{zhu2025doclens}.
+VELD-QA and DocScope distinguish localization from subsequent interpretation \citep{veld,scope}. On MMLongBench-Doc, DocLens with a Gemini-2.5-Pro navigator achieves 97.3\% page recall and 67.6\% answer accuracy. Supplying the gold pages raises answer accuracy to 69.1\% \citep[Table~3]{zhu2025doclens}.
 
 \subsection{Numerical and Tabular QA}
 

@@ -1,0 +1,31 @@
+name,operation,focus,bibkey,arxiv,submitted
+DocOwl,1,Modular page reader,ye2023docowl,2307.02499,2023-07-04
+DocLLM,1,Spatial attention,wang2024docllm,2401.00908,2023-12-31
+TAT-LLM,3,Financial arithmetic,zhu2024tat,2401.13223,2024-01-24
+OpenTab,3,SQL over tables,kong2024opentab,2402.14361,2024-02-22
+TextMonkey,1,Shifted windows,li2024textmonkey,2403.04473,2024-03-07
+DocOwl 1.5,1,Structure learning,hu2024mplugdocowl15,2403.12895,2024-03-19
+LayoutLLM,1,Layout instructions,luo2024layoutllm,2404.05225,2024-04-08
+TinyChart,3,Charts to Python,zhang2024tinychart,2404.16635,2024-04-25
+ColPali,2,Page retrieval,faysse2024colpali,2407.01449,2024-06-27
+DocOwl2,1,Page compression,ye2024docowl2,2409.03420,2024-09-05
+Qwen2-VL,1,Dynamic resolution,wang2024qwen2vl,2409.12191,2024-09-18
+VisRAG,2,Image retrieval,yu2024visrag,2410.10594,2024-10-14
+TableGPT2,3,Tabular reasoning,su2024tablegpt2,2411.02059,2024-11-04
+PoTable,3,Staged execution,potable2024,2412.04272,2024-12-05
+ViDoRAG,2,Iterative search,wang2025vidorag,2502.18017,2025-02-25
+TableRAG,3,SQL and prose,yu2025tablerag,2506.10380,2025-06-12
+MinerU2.5,1,Two-stage parsing,liu2025mineru25,2509.22186,2025-09-26
+DeepSeek-OCR,1,Optical compression,deepseek2025ocr,2510.18234,2025-10-21
+RegionRAG,2,Region selection,li2025regionrag,2510.27261,2025-10-31
+DocLens,2,Page navigation,zhu2025doclens,2511.11552,2025-11-14
+LAT,4,Step attribution,liu2025look,2511.12003,2025-11-15
+Qwen3-VL,1,Long visual context,bai2025qwen3vl,2511.21631,2025-11-26
+GPT-5.4,4,CiteVQA boxes,citevqa,2605.12882,2026-05-13
+Gemini 3.1 Pro,4,CiteVQA boxes,citevqa,2605.12882,2026-05-13
+PULSAR,2,Page reranking,constable2026pulsarpooledunifiedlateinteraction,2608.28572,2026-08-28
+VISA-7B,4,DAB grounding,dab,2609.20574,2026-09-17
+MAPPET-8B,4,DAB grounding,dab,2609.20574,2026-09-17
+DocPilot,2,Tool orchestration,liang2026docpilotinteractiveagentorchestration,2610.21327,2026-10-15
+RouteDRAG,2,Search control,chen2026routedraglearningroutecontrol,2610.36444,2026-10-27
+DocSkill,2,Skill reuse,huang2026docskillskillintegratedagenticreasoning,2610.36759,2026-10-27

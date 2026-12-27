@@ -67,7 +67,7 @@ tong,"A task-centric survey of long-document visual question answering: Taxonomy
 tong2025hkrag,HKRAG: Holistic Knowledge Retrieval-Augmented Generation Over Visually-Rich Documents,Evidence Acquisition,key,tong2025hkrag,HKRAG: Holistic Knowledge Retrieval-Augmented Generation Over Visually-Rich Documents
 veld,VELD-QA: A Large-Scale Dataset for Visual Evidence Grounding and Question Answering in Long Documents,Multi-Page and Multi-Document QA,additional,,
 wallat,Correctness is not Faithfulness in Retrieval Augmented Generation Attributions,Evidence and Attribution,additional,,
-wang2024docllm,DocLLM: A layout-aware generative language model for multimodal document understanding,Evidence Representation,key,wang2024docllm,Docllm: A layout-aware generative language model for multimodal document understanding
+wang2024docllm,DocLLM: A layout-aware generative language model for multimodal document understanding,Introduction,key,wang2024docllm,Docllm: A layout-aware generative language model for multimodal document understanding
 wang2024doctabqa,DocTabQA: Answering questions from long documents using tables,Numerical and Tabular QA,key,wang2024doctabqa,Doctabqa: Answering questions from long documents using tables
 wang2024garlic,PECAN: LLM-Guided Dynamic Progress Control with Attention-Guided Hierarchical Weighted Graph for Long-Document QA,Evidence Acquisition,key,wang2024garlic,Garlic: Llm-guided dynamic progress control with hierarchical weighted graph for long document qa
 wang2024qwen2vl,Qwen2-VL: Enhancing vision-language model's perception of the world at any resolution,Evidence Representation,key,wang2024qwen2vl,Qwen2-vl: Enhancing vision-language model's perception of the world at any resolution
@@ -76,7 +76,7 @@ wang2025vidorag,ViDoRAG: Visual document retrieval-augmented generation via dyna
 wei2026deepseekocr2visualcausal,DeepSeek-OCR 2: Visual Causal Flow,Evidence Representation,key,wei2026deepseekocr2visualcausal,DeepSeek-OCR 2: Visual Causal Flow
 wu2025molorag,MoLoRAG: Bootstrapping document understanding via multi-modal logic-aware retrieval,Evidence Acquisition,key,wu2025molorag,Molorag: Bootstrapping document understanding via multi-modal logic-aware retrieval
 xu,Managing Evidence at Document Scale: A Survey of Multi-Page Visually Rich Document Understanding,Scope and Relation to Existing Surveys,additional,,
-xu2019layoutlm,LayoutLM: Pre-training of text and layout for document image understanding,Introduction,key,xu2019layoutlm,Layoutlm: Pre-training of text and layout for document image understanding
+xu2019layoutlm,LayoutLM: Pre-training of text and layout for document image understanding,Evidence Representation,key,xu2019layoutlm,Layoutlm: Pre-training of text and layout for document image understanding
 yang2026beyondocr,Beyond OCR: A Survey of Document Intelligence,Introduction,additional,,
 ye2023docowl,mPLUG-DocOwl: Modularized multimodal large language model for document understanding,Evidence Representation,key,ye2023docowl,mplug-docowl: Modularized multimodal large language model for document understanding
 ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning,Evidence Reasoning,key,ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning

@@ -3,13 +3,13 @@
 
 [Review PDF](main.pdf) · [Taxonomy](figure.pdf) · [Capability matrix and sources](capabilities.csv) · [Protocol sources](protocols.csv) · [Reference mapping](selection.csv)
 
-The main text, conclusion and limitations occupy eight pages. References start on page 9. Appendix A compares related work and explains selection and coding. Appendix B reports quantitative sensitivity checks. Appendix C derives the coverage rules and proposes tests of reliance on evidence. Appendix D places reasoning and retrieval in historical context.
+The main text, conclusion and limitations occupy eight pages. References start on page 9. Appendix A compares related work and explains selection and coding. Appendix B reports quantitative sensitivity checks. Appendix C derives the coverage rules and proposes tests of reliance on evidence. Appendix D links the timeline entries to their sources and illustrates three retrieval structures.
 
 ## Reading the survey
 
-Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 reproduces the 54-work [page reading timeline](reading.pdf). Figure 5 in Appendix D on page 19 is the companion [document reasoning and retrieval timeline](using.pdf). Both are the original vector graphics from pages 3 and 4 of [Beyond OCR](../docs/paper.pdf) (Git blob `0659f10f3c3ec08247393a7519df49b0cc434637`) with fonts embedded. The historical selections and first public paper dates in the timelines belong to that report. They are separate from this survey's bibliography of 90 works.
+Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 places 30 [models and systems](reading.pdf) along the scroll from [Beyond OCR](../docs/paper.pdf), Figure 2. Read the rows right, left and right, taking the upper entry in each pair first. The timeline reuses the decorative ribbon. New icons and colors identify the operation illustrated by each example across Sections 3.1–3.4. A single role highlights the example's use in the survey. A model can perform several operations.
 
-In both the paper and the standalone timelines, clicking a name opens its source paper. Clicking the year under a highlighted name opens the weight release. The first timeline has 54 paper and 26 release links. The second has 54 paper and 16 release links. The two sets of links are restored on inclusion by `reading.tex` and `using.tex`, since pdfLaTeX normally drops link annotations on imported pages.
+Click a name to open the corresponding paper. [Timeline data](timeline.csv) gives the dates, roles, arXiv identifiers and bibliography keys. Table 13 in Appendix D maps the 30 entries to 28 of the 90 cited studies. Dates refer to the first arXiv submission of the cited study. GPT-5.4 and Gemini 3.1 Pro Preview use the date of CiteVQA. VISA-7B and MAPPET-8B use the date of DocAttriBench. These dates can differ from model release dates.
 
 Figure 3 on page 4 reuses the [original financial example](../doc/figs/fig13.pdf) with embedded fonts in [fig13.pdf](fig13.pdf). The table on page 12 and Note 7 on page 13 of the constructed report supply the inputs. The calculation on the right is the reference solution. Appendix C specifies which parts a model would see in the proposed tests.
 
@@ -22,7 +22,7 @@ Section 2 introduces source locations, claim support and answer-level annotation
 | 3.3 | Evidence reasoning | Does the calculation use the revised value? |
 | 3.4 | Evidence verification | What can an evaluator check from the submitted records? |
 
-Figure 6 in Appendix D illustrates the three retrieval structures in Section 3.2. The [vector artwork](retrieval.pdf) reproduces Figure 11 of [Beyond OCR, page 25](https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf?v=20261121-affiliations#page=25) from [fig06.pdf](../doc/figs/fig06.pdf) with embedded fonts. Figure 16 of that report informed the layout of Table 3, which reports the CiteVQA reanalysis.
+Figure 5 in Appendix D illustrates the three retrieval structures in Section 3.2. The [vector artwork](retrieval.pdf) reproduces Figure 11 of [Beyond OCR, page 25](https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf?v=20261121-affiliations#page=25) from [fig06.pdf](../doc/figs/fig06.pdf) with embedded fonts. Figure 16 of that report informed the layout of Table 3, which reports the CiteVQA reanalysis.
 
 Section 3.5 compares the records exposed by different methods in Table 1. Section 4 discusses applications and benchmarks, including a controlled comparison of two scoring rules. Section 5 analyzes model selection on CiteVQA and DocAttriBench. Section 6 discusses open research problems. Appendix B includes the bounds on joint pass rates and Appendix C defines the sufficient-evidence criterion.
 
@@ -36,6 +36,8 @@ latexmk -pdf -halt-on-error figure.tex
 python3 check_examples.py
 python3 compare_rankings.py
 ```
+
+To edit the timeline, update `timeline.csv` and run `python3 build_timeline.py` before compiling the manuscript. This optional step needs PyMuPDF, ReportLab, Ghostscript and the original `../docs/paper.pdf` (Git blob `0659f10f3c3ec08247393a7519df49b0cc434637`). To supply a different path to that PDF, pass it as the first argument. The script generates the vector artwork in `reading.pdf`, the links for pdfLaTeX in `reading.tex` and the rows of Table 13 in `using.tex`.
 
 On Overleaf use pdfLaTeX and BibTeX with `main.tex` as the root. The financial illustration is included through `overview.tex`. The paper and standalone taxonomy share `taxonomy.tex` and `refs.bib`. Both builds use BibTeX for author and year labels. The full-width capability matrix is in `methods.tex`. The additional tables and decision diagram are in `appendix.tex`. The ACL style and bibliography style come from the repository templates.
 
