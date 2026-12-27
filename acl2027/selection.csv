@@ -77,7 +77,7 @@ wei2026deepseekocr2visualcausal,DeepSeek-OCR 2: Visual Causal Flow,Evidence Repr
 wu2025molorag,MoLoRAG: Bootstrapping document understanding via multi-modal logic-aware retrieval,Evidence Acquisition,key,wu2025molorag,Molorag: Bootstrapping document understanding via multi-modal logic-aware retrieval
 xu,Managing Evidence at Document Scale: A Survey of Multi-Page Visually Rich Document Understanding,Scope and Relation to Existing Surveys,additional,,
 xu2019layoutlm,LayoutLM: Pre-training of text and layout for document image understanding,Introduction,key,xu2019layoutlm,Layoutlm: Pre-training of text and layout for document image understanding
-yang2026beyondocr,Beyond OCR: A Survey of Document Intelligence,Scope and Relation to Existing Surveys,additional,,
+yang2026beyondocr,Beyond OCR: A Survey of Document Intelligence,Introduction,additional,,
 ye2023docowl,mPLUG-DocOwl: Modularized multimodal large language model for document understanding,Evidence Representation,key,ye2023docowl,mplug-docowl: Modularized multimodal large language model for document understanding
 ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning,Evidence Reasoning,key,ye2023large,Large language models are versatile decomposers: Decomposing evidence and questions for table-based reasoning
 ye2024docowl2,mPLUG-DocOwl2: High-resolution compressing for OCR-free multi-page document understanding,Introduction,key,ye2024docowl2,mplug-docowl2: High-resolution compressing for ocr-free multi-page document understanding

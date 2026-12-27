@@ -7,9 +7,9 @@ The main text, conclusion and limitations occupy eight pages. References start o
 
 ## Reading the survey
 
-Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 uses a constructed two-page financial report. The same correct answer comes with a page citation, three highlighted inputs or a calculation linked to its sources. The example recurs throughout the four branches of the taxonomy.
+Section 1 relates multimodal document QA to earlier surveys of document encoding, retrieval and evidence management. Figure 1 on page 2 reuses the [original financial example](../doc/figs/fig13.pdf) with embedded fonts in [fig13.pdf](fig13.pdf). The table on page 12 and Note 7 on page 13 of the constructed report supply the inputs. The calculation on the right is the reference solution. Appendix C specifies which parts a model would see in the proposed tests.
 
-Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. Figure 2 on page 3 gives 26 examples across 13 subcategories, citing 24 works. For evidence location the citations refer to evaluations of the named models.
+Section 2 introduces source locations, claim support and answer-level annotations. Section 3 presents a taxonomy of operations. A system may perform more than one operation, or revisit the same operation. Figure 2 on page 3 adapts the horizontal layout, branch colors, braces and bulleted groups of the [earlier whiteboard taxonomy](../figs_by_qixingyu/fig11.pdf). The new tree uses the four operations below and gives 26 examples across 13 subcategories, citing 24 works. For evidence location the citations refer to evaluations of the named models.
 
 | Section | Operation | Question |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Section 2 introduces source locations, claim support and answer-level annotation
 | 3.3 | Evidence reasoning | Does the calculation use the revised value? |
 | 3.4 | Evidence verification | What can an evaluator check from the submitted records? |
 
-Figure 3 on page 4 illustrates the three retrieval structures in Section 3.2. The [vector artwork](retrieval.pdf) reproduces Figure 11 of [Beyond OCR, page 25](https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf?v=20261121-affiliations#page=25) from `doc/figs/fig06.pdf` with fonts embedded for the review PDF. Figures 11 and 16 of that report informed the layouts of the new opening example and Table 3. The values in those two illustrations come from the constructed example and the CiteVQA reanalysis, respectively.
+Figure 3 on page 4 illustrates the three retrieval structures in Section 3.2. The [vector artwork](retrieval.pdf) reproduces Figure 11 of [Beyond OCR, page 25](https://yang-jiashu.github.io/document-intelligence-survey/paper.pdf?v=20261121-affiliations#page=25) from [fig06.pdf](../doc/figs/fig06.pdf) with embedded fonts. Figure 16 of that report informed the layout of Table 3, which reports the CiteVQA reanalysis.
 
 Section 3.5 compares the records exposed by different methods in Table 1. Section 4 discusses applications and benchmarks, including a controlled comparison of two scoring rules. Section 5 analyzes model selection on CiteVQA and DocAttriBench. Section 6 discusses open research problems. Appendix B includes the bounds on joint pass rates and Appendix C defines the sufficient-evidence criterion.
 

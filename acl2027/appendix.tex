@@ -279,7 +279,7 @@ Let $\mathcal{S}$ contain the alternative minimal sets of facts that justify the
 \[
  C(E)=\mathbf{1}\{\exists S\in\mathcal{S}: S\subseteq F(E)\}.
 \]
-For Figure~\ref{fig:margin}, one sufficient set contains the current margin, revised prior profit, and prior revenue. A citation covering only page A omits the correction.
+For Figure~\ref{fig:margin}, one sufficient set contains the current margin, revised prior profit, and prior revenue. A citation to the table on page 12 omits the correction.
 
 \paragraph{From coverage to reliance.}
 DAB validates annotations with evidence-only and masking tests \citep[Table~4]{dab}. CiteVQA masks regions to identify crucial evidence \citep{citevqa}. We propose to track how answers and citations respond to edits. We leave this test to future work.
@@ -287,13 +287,13 @@ DAB validates annotations with evidence-only and masking tests \citep[Table~4]{d
 
 \subsection{Paired edits for document QA}
 
-We propose three controlled edits to Figure~\ref{fig:margin}.
+We propose three edits to the source pages A and B in Figure~\ref{fig:margin}. The calculation on the right is the reference solution and is withheld from the model.
 
 \paragraph{Change the decisive value.}
 Replace the restated profit of 104 with 112. Keep revenue at 800, the current margin at 15\%, and the note in place. The restated margin rises to 14\%, so the increase falls to one point. The citation should stay on the same note. A correct location can conceal a stale answer.
 
 \paragraph{Move the note.}
-Move the correction to a different page and update its cross-reference. Leave no copy on the original page. The answer should stay at two points and the citation should move. Check that retrieval found the new page before attributing a stale reference to the final answer generator.
+Move Note~7 to another page and retain its text and heading. Leave no copy on the original page. The answer should stay at two points and the citation should move. Check that retrieval found the new page before attributing a stale reference to the final answer generator.
 
 \paragraph{Edit a distractor.}
 Add another division with the same prior profit of 104. Change only that division's value to 120. Neither the answer nor the cited source for the target division should change. If the response tracks the distractor, check which division the reader associated with the profit.
@@ -308,5 +308,5 @@ Report performance on both members and the fraction of pairs satisfying both exp
 Compare direct reading, one retrieval pass, and iterative inspection under matched page, pixel, token, and tool budgets. Separate indexing cost from query latency.
 
 \paragraph{Diagnosing a failed update.}
-After changing 104 to 112, supply page B if retrieval missed it. If B was available, check for stale OCR. A program using 96 ignores the correction. Using 112 but returning two points suggests an execution error. If the answer changes correctly but the citation omits page B, the remaining error concerns attribution.
+After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was available, check for stale OCR. A program using 96 ignores the correction. Using 112 but returning two points suggests an execution error. If the answer changes correctly but the citation omits the note, the remaining error concerns attribution.
 

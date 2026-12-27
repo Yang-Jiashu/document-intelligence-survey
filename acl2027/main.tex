@@ -24,16 +24,16 @@ A document reader can cite the right table and still leave a numerical answer di
 
 \section{Introduction}
 
-A financial report lists last year's operating profit as 96 on revenue of 800. A note revises the profit to 104. With this year's margin at 15\%, how much did the margin increase? The table implies three points. The correction raises the prior margin to 13\%, so the increase is two percentage points.
+A financial report lists operating margins of 12\% in 2023 and 15\% in 2024. By how much did the margin increase? The table suggests three percentage points. A note on the next page revises the 2023 profit from 96 to 104, leaving revenue at 800. The revised margin is 13\%. The increase is two points.
 
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{\input{overview}\unskip}
-\caption{Three responses to a constructed question. The citation in (a) omits the correction. The regions in (b) supply the three inputs. The calculation in (c) links each input to a source and shows how to verify the result.}
+\input{overview}
+\caption{A constructed example from the materials of \citet{yang2026beyondocr}. The table (A) alone implies an increase of three percentage points. Using the revised profit in Note~7 (B) gives an increase of two percentage points.}
 \label{fig:margin}
 \end{figure*}
 
-Figure~\ref{fig:margin} shows how a document question answering (QA) system might justify this answer. The table alone contradicts it. Adding the note lets a reader reconstruct the result. The calculation also shows which year's revenue the model used.
+How could a document question answering (QA) system justify this answer? In Figure~\ref{fig:margin}, citing the table alone directs a reader to the wrong comparison. Adding the note lets the reader check which year's profit changed and repeat the calculation.
 
 These distinctions arise at several points in a multimodal system. An encoder can preserve the position of a value relative to its heading \citep{xu2019layoutlm}. A multimodal large language model (MLLM) can read the entire table from an image \citep{ye2024docowl2,bai2025qwen3vl}. When the evidence spans documents \citep{m3docvqa2024}, a retriever may select pages for a reader that inspects regions or runs a query \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each step can retain the number and lose the link to its source.
 
@@ -62,7 +62,7 @@ Given a question $q$ and a set of documents $D$, a model generates an answer com
 
 \subsection{Evidence and Attribution}
 
-We distinguish a source's \emph{location} from its \emph{support} for a claim. A location identifies where to look. Support depends on whether the content at that location justifies the claim, possibly in combination with other sources. For derived answers, the computation connecting the sources to the claim may itself require verification. A valid derivation establishes sufficiency. Whether the model actually relied on the cited sources during generation is a separate empirical question \citep{wallat}.
+We distinguish a source's \emph{location} from its \emph{support} for a claim. A location identifies where to look. Support depends on whether the content at that location justifies the claim, possibly in combination with other sources. For derived answers, the computation connecting the sources to the claim may itself require verification. A valid derivation establishes sufficiency. In Figure~\ref{fig:margin}, either page supplies the 2023 revenue, but only Note~7 supplies the corrected profit. Whether the model actually relied on the cited sources during generation is a separate empirical question \citep{wallat}.
 
 Our survey covers methods that preserve, select, combine, or evaluate document evidence. We include work on individual components, such as table reasoning, when it clarifies an operation shared by multimodal systems. Appendix~\ref{app:selection} compares the scope of this review with earlier surveys.
 
@@ -74,7 +74,7 @@ Figure~\ref{fig:taxonomy} groups methods by the operation they perform. Represen
 \subsection{Evidence Representation}
 \label{sec:representation}
 
-The value 96 in Figure~\ref{fig:margin} belongs to the prior year. Its superscript refers to a correction. The year follows from the column position, while the link to the note depends on a single character. Encoders differ in how they preserve these two relations.
+In Figure~\ref{fig:margin}, the row label identifies 96 as operating profit and the column heading assigns it to 2023. Note~7 repeats both labels in a single line of text. The year and the measure together identify the cell that the note corrects. A reader can transcribe every digit correctly yet assign the correction to 2024 if it loses the alignment between cells and headers.
 
 \subsubsection{Text and Layout}
 
@@ -82,7 +82,7 @@ LayoutLM \citep{xu2019layoutlm} incorporates two-dimensional coordinates into th
 
 \subsubsection{Page Images}
 
-Visual encoders can learn to read directly from images \citep{lee2023pix2struct}. The mPLUG-DocOwl series develops this approach through structural learning and compression for multi-page inputs \citep{ye2023docowl,hu2024mplugdocowl15,ye2024docowl2}. General-purpose MLLMs such as Qwen2-VL and Qwen3-VL accommodate variable image resolutions \citep{wang2024qwen2vl,bai2025qwen3vl}. TextMonkey and DocKylin reduce visual redundancy \citep{li2024textmonkey,liu2024dockylin}. Compression accommodates more pages within a fixed context window, but even a small superscript may be essential for connecting a value to a qualifying footnote.
+Visual encoders can learn to read directly from images \citep{lee2023pix2struct}. The mPLUG-DocOwl series develops this approach through structural learning and compression for multi-page inputs \citep{ye2023docowl,hu2024mplugdocowl15,ye2024docowl2}. General-purpose MLLMs such as Qwen2-VL and Qwen3-VL accommodate variable image resolutions \citep{wang2024qwen2vl,bai2025qwen3vl}. TextMonkey and DocKylin reduce visual redundancy \citep{li2024textmonkey,liu2024dockylin}. Compression accommodates more pages within a fixed context window, but a single digit in a column heading can determine which year a correction applies to.
 
 \subsubsection{Structured Parsing}
 
@@ -184,7 +184,7 @@ FinQA evaluates both execution results and symbolic program equivalence \citep{f
 
 Table~\ref{tab:systems} records what passes from one operation to the next. ColPali matches individual patches to query tokens but returns a page ranking. RegionRAG selects a crop for the reader. A tight crop can preserve fine print while excluding the column heading that identifies the reporting year.
 
-All six question answering systems in the acquisition group retain locations internally. Only DocLens documents a link from a candidate claim to its source in the rationale. All five reasoning settings expose code, while the five grounded QA settings return boxes without an executable trace. To reproduce the corrected margin, a reviewer needs a link between the two records. The program must identify the note on page B as the source of 104.
+All six question answering systems in the acquisition group retain locations internally. Only DocLens documents a link from a candidate claim to its source in the rationale. All five reasoning settings expose code, while the five grounded QA settings return boxes without an executable trace. To reproduce the corrected margin, a reviewer needs a link between the two records. The program must identify Note~7 on page 13 as the source of 104.
 
 \section{Applications and Benchmarks}
 \label{sec:applications}
@@ -363,7 +363,7 @@ Choosing one model across all seven subsets increases the gap to 11.09 joint poi
 \label{sec:tests}
 
 \paragraph{Connecting evidence across operations.}
-Linking operands to their original cells, headers, and qualifications would let a reviewer trace a numerical answer through retrieval and execution. In Figure~\ref{fig:margin}, the numerator of the prior margin must point to the revised profit of 104 on page B.
+Linking operands to their original cells, headers, and qualifications would let a reviewer trace a numerical answer through retrieval and execution. In Figure~\ref{fig:margin}, the numerator for 2023 must point to the revised profit of 104 in Note~7 on page 13.
 
 \paragraph{Evaluating evidence sufficiency.}
 A fixed recall threshold treats all omissions alike. Following FEVER \citep{fever}, an alternative is to annotate minimal sets of facts, each sufficient to derive the answer. A citation set would receive credit for covering any complete derivation, with unrelated citations penalized separately. Valid routes include the table with its correction or a statement giving both revised margins (Appendix~\ref{app:edits}).
