@@ -28,14 +28,14 @@ A financial report lists operating margins of 12\% in 2023 and 15\% in 2024. By 
 
 \begin{figure*}[t]
 \centering
-\input{overview}
-\caption{A constructed example from the materials of \citet{yang2026beyondocr}. The table (A) alone implies an increase of three percentage points. Using the revised profit in Note~7 (B) gives an increase of two percentage points.}
-\label{fig:margin}
+\resizebox{\textwidth}{!}{\input{reading}\unskip}
+\caption{A timeline of document models and benchmarks from \citet[Figure~2]{yang2026beyondocr}. Follow the scroll right, left, then right. Names link to papers. Years below highlighted names link to model weights.}
+\label{fig:scroll}
 \end{figure*}
 
-How could a document question answering (QA) system justify this answer? In Figure~\ref{fig:margin}, citing the table alone directs a reader to the wrong comparison. Adding the note lets the reader check which year's profit changed and repeat the calculation.
+How could a document question answering (QA) system justify this answer? Citing the table alone directs a reader to the wrong comparison. The note lets the reader identify the revised numerator and verify the reported change (Figure~\ref{fig:margin}).
 
-These distinctions arise at several points in a multimodal system. An encoder can preserve the position of a value relative to its heading \citep{xu2019layoutlm}. A multimodal large language model (MLLM) can read the entire table from an image \citep{ye2024docowl2,bai2025qwen3vl}. When the evidence spans documents \citep{m3docvqa2024}, a retriever may select pages for a reader that inspects regions or runs a query \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each step can retain the number and lose the link to its source.
+Figure~\ref{fig:scroll} traces the shift from recognizing text to reading whole pages. LayoutLM associates words with positions \citep{xu2019layoutlm}. Multimodal large language models (MLLMs) can read tables directly from images \citep{ye2024docowl2,bai2025qwen3vl}. When evidence spans documents \citep{m3docvqa2024}, a reader can retrieve pages, inspect regions, or query tables \citep{faysse2024colpali,zhu2025doclens,yu2025tablerag}. Each operation can preserve a number while losing the link to its source.
 
 \subsection{Scope and Relation to Existing Surveys}
 
@@ -62,19 +62,19 @@ Given a question $q$ and a set of documents $D$, a model generates an answer com
 
 \subsection{Evidence and Attribution}
 
-We distinguish a source's \emph{location} from its \emph{support} for a claim. A location identifies where to look. Support depends on whether the content at that location justifies the claim, possibly in combination with other sources. For derived answers, the computation connecting the sources to the claim may itself require verification. A valid derivation establishes sufficiency. In Figure~\ref{fig:margin}, either page supplies the 2023 revenue, but only Note~7 supplies the corrected profit. Whether the model actually relied on the cited sources during generation is a separate empirical question \citep{wallat}.
+A location identifies where to look. Support depends on whether the cited content justifies a claim. Either page in our example gives the 2023 revenue, but only the note supplies the corrected profit. A valid derivation establishes sufficiency. Whether the model used those sources during generation is a separate question \citep{wallat}.
 
-Our survey covers methods that preserve, select, combine, or evaluate document evidence. We include work on individual components, such as table reasoning, when it clarifies an operation shared by multimodal systems. Appendix~\ref{app:selection} compares the scope of this review with earlier surveys.
+Appendix~\ref{app:selection} describes how we selected 90 works. Figures~\ref{fig:scroll} and~\ref{fig:using} give a broader chronology \citep{yang2026beyondocr}. They date each work by its first public version. For example, LayoutLM appeared in 2019 and was published in 2020 \citep{xu2019layoutlm}.
 
 \section{An Evidence-Centric Taxonomy}
 \label{sec:checks}
 
-Figure~\ref{fig:taxonomy} groups methods by the operation they perform. Representation encodes the document, acquisition selects evidence for a question, reasoning derives an answer, and verification assesses the answer and its justification. The categories apply to individual operations within a system. For example, TableRAG retrieves relevant text and tables during acquisition and combines SQL results with text during reasoning \citep{yu2025tablerag}. An iterative reader may return to acquisition when a partial answer reveals the need for another source.
+Figure~\ref{fig:taxonomy} groups methods by operation. Representation encodes the document, acquisition selects evidence, reasoning derives an answer, and verification checks its justification. A system can span several branches. TableRAG retrieves passages and tables, then combines SQL results with text \citep{yu2025tablerag}. A partial answer may prompt a further search for evidence in a different section.
 
 \subsection{Evidence Representation}
 \label{sec:representation}
 
-In Figure~\ref{fig:margin}, the row label identifies 96 as operating profit and the column heading assigns it to 2023. Note~7 repeats both labels in a single line of text. The year and the measure together identify the cell that the note corrects. A reader can transcribe every digit correctly yet assign the correction to 2024 if it loses the alignment between cells and headers.
+In the financial report, a row label identifies 96 as operating profit. A column heading assigns it to 2023. Note~7 repeats both labels on one line. A reader must align these two layouts to identify the cell affected by the restatement of profit.
 
 \subsubsection{Text and Layout}
 
@@ -95,9 +95,9 @@ Acquisition determines which parts of a document reach the reader for a particul
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.86\textwidth]{retrieval.pdf}
-\caption{Three indexes for the same question. A passage match, a path through sections, and a set of linked entities provide different context for the reader. Reproduced from \citet[Figure~11]{yang2026beyondocr}.}
-\label{fig:index}
+\input{overview}
+\caption{A constructed example from the materials of \citet{yang2026beyondocr}. The table (A) alone implies an increase of three percentage points. Using the revised profit in Note~7 (B) gives an increase of two percentage points.}
+\label{fig:margin}
 \end{figure*}
 
 \input{methods}
@@ -117,11 +117,11 @@ When one source points to another, retrieval can depend on intermediate findings
 \subsection{Evidence Reasoning}
 \label{sec:reasoning}
 
-Which profit enters the calculation in Figure~\ref{fig:margin}? An extra passage changes the value of an operand from 96 to 104. It leaves the operation and the denominator unchanged. This distinction separates selecting inputs from executing a program.
+In Figure~\ref{fig:margin}, the note changes an operand from 96 to 104. It leaves the operation and denominator unchanged. This separates selecting inputs from executing the program that uses them.
 
 \subsubsection{Table Content Selection}
 
-Visual table recognition and table-aware language modeling provide access to rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Given a question, models can decompose the table into smaller units \citep{ye2023large}. TAP4LLM samples and packs rows, CABINET estimates content relevance, and TabSQLify formulates SQL queries to simplify the table \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. In each case, the selection must preserve the headers and qualifiers needed to interpret the values in each selected cell.
+Visual table models expose rows and columns \citep{zhao2024tabpedia,su2024tablegpt2}. Readers can decompose the table \citep{ye2023large}, sample rows with TAP4LLM, rank content with CABINET, or simplify it with SQL in TabSQLify \citep{liu2024tap4llm,patnaik2024cabinet,nahid2024tabsqlify}. Each selection must preserve the row and column headers that identify the chosen values.
 
 \subsubsection{Combining Tables and Prose}
 
@@ -134,7 +134,7 @@ DePlot translates plots into tables \citep{liu2023deplot}, enabling language mod
 \subsection{Evidence Verification}
 \label{sec:rules}
 
-Verification compares a prediction with a reference answer, the source document, or an executable derivation. The four criteria require different kinds of information from a system (Table~\ref{tab:rules}).
+What can an evaluator check given an answer and its justification? Table~\ref{tab:rules} distinguishes the records required by eleven evaluation protocols.
 
 \begin{table*}[t]
 \centering
@@ -174,7 +174,7 @@ Location can be evaluated at the level of pages, regions, or individual tokens. 
 
 \subsubsection{Claim Support}
 
-Linking individual claims to their sources makes it possible to assess a response containing several facts. Recent work integrates attribution into reasoning \citep{liu2025look} or extracts alignments from attention heads \citep{multattr}. MiRAGE \citep{mirage} evaluates individual subclaims against their citations. Swapping $E_1$ and $E_2$ preserves the union $E$ even when the exchange invalidates both of the original claim-to-source links.
+Recent work integrates attribution into reasoning \citep{liu2025look} or extracts alignments from attention heads \citep{multattr}. MiRAGE \citep{mirage} evaluates individual subclaims against their citations. Swapping $E_1$ and $E_2$ preserves the union $E$ even when the exchange invalidates both of the original claim-to-source links.
 
 \subsubsection{Computation}
 

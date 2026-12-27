@@ -310,3 +310,19 @@ Compare direct reading, one retrieval pass, and iterative inspection under match
 \paragraph{Diagnosing a failed update.}
 After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was available, check for stale OCR. A program using 96 ignores the correction. Using 112 but returning two points suggests an execution error. If the answer changes correctly but the citation omits the note, the remaining error concerns attribution.
 
+\clearpage
+\begin{figure*}[p]
+\section{Document reasoning and retrieval}
+\label{app:timeline}
+\centering
+\resizebox{\textwidth}{!}{\input{using}\unskip}
+\caption{The companion to Figure~\ref{fig:scroll} follows work on using documents \citep[Figure~3]{yang2026beyondocr}. For example, ColPali ranks pages, OpenTab queries tables, and CiteVQA checks attributed answers. Each name links to the paper. For highlighted entries, the year links to a model release. A dagger indicates component or adapter weights.}
+\label{fig:using}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.94\textwidth]{retrieval.pdf}
+\caption{Three indexes for the same question, reproduced from \citet[Figure~11]{yang2026beyondocr}. A flat index returns matching passages. A tree retains their parent sections. A graph can connect mentions across sections, such as the two occurrences of operating profit in Figure~\ref{fig:margin}. Highlighting identifies retrieved objects.}
+\label{fig:index}
+\end{figure*}
