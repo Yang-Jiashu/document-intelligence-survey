@@ -27,7 +27,7 @@ assert [r['submitted'] for r in rows] == sorted(r['submitted'] for r in rows)
 keys = set(re.findall(r"^@\w+\{([^,]+),", (HERE/'refs.bib').read_text(), re.M))
 assert all(r['bibkey'] in keys for r in rows)
 assert len({r['bibkey'] for r in rows}) == 28
-W,H = 1100,646
+W,H = 1100,474
 ink,muted,sepia = '#142735','#243540','#503310'
 colors=[('Representation','#935815','#FEF1CE'),('Acquisition','#116953','#DFF5E5'),
         ('Reasoning','#6A4299','#EAE2FE'),('Verification','#2E528F','#D6DCF3')]
@@ -35,7 +35,7 @@ bold,roman='Times-Bold','Times-Roman'
 
 def ribbon():
     with fitz.open(source) as d:
-        obj=next(x for x in d[2].get_xobjects() if tuple(x[3])==(0,0,W,H))
+        obj=next(x for x in d[2].get_xobjects() if tuple(x[3])==(0,0,W,646))
         s=d.xref_stream(obj[0]).decode('latin1')
     start=s.index('.933333 .917647 .886275 rg')
     end=s.index('BT /F2 14 Tf',start)
@@ -115,43 +115,35 @@ def load_marks():
 def entry(x,y,r):
     op=int(r['operation'])
     color,bg=colors[op-1][1:]
-    # Place the mark beside the name and the operation beside the description.
-    key = r['mark']
-    mark = marks[key]
-    size = {'chase':19, 'microsoft':19, 'aws':24, 'dab':26,
-            'google':24, 'qwen':23, 'alibaba':24, 'ustc':22}.get(key,22)
-    width, height = mark.getSize()
-    scale = size / max(width, height)
-    width, height = width*scale, height*scale
-    c.drawImage(mark,x+8-width/2,y+7.5-height/2,width,height,mask='auto')
-    glyph(x+8,y-14.5,op,0.54)
-    x+=26
+    # Project logo, highlighted model name and a monochrome-readable role symbol.
+    mark=marks[r['mark']]
+    width,height=mark.getSize()
+    scale=23/max(width,height)
+    width,height=width*scale,height*scale
+    c.drawImage(mark,x+11-width/2,y+7.5-height/2,width,height,mask='auto')
+    x+=29
     name=r['name']
-    size=22.8
+    size=min(24.8, 132*24/stringWidth(name,bold,24))
     w=stringWidth(name,bold,size)
-    assert w<166,(name,w)
+    assert w<140,(name,w)
     c.setFillColor(HexColor(bg))
-    c.roundRect(x-3,y-3.4,w+6,21.2,2,fill=1,stroke=0)
+    c.roundRect(x-3,y-4.1,w+7,24,2.4,fill=1,stroke=0)
     text(x,y,name,size,bold)
-    sub=r['focus']
-    assert stringWidth(sub,roman,18.4)<167,sub
-    text(x,y-20,sub,18.4,roman,muted)
-    links.append((x-30,y-4,w+33,23,'https://arxiv.org/abs/'+r['arxiv']))
+    glyph(x+w+14.5,y+7.9,op,.77)
+    links.append((x-30,y-5,w+53,26,'https://arxiv.org/abs/'+r['arxiv']))
 
 def draw():
     c.saveState()
-    c.translate(0, 2.8)
-    c.scale(1, .965)
+    c.translate(0, 10)
+    c.scale(1, .70)
     c.addLiteral(ribbon())
     c.restoreState()
-    text(63,617,'Large language models and systems for document QA',27,bold)
-    text(1037,617,'2023–2026',23,bold,sepia,'right')
-    text(63,594,'Dates mark first paper submissions. Logos identify projects, families or organizations.',17.5,roman,muted)
-    text(925,594,'Read in order',17.5,roman,muted,'right')
-    for x,k in [(950,1),(984,-1),(1018,1)]:
-        stroke(x-10*k,599,x+10*k,599,muted,1.4)
-        for dy in (-4,4):
-            stroke(x+3*k,599+dy,x+10*k,599,muted,1.4)
+    text(64,444,'Document QA models and systems, 2023–2026',27,bold)
+    text(899,445,'Reading order',19.5,roman,muted,'right')
+    for x,k in [(929,1),(971,-1),(1013,1)]:
+        stroke(x-12*k,451,x+12*k,451,muted,1.8)
+        for dy in (-5,5):
+            stroke(x+4*k,451+dy,x+12*k,451,muted,1.8)
     # One pair per station, top entry first. Month ranges use arXiv v1 dates.
     for i in range(15):
         r,j=divmod(i,5)
@@ -159,46 +151,49 @@ def draw():
         center=157+j*195
         cy=[[472,478,471,463.5,466],[275,281.6,275.8,268.4,268.6],
             [80,84,79,74.9,78]][r][j]
-        cy=cy*.965+2.8
+        cy=cy*.70+10
         a,b=rows[2*i:2*i+2]
         t,u=map(lambda row:date.fromisoformat(row['submitted']),(a,b))
         assert t.year==u.year
         lab=calendar.month_abbr[t.month]
         if t.month!=u.month: lab+='–'+calendar.month_abbr[u.month]
         lab+=' '+str(u.year)
-        text(center,cy-6.0,lab,18.3,bold,sepia,'center')
+        text(center,cy-6.2,lab,19.5,bold,sepia,'center')
         if j<4:
             mid=center+97.5
             v=cy+([[4,-3,-5,1.0],[4,-2,-4,-1],[2,-1,-3,1]][r][j])
             k=-1 if r==1 else 1
             for dy in (-3.8,3.8):
                 stroke(mid-2.8*k,v+dy,mid+2*k,v,'#A88752',1.45)
-        offset=[98,108,109][r]
-        x=center-89
+        offset=[71,79,79][r]
+        x=center-91-6*(j==1)
         entry(x,cy+offset,a)
-        entry(x,cy+offset-49,b)
-        stroke(center,cy+16,center,cy+offset-76,'#B6A280',1.1)
+        entry(x,cy+offset-36,b)
+        stroke(center,cy+12,center,cy+offset-46,'#B6A280',1.1)
     for i,x in enumerate([77,350,595,837]):
         label,col,_=colors[i]
-        glyph(x,24,i+1,1.06)
-        text(x+17,18,'§3.'+str(i+1)+'  '+label,19.5,bold,col)
+        glyph(x,24,i+1,1.08)
+        text(x+17,18,'§3.'+str(i+1)+'  '+label,21.5,bold,col)
 
 def write_tex():
     lines=[r'% Generated by build_timeline.py. Restore clickable paper names in pdfLaTeX.',
            r'\begingroup%',r'\setlength{\unitlength}{1bp}%',
-           r'\begin{picture}(1100,646)',r'\put(0,0){\includegraphics[width=1100bp]{reading.pdf}}%',
+           r'\begin{picture}(1100,474)',r'\put(0,0){\includegraphics[width=1100bp]{reading.pdf}}%',
            r'\newcommand{\scrolltarget}[5]{\put(#1,#2){\href{#5}{\phantom{\rule{#3bp}{#4bp}}}}}%']
     # Offset the default one-point link margin at the ACL text width.
     for x,y,w,h,url in links:
         lines.append(r'\scrolltarget'+''.join('{%.3f}'%k for k in [x+2.42,y+2.42,w-4.84,h-4.84])+'{'+url+'}%')
     (HERE/'reading.tex').write_text('\n'.join(lines+[r'\end{picture}%',r'\endgroup','']))
-    def ref(r):
-        return r'%s & \href{https://arxiv.org/abs/%s}{%s} & \S3.%s & \citep{%s}'%(
-            r['name'],r['arxiv'],r['submitted'][2:],r['operation'],r['bibkey'])
-    lines=['% Generated from timeline.csv. Read down the left half, then down the right.']
-    for i,(a,b) in enumerate(zip(rows[:15],rows[15:])):
-        if i in (5,10):lines.append(r'\addlinespace[3pt]')
-        lines.append(ref(a)+' & '+ref(b)+r'\\')
+    lines=['% Generated from timeline.csv, ordered by first arXiv submission.']
+    display={'Gemini 3.1 Pro':'Gemini-3.1-Pro-Preview', 'DocOwl':'mPLUG-DocOwl',
+             'LAT':'Look As You Think'}
+    for i,r in enumerate(rows):
+        if i and rows[i-1]['submitted'][:4] != r['submitted'][:4]:
+            lines.append(r'\midrule')
+        role=colors[int(r['operation'])-1][0]
+        color=['clay','jade','iris','steel'][int(r['operation'])-1]
+        lines.append(r'\href{https://arxiv.org/abs/%s}{%s} & %s & \textcolor{%s}{%s} & %s & \citep{%s}\\'%(
+            r['arxiv'],r['submitted'],display.get(r['name'],r['name']),color,role,r['focus'],r['bibkey']))
     lines.append(r'\bottomrule')
     (HERE/'using.tex').write_text('\n'.join(lines)+'\n')
 

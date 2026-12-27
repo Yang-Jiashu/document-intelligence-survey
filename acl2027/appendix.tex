@@ -55,26 +55,26 @@ OpenTab and TableRAG use SQL \citep{kong2024opentab,yu2025tablerag}. TinyChart, 
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.08}
 \newcommand{\pctbar}[1]{\makebox[1.46cm][l]{\textcolor{ink!80}{\rule{#1mm}{4.2pt}}}}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{\hspace{4pt}}lr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{\hspace{4pt}}lr@{}}
 \toprule
-Study & Setting & Reversals & Rate & & Answer gap $\geq 5$\\
+Study & Setting & Questions & Reversals & Rate & & Answer gap $\geq 5$\\
 \midrule
-CiteVQA & Single document & 46/190 & 24.2\% & \pctbar{9.68} & 21/136 (15.4\%)\\
-\citep[Table~2]{citevqa} & Multiple, one gold & 32/190 & 16.8\% & \pctbar{6.72} & 17/148 (11.5\%)\\
- & Multiple, several gold & 35/189 & 18.5\% & \pctbar{7.40} & 20/142 (14.1\%)\\
- & \textbf{Overall} & \textbf{40/188} & \textbf{21.3\%} & \pctbar{8.52} & 14/137 (10.2\%)\\
+CiteVQA & Single document & 987 & 46/190 & 24.2\% & \pctbar{9.68} & 21/136 (15.4\%)\\
+\citep[Table~2]{citevqa} & Multiple, one gold & 487 & 32/190 & 16.8\% & \pctbar{6.72} & 17/148 (11.5\%)\\
+ & Multiple, several gold & 423 & 35/189 & 18.5\% & \pctbar{7.40} & 20/142 (14.1\%)\\
+ & \textbf{Overall} & 1,897 & \textbf{40/188} & \textbf{21.3\%} & \pctbar{8.52} & 14/137 (10.2\%)\\
 \midrule
-DocAttriBench & DocVQA & 55/167 & 32.9\% & \pctbar{13.16} & 42/126 (33.3\%)\\
-\citep[Table~5]{dab} & VisualMRC & 31/169 & 18.3\% & \pctbar{7.32} & 12/109 (11.0\%)\\
- & VISA & 33/148 & 22.3\% & \pctbar{8.92} & 22/122 (18.0\%)\\
- & SlideVQA & 61/170 & 35.9\% & \pctbar{14.36} & 29/108 (26.9\%)\\
- & VisualWebB & 36/162 & 22.2\% & \pctbar{8.88} & 22/116 (19.0\%)\\
- & LongDocURL & 29/167 & 17.4\% & \pctbar{6.96} & 11/119 (9.2\%)\\
- & MMLongBench-Doc & 51/164 & 31.1\% & \pctbar{12.44} & 33/124 (26.6\%)\\
- & \textbf{All seven subsets} & \textbf{296/1,147} & \textbf{25.8\%} & \pctbar{10.32} & 171/824 (20.8\%)\\
+DocAttriBench & DocVQA & 467 & 55/167 & 32.9\% & \pctbar{13.16} & 42/126 (33.3\%)\\
+\citep[Table~5]{dab} & VisualMRC & 4,857 & 31/169 & 18.3\% & \pctbar{7.32} & 12/109 (11.0\%)\\
+ & VISA & 2,779 & 33/148 & 22.3\% & \pctbar{8.92} & 22/122 (18.0\%)\\
+ & SlideVQA & 1,235 & 61/170 & 35.9\% & \pctbar{14.36} & 29/108 (26.9\%)\\
+ & VisualWebB & 233 & 36/162 & 22.2\% & \pctbar{8.88} & 22/116 (19.0\%)\\
+ & LongDocURL & 688 & 29/167 & 17.4\% & \pctbar{6.96} & 11/119 (9.2\%)\\
+ & MMLongBench-Doc & 276 & 51/164 & 31.1\% & \pctbar{12.44} & 33/124 (26.6\%)\\
+ & \textbf{All seven subsets} & 10,535 & \textbf{296/1,147} & \textbf{25.8\%} & \pctbar{10.32} & 171/824 (20.8\%)\\
 \bottomrule
 \end{tabular*}
-\caption{Recomputed reversals between mean answer and joint scores. Each row excludes ties on either score. The last column also requires an answer gap of five points or more. CiteVQA Overall uses the reported aggregate columns. DAB totals count each model pair once for every subset where both comparisons are untied.}
+\caption{Published split sizes \citep[Table~1]{citevqa,dab} and recomputed reversals. Denominators count model pairs with no tie on either score within each setting. A pair can recur across subsets. The final column also requires an absolute difference of at least five answer points between models.}
 \label{tab:reversal}
 \end{table*}
 
@@ -90,12 +90,12 @@ DocLens can cite a page in a candidate rationale. The final answer need not incl
 \subsection{Reproducing pair counts}
 
 \paragraph{Inputs.}
-We use Tables~2 and~12 of CiteVQA v2 and Table~5 of DAB as printed to one decimal place. We never compare scores across papers. CiteVQA Overall is a separate published result. For DAB we exclude the Avg column. Table~5 groups VISA-7B with the three MAPPET variants, although Section~4.2 also lists it among zero-shot models. We follow the table headings and report the alternative with VISA-7B added separately.
+We use the printed scores in CiteVQA v2 (Tables~2 and~12) and DAB (Table~5, excluding Avg). DAB lists VISA-7B as zero-shot in Section~4.2 but groups it with MAPPET in Table~5. We follow the table and also report the alternative with VISA-7B included in the zero-shot pool.
 
 \paragraph{Denominators.}
 Each CiteVQA row compares the same 20 models ($190$ pairs). Table~\ref{tab:loc} excludes ties on any of four measures. Excluding ties only on the two measures compared gives 26/190 for page versus box recall, 2/188 for box recall versus precision and 1/189 for box recall versus F1 on Overall. The 188 pairs in Table~\ref{tab:reversal} exclude ties on mean answer score or on SAA instead.
 
-In DAB, 19 models yield 171 pairs per subset before ties. A pair can contribute once per subset. Table~\ref{tab:reversal} drops ties on either answer or joint score. Requiring a five-point answer gap retains 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. The five-point margin tests sensitivity to the size of the reported score difference. It has no special statistical interpretation.
+DAB has 171 pairs per subset before ties. A five-point answer gap leaves 171 reversals among 824 comparisons, including 97 of 492 within the zero-shot pool. This margin tests sensitivity to close scores and has no special statistical interpretation.
 
 
 \begin{table}[t]
@@ -122,7 +122,7 @@ Mean & & & \textbf{8.47} & \textbf{0.11}\\
 \end{table}
 
 \paragraph{Which subsets drive the result?}
-SlideVQA and MMLongBench-Doc both have reversal rates above 30\%. With a five-point margin, each still exceeds 26\%. Yet together they illustrate opposite outcomes at the top of the ranking. The answer winner gives up 22.0 joint points on the first subset and none on the second. Every eligible pair receives the same weight, regardless of its position in the ranking.
+SlideVQA and MMLongBench-Doc show reversal rates above 30\% and still exceed 26\% with a five-point gap. Each pair counts equally, even when neither model is close to the top of the leaderboard.
 
 \paragraph{Choosing a winner.}
 Table~\ref{tab:subsets} shows the loss for each subset. The leaders are unique in the two main pools. The full pool loses $59.3/7$ points on average. In the zero-shot pool, the only nonzero term comes from VisualWebB. InternVL3.5-38B leads on answers (65.2) but trails Qwen3-VL-32B on joint correctness by 0.8 points (20.2 versus 21.0).
@@ -394,15 +394,15 @@ After changing 104 to 112, supply Note~7 if retrieval missed it. If the note was
 \label{app:timeline}
 \centering
 \footnotesize
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{\hskip 10pt}llll@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
 \toprule
-\textbf{System} & \textbf{arXiv v1} & \textbf{Role} & \textbf{Study} & \textbf{System} & \textbf{arXiv v1} & \textbf{Role} & \textbf{Study}\\
+\textbf{arXiv v1} & \textbf{System} & \textbf{Operation} & \textbf{Illustrated use} & \textbf{Study}\\
 \midrule
 \input{using}
 \end{tabular*}
-\caption{Sources for Figure~\ref{fig:scroll}. Dates (YY-MM-DD, UTC) link to the first submission record of each paper. The four evaluation entries use the dates of CiteVQA (GPT-5.4 and Gemini-3.1-Pro-Preview) and DAB (VISA-7B and MAPPET-8B). These dates can differ from model releases and publication years. DocOwl denotes mPLUG-DocOwl. Qwen3-VL refers to the family. Table~1 specifies the 32B checkpoint used for the comparison.}
+\caption{Examples behind the timeline in Figure~\ref{fig:scroll}. Dates are first arXiv submissions (UTC). We date GPT-5.4 and Gemini-3.1-Pro-Preview by CiteVQA, and VISA-7B and MAPPET-8B by DAB. Publication years and model releases can differ. Logos identify projects, model families or research organizations.}
 \label{tab:timeline}
 \end{table*}
 
@@ -452,10 +452,13 @@ Missing fact & Check that the citations jointly include the correction and both 
 \end{table}
 
 \paragraph{Where the numbers come from.}
-Tables~1, 2, 7 and 15 summarize our reading of the papers. Sections~4.1--4.3 quote published comparisons. We recompute rankings, losses and bounds in Tables~3, 5, 6 and 8--14 from printed scores, retaining the original scores for individual models. Figures~3 and 4 and Table~4 use constructed examples. We did not digitize plots or generate predictions.
+Tables~1, 2, 7 and 15 summarize the papers. Sections~4.1--4.3 quote published results. Tables~3, 5, 6 and 8--14 use printed scores to compute rankings, gaps and bounds. Figures~3 and 4 and Table~4 illustrate the checks with constructed cases.
 
-\paragraph{What a check can miss.}
-A system can quote the right inputs yet compute a relative change instead of a point difference. Conversely, an evaluator can reject a valid alternative source that falls outside the annotated boxes. A reviewer needs the question, response and source to resolve either case.
+\paragraph{Scoring and inputs.}
+DAB matches numbers exactly and requires text similarity above $0.5$ for spans \citep[Sec.~4.1]{dab}. CiteVQA uses a judge for answers and relevance. Gemini reads PDFs directly. Other models receive page images at resolutions that depend on the input budget \citep[Appendix~C.1]{citevqa}.
+
+\paragraph{Question counts and score weights.}
+Split sizes need not equal per-model denominators. Weighting Seed2.0-Pro's three SAA scores by 987, 487 and 423 gives 43.68, compared with 44.1 Overall. Weighting each metric this way and rounding to one decimal preserves both winners and reversal counts (26/188 for page versus box recall and 40/188 for answer score versus SAA).
 
 \newpage
 \subsection{Sensitivity of the reported patterns}

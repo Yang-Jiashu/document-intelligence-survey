@@ -365,8 +365,42 @@ def stability_checks(localization, responses, full):
     print("Seven joint-score sums", totals, "gap", round((totals[1]-totals[0])/7,2))
 
 
+def scenario_check(scores, loc):
+    """Treat published question counts as illustrative weights, not model denominators."""
+    scenarios = {'Single': 987, 'Multi-1': 487, 'Multi-N': 423}
+    n = sum(scenarios.values())
+    assert n == 1897
+    models = scores[CV, 'Overall']
+    def weighted(table, m, k):
+        return sum(table[s][m][k] * w for s, w in scenarios.items()) / n
+    def aggregate_at_printed_precision(table, columns):
+        return {m: tuple(round(weighted(table, m, k), 1) for k in range(columns))
+                for m in models}
+    by_scenario = {s: scores[CV, s] for s in scenarios}
+    scenario_scores = aggregate_at_printed_precision(by_scenario, 2)
+    scenario_loc = aggregate_at_printed_precision(loc, 4)
+    seed = weighted(by_scenario, 'Seed2.0-Pro', 1)
+    print('Seed2.0-Pro: question-weighted SAA', round(seed, 2),
+          'published', models['Seed2.0-Pro'][1])
+    assert round(seed, 2) == D('43.68') and models['Seed2.0-Pro'][1] == D('44.1')
+    for label, score, boxes in [('Published', models, loc['Overall']),
+                                ('Question-weighted', scenario_scores, scenario_loc)]:
+        rc = counts(compare(boxes, 0, 1, common=(2, 3)))
+        joint = counts(compare(score))
+        leaders = [sorted(m for m in models if score[m][i] ==
+                          max(row[i] for row in score.values())) for i in (0, 1)]
+        print(label, 'page vs box', rc, 'answer vs joint', joint, 'leaders', leaders)
+        assert rc == (26, 188) and joint == (40, 188)
+        assert leaders == [['GPT-5.4'], ['Gemini-3.1-Pro-Preview']]
+    test_qa = {'DocVQA': 467, 'VisualMRC': 4857, 'VISA': 2779, 'SlideVQA': 1235,
+               'VisualWebB': 233, 'LongDocURL': 688, 'MMLongB-Doc': 276}
+    assert set(test_qa) == {s for tag, s in scores if tag == DAB}
+    assert sum(test_qa.values()) == 10535
+
+
 def main():
     scores, loc = read_data()
+    scenario_check(scores, loc)
     print('CiteVQA | page recall vs box recall | box recall vs box F1 | common pairs')
     expected = {'Single': (26,189,2,189), 'Multi-1': (24,189,2,190),
                 'Multi-N': (18,190,1,187), 'Overall': (26,190,1,189)}

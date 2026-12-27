@@ -20,8 +20,8 @@
    \toprule
    \textbf{Answer} & \textbf{Table alone} & \textbf{Table and Note 7}\\
    \midrule
-   $+2$ pp (correct) & Missing revision & Verifiable answer\\
-   $+3$ pp (wrong) & Both checks fail & Sufficient inputs\\
+   $+2$ pp (right) & Missing input & Supported claim\\
+   $+3$ pp (wrong) & Missing input & Refuted claim\\
    \bottomrule
   \end{tabular*}\endgroup}
 \title{Beyond Correct Answers: An Evidence-Centric Survey\\of Multimodal Document Question Answering}
@@ -29,41 +29,41 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When a document question answering system gives the right answer, can a reader verify it, and does checking the evidence change which system we would choose? We survey 90 works on representing, acquiring, reasoning over, and verifying evidence, compare the records exposed in 21 system settings with eleven evaluation protocols, and reanalyze published scores from CiteVQA and DocAttriBench. Among the same 19 DocAttriBench models, switching from answer to joint scoring reverses 35.9\% of untied pairs on the SlideVQA subset and 31.1\% on the MMLongBench-Doc subset, yet choosing the answer leader costs 22 joint points on the former and none on the latter. These results depend on the candidates and scoring rules, so we recommend reporting each winner, the gap in joint scores, and the answer pass rate at the threshold used for joint evaluation.
+Can readers verify an answer from the document regions it cites, and would scoring those citations change which system they choose? We survey 90 works through four operations on evidence and reanalyze published scores from CiteVQA and DocAttriBench, where a joint score counts the percentage of questions that pass both the answer and evidence checks. Among 19 DocAttriBench models, ranking by joint score instead of mean answer quality reverses 61/170 untied pairs (35.9\%) on SlideVQA and 51/164 (31.1\%) on MMLongBench-Doc, yet selecting the answer leader costs 22 joint points on the first subset and none on the second. We show why reversal rates alone cannot guide model choice and derive a lower bound on the share of questions that pass the answer check but fail the evidence check.
 \end{abstract}
 
 \section{Introduction}
 
-A financial report lists operating margins of 12\% in 2023 and 15\% in 2024. By how much did the margin increase? The table suggests three percentage points (pp). A note on the next page revises the 2023 profit from 96 to 104, leaving revenue at 800. The revised margin is $104/800=13\%$, so the increase is only two percentage points.
+How much did operating margin rise in the example report in Figure~\ref{fig:margin}? The table gives 12\% for 2023 and 15\% for 2024, suggesting three percentage points (pp). Note~7 revises 2023 profit from \$96 million to \$104 million. Revenue stays at \$800 million. The corrected 2023 margin is $104/800=13\%$, so the increase was two percentage points.
 
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{reading}\unskip}
-\caption{Thirty systems and models grouped by evidence operation. Dates mark first arXiv submissions of papers, including four entries dated by their evaluations (Table~\ref{tab:timeline}). Scroll adapted from \citet[Figure~2]{yang2026beyondocr}.}
+\caption{Thirty systems ordered by the first arXiv submission of each study. Symbols mark one operation per system. Table~\ref{tab:timeline} gives the dates and sources. Scroll adapted from \citet[Figure~2]{yang2026beyondocr}.}
 \label{fig:scroll}
 \end{figure*}
 
-Two document question answering (QA) systems report the correct increase. One cites the table alone. The other also cites the note. Only the second lets a reader reproduce the change (Figure~\ref{fig:margin}). \emph{Would we select the same system if readers had to verify the answer from its citations?}
+Two document question answering (QA) systems both answer $+2$~pp. One cites only the table. The other cites the table and Note~7. Only the second gives a reader enough information to verify the answer. \emph{Which evaluation rules reward the system for citing both the table and the correction?}
 
-The distinction arises throughout document QA. Models encode text and layout \citep{wang2024docllm}, read page images \citep{ye2024docowl2,bai2025qwen3vl}, retrieve pages \citep{m3docvqa2024,faysse2024colpali}, inspect regions \citep{zhu2025doclens}, and query tables \citep{yu2025tablerag}. A system can find the correction during any of these operations and still leave it out of the sources shown to the reader.
+A system may encode a note in its layout \citep{wang2024docllm}, read it from an image \citep{ye2024docowl2,bai2025qwen3vl}, retrieve its page \citep{m3docvqa2024,faysse2024colpali}, inspect a region \citep{zhu2025doclens} or query a table \citep{yu2025tablerag}. None of these operations guarantees that a reader will see the correction in the final citations.
 
-\subsection{Scope and Relation to Existing Surveys}
+\subsection{What Can a Reader Verify?}
 
-Existing surveys examine multimodal fusion \citep{ding}, retrieval granularity \citep{gao2025scalingbeyondcontext}, and long-document tasks \citep{tong}. \citet{xu} describe how four architecture families manage evidence across pages. They identify retrieval failures hidden by correct answers and tabulate benchmark coverage \citep[Appendix~E.1]{xu}. We hold the systems and questions fixed and ask which changes in ranking alter the choice of model for a given document collection.
+Surveys organize document QA by multimodal fusion \citep{ding}, retrieval granularity \citep{gao2025scalingbeyondcontext} and task \citep{tong}. \citet{xu} show how four architecture families manage evidence across pages and how correct answers can hide retrieval errors. We ask which intermediate records reach the reader and which links between claims and sources survive evaluation.
 
-Our unit of analysis is the record a reader can inspect. \citet{yang2026beyondocr} distinguish answer quality, location, support, and calculation. SMuDGE shows that matching answers to positions in OCR text can reorder a DocVQA leaderboard \citep{smudge,docvqa2020}. In our example the answer appears on neither page. What a reader needs is a link from each input of the calculation to the table cell or passage that supplies that value.
+\citet{yang2026beyondocr} distinguish answer quality, location, support and calculation. SMuDGE reorders DocVQA models by checking answers against positions in the text \citep{smudge,docvqa2020}. Our example requires a calculation whose result appears on neither page. We trace each input through four operations on evidence. Representation preserves its context, acquisition retrieves it, reasoning uses it, and verification checks whether the sources support the final claim.
 
-\subsection{Comparison and Contributions}
+\subsection{When Does the Choice Change?}
 
-We map four evidence operations to the records exposed in 21 settings and the checks applied by eleven protocols. We then distinguish changes in pairwise rankings from changes in the winning model. For CiteVQA \citep{citevqa} and DocAttriBench \citep{dab}, we measure the joint score forgone by choosing on answers alone. For DocAttriBench we also derive a lower bound on the share of questions that pass the answer check but fail the box check, assuming the same questions receive the same weights in both metrics.
+We compare 21 system settings with eleven protocols and reanalyze CiteVQA \citep{citevqa} and DocAttriBench (DAB) \citep{dab}. Within each setting we rank the same models on two columns of published scores. The documents and questions stay fixed. A \emph{reversal} occurs when two models rank in opposite orders by mean answer score and joint pass rate. We exclude pairs tied on either published score within a subset.
 
-Adding MAPPET-8B to the 15 zero-shot models in DocAttriBench changes the reversal rate from 21.9\% to 22.6\%. Yet the average loss from choosing the answer leader rises from 0.11 to 7.90 joint points across seven subsets (Table~\ref{tab:loss}).
+Across seven DAB subsets, 151/688 eligible pairs reverse among 15 zero-shot models (21.9\%). Adding MAPPET-8B gives 179/793 (22.6\%). Averaging across subsets, the joint score gap between the two winners is 0.11 versus 7.90 points on a scale ranging from 0 to 100 (Table~\ref{tab:loss}).
 
-\section{Background}
+\section{What Counts as Evidence?}
 \label{sec:background}
-\subsection{Multimodal Document QA}
+\subsection{Sources, Citations and Claims}
 
-An answer can contain several claims $c_i$. A citation points to a source, such as a passage, page, or region \citep{qasper,slidevqa2023,citevqa}. Attribution links $c_i$ to its cited sources $E_i$. Storing only their union $E=\bigcup_i E_i$ can erase which source supports which claim.
+A \emph{source} is a document unit such as a passage, page or region \citep{qasper,slidevqa2023,citevqa}. A \emph{citation} identifies its location. The evidence is the content a reader can recover there. For each factual claim $c_i$ in a response, let $E_i$ denote the sources the system cites for that claim. This link is its \emph{attribution}. Several claims can share a source. Keeping only the union $E=\bigcup_i E_i$ can erase which claim each source supports.
 
 \begin{figure*}[t]
 \centering
@@ -72,25 +72,31 @@ An answer can contain several claims $c_i$. A citation points to a source, such 
 \label{fig:taxonomy}
 \end{figure*}
 
-\subsection{Evidence and Attribution}
+\subsection{Verification and Joint Scoring}
 
-Location tells us where to look. Support asks whether the cited content justifies a particular claim. A set of sources is sufficient for a question if a reader can derive the reference answer from it. The model may still give a different answer.
+Verification asks whether the cited content supports the stated claim. A set of sources is sufficient for a question if a reader can derive the reference answer from it. These tests can disagree even with a correct location, as in Figure~\ref{fig:margin}.
 
 \smallskip
 \noindent\AnswerCases\par
 \smallskip
 
-In Figure~\ref{fig:margin}, the table and Note~7 suffice to derive $+2$~pp even when a system reports $+3$~pp. The sources cannot justify that incorrect claim. Proving that the model actually relied on these sources requires a separate test \citep{wallat}.
+The table alone omits the revision. With Note~7, a reader can derive $+2$~pp and reject $+3$~pp. Complete evidence can therefore expose a wrong answer. It cannot establish how the model arrived at that answer \citep{wallat}.
+
+Let $U$ and $V$ be the events that a response passes the answer and evidence checks, respectively. We express both the answer pass rate $B$ and the joint score $J$ as percentages of all questions
+\[
+  B=100\Pr(U),\qquad J=100\Pr(U\cap V).
+\]
+With common questions and weights, $B-J$ measures the share passing only the answer check. Mean answer quality can give partial credit and need not equal $B$. Section~\ref{sec:joint} gives the rules for $V$. A box match can locate a table without checking that its contents justify the answer.
 
 \section{An Evidence-Centric Taxonomy}
 \label{sec:checks}
 
-We classify operations, allowing one system to appear in several branches (Figure~\ref{fig:taxonomy}). Representation encodes the document, acquisition selects sources, reasoning derives claims, and verification checks them. TableRAG retrieves passages and tables, then combines SQL results with text \citep{yu2025tablerag}. Figure~\ref{fig:scroll} highlights one role per entry. Appendix~\ref{app:selection} describes selection and coding.
+The four branches in Figure~\ref{fig:taxonomy} classify operations. A system can appear in several. TableRAG, for example, retrieves tables and passages, then reasons over SQL results and text \citep{yu2025tablerag}. Figure~\ref{fig:scroll} highlights one operation per system. Appendix~\ref{app:selection} describes the coding rules.
 
 \subsection{Evidence Representation}
 \label{sec:representation}
 
-Row and column labels identify 96 as operating profit for 2023. Note~7 puts both labels on one line. The reader must align these layouts to identify exactly which cell the correction overrides.
+Text with layout, page images and structured parses can all represent a table. To interpret 96 we need its row label, year and unit. A merged header can govern several cells, and a note on another page can revise just one of these values.
 
 \subsubsection{Text and Layout}
 
@@ -112,7 +118,7 @@ Acquisition determines which parts of a document reach the reader for a particul
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{\input{overview}\unskip}
-\caption{A constructed report adapted from \citet{yang2026beyondocr}. Note~7 revises the profit used to compute the 2023 margin. Both responses give the correct increase of two percentage points (pp), but only one cites the correction.}
+\caption{Constructed report adapted from \citet{yang2026beyondocr}. The two candidate answers give changes in operating margin. Note~7 revises the 2023 margin from 12\% to 13\%, so the rise to 15\% is two percentage points.}
 \label{fig:margin}
 \end{figure*}
 
@@ -186,7 +192,7 @@ DocVQA evaluates answer strings with exact matches and normalized edit similarit
 
 \subsubsection{Evidence Location}
 
-Location can be evaluated at the level of pages, regions, or individual tokens. ViDoRe assesses page rankings \citep{faysse2024colpali}, while SMuDGE matches answers to positions in OCR text \citep{smudge}. When a computed answer does not occur verbatim in the document, the relevant regions instead contain its operands. DocAttriBench (DAB) and CiteVQA evaluate attributed answers with region annotations for the supporting evidence \citep{dab,citevqa}.
+ViDoRe assesses page rankings \citep{faysse2024colpali}. SMuDGE checks positions in text recognized by OCR \citep{smudge}. For nested annotations in VisualMRC, DAB retains the outermost box \citep[Sec.~3.4]{dab}. A match can identify the table while leaving the choice of the relevant cell unresolved.
 
 \subsubsection{Claim Support}
 
@@ -276,8 +282,9 @@ T$^2$-RAGBench evaluates questions over text and tables \citep{t2ragbench2025}. 
 \end{table*}
 
 \subsection{Joint Evaluation of Answers and Sources}
+\label{sec:joint}
 
-DAB retains questions linked to a single page and filters ambiguous attributions \citep[Sec.~3.4]{dab}. Each answer must exceed $0.5$ on both span accuracy and box F1. CiteVQA's Strict Attributed Accuracy (SAA) requires an answer score of at least four out of five and either relevance of at least four or recall of at least $0.6$ over crucial regions \citep{citevqa}.
+DAB uses single-page sources. More than half the reference spans must match. DAB matches boxes in descending order of intersection over union (IoU), requiring IoU $>0.5$ per match and box F1 $>0.5$ per answer \citep[Sec.~4.1]{dab}. CiteVQA's Strict Attributed Accuracy (SAA) requires an answer rating of at least four out of five and either relevance of at least four or recall of at least $0.6$ over crucial regions annotated for that question \citep{citevqa}.
 
 \begin{table}[t]
 \centering
@@ -302,13 +309,13 @@ Take five disjoint gold regions, all crucial. Let $h$ count exact hits and $e$ d
 \section{Evaluation and Model Selection}
 \label{sec:selection}
 
-We recompute rankings using published means. A reversal concerns two models in the same setting. It gives no count of questions that either model answered correctly with sufficient evidence.
+Let $\Delta_1$ and $\Delta_2$ be the differences between two models' scores on two metrics, keeping model order fixed. The reversal rate is the fraction of eligible pairs with $\Delta_1\Delta_2<0$ in a setting.
 
 \subsection{Granularity of Localization}
 
-CiteVQA reports four localization scores for 20 models \citep[Table~12]{citevqa}. Page recall counts distinct pages with crucial evidence. Box recall counts crucial regions at an intersection over union of at least $0.5$. Precision also credits auxiliary evidence. The authors average box F1 over questions. We rank the published Overall scores separately, since adding counts across settings would count some pairs more than once.
+CiteVQA reports four localization measures for 20 models \citep[Table~12]{citevqa}. Page recall counts distinct pages with crucial evidence. Box recall counts crucial regions with IoU $\geq0.5$. Precision also credits auxiliary evidence. The authors average box F1 over questions. We use the published Overall scores (Appendix~\ref{app:counts}).
 
-A pair reverses if the model score differences satisfy $\Delta X\Delta Y<0$. Of 190 unordered pairs, 188 have no tie on any of the four Overall scores. Page and box recall disagree on 26 of these (13.8\%). Requiring both gaps to reach five points leaves 2 reversals in 118 pairs (Appendix~\ref{app:audit}).
+Of 190 unordered pairs, 188 have no tie on any of the four Overall measures. Page and box recall disagree on 26 of these (13.8\%). Requiring both gaps to reach five points leaves 2 reversals among the remaining 118 eligible pairs (Appendix~\ref{app:audit}).
 
 For example, Gemini-3-Flash-Preview leads Gemini-3.1-Pro-Preview on page recall (91.8 vs.\ 87.9). Pro leads on box recall (66.0 vs.\ 45.4), answer score (86.1 vs.\ 84.5), and SAA (76.0 vs.\ 65.4).
 
@@ -386,7 +393,7 @@ The DAB subsets cannot establish how model choice changes when evidence spans do
 Both benchmarks threshold the answer and check the evidence. Thresholding alone can reverse a ranking. Scores $(5,5,3)$ average more than $(4,4,4)$ but pass less often at a threshold of four. Incomplete citations can also cost credit. Aggregate scores cannot separate these effects from evaluator error.
 
 \paragraph{A lower bound on evidence failures.}
-For a single DAB model, let $A$ be mean span accuracy, $B$ the percentage passing the answer threshold, and $J$ the percentage passing both checks. All three use a 0--100 scale. Assume they average the same questions with the same weights. Answers below or at the threshold score at most 50, so $A\leq 50+B/2$. The percentage passing the answer check but failing the box check therefore satisfies
+Let $A$ be DAB's mean span accuracy on a 0--100 scale. Assume common questions and weights. Answers failing the threshold score at most 50, so $A\leq 50+B/2$. Rearranging gives a lower bound on the share passing only the answer check
 \[
   B-J\ \geq\ \max(0,2A-100-J).
 \]
@@ -398,13 +405,13 @@ A box count misses the special role of Note~7. Following FEVER \citep{fever}, on
 
 \section{Conclusion}
 
-A reader can verify the two-point increase only if the citations include the correction. A benchmark can miss this distinction even when it scores boxes, because it may accept an incomplete set of inputs. Even frequent reversals may have little bearing on model selection. On DAB's MMLongBench-Doc subset, nearly a third of eligible pairs reverse, yet the same model wins under either rule.
+A reader needs Note~7 to verify the two-point increase. Even correct box matches can omit this input. The implications for model choice depend on which pairs reverse. DAB's MMLongBench-Doc subset has 51 reversals and a common winner. Its SlideVQA subset has 61 reversals and a 22-point gap in joint scores between winners.
 
-We recommend naming both winners and reporting the gap in joint scores for the candidate pool of interest. For each model, reporting the answer pass rate alongside the joint pass rate on the same questions would reveal how often an acceptable answer fails the evidence check.
+We recommend reporting both winners and their joint scores for a stated pool of models. For each model, subtracting its joint score from its answer pass rate would reveal the share of all questions where the answer passes and the evidence fails.
 
 \section*{Limitations}
 
-We coded published settings without an independent agreement estimate. DAB filters for single-page sources. Each comparison depends on its question mix, candidates and scoring rule. Models recur across pairs. Without item scores and document identifiers we cannot estimate paired uncertainty or locate errors by document. Treating model pairs as independent trials would overstate precision. The observed differences do not establish statistical significance. Whether a model used the evidence it cites remains an open question.
+We lack an independent coding agreement estimate. DAB retains single-page sources. Each comparison depends on its questions, models and scoring rule. Pairs share models. Without item scores and document identifiers we cannot estimate paired uncertainty or locate errors by document. These descriptive results establish neither significance nor causal reliance on the cited sources.
 
 \clearpage
 \bibliography{refs}
