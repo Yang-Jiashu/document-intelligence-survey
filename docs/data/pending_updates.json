@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-27",
+  "lastChecked": "2026-12-28",
   "items": [
     {
       "adapter": "OCRBenchV2Adapter",
@@ -8,10 +8,10 @@
         "ocrbench-v2-vqa"
       ],
       "sourceUrl": "https://99franklin.github.io/ocrbench_v2/",
-      "errorKind": "structure",
+      "errorKind": "http",
       "status": "needs-review",
-      "message": "ocrbench-v2-full: OCRBench table 0 not found",
-      "date": "2026-12-27"
+      "message": "http: fetch failed for https://99franklin.github.io/ocrbench_v2/: HTTP 404",
+      "date": "2026-12-28"
     }
   ]
 }
