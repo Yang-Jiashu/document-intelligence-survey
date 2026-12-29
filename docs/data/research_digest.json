@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-28T11:31:40Z",
+  "generatedAt": "2026-12-29T10:59:11Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -29,6 +29,90 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.42942",
+      "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.42942",
+      "published": "2026-12-26T17:19:56Z",
+      "updated": "2026-12-26T17:19:56Z",
+      "topics": [
+        "docqa"
+      ],
+      "sourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are used to get an answer. We study convention consistency in multi-document financial reasoning, developin",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.41708",
+      "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.41708",
+      "published": "2026-12-25T03:22:41Z",
+      "updated": "2026-12-25T03:22:41Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "6d527aaba8e59111802f4cdcc33902482ff3e74f737e2ee5d490be600c84260c",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one vali",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "6d527aaba8e59111802f4cdcc33902482ff3e74f737e2ee5d490be600c84260c",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.44530",
+      "title": "Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.44530",
+      "published": "2026-12-28T09:12:47Z",
+      "updated": "2026-12-28T09:12:47Z",
+      "topics": [
+        "eval"
+      ],
+      "sourceFingerprint": "98f1db67e1fcd70a1cbf517fa932f5ba1f456ef08770770681f485bfa521e8cc",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "The latent space of a VAE is crucial for diffusion model convergence. Existing methods seek to facilitate downstream diffusion training by enhancing latent semantics, but fail to incorporate rich semantic supervision while preserving reconstruction fidelity. In this paper, we find that supervision from a vision-language model (VLM) can not only provide a better balance between ",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "98f1db67e1fcd70a1cbf517fa932f5ba1f456ef08770770681f485bfa521e8cc",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.42790",
+      "title": "SAGE-I: Salience-Aware, Geometry-Free Compression of Multi-Vector Document Indexes",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.42790",
+      "published": "2026-12-26T13:19:21Z",
+      "updated": "2026-12-26T13:19:21Z",
+      "topics": [
+        "docrag"
+      ],
+      "sourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Late-interaction vision-language retrievers such as ColPali achieve strong visual document retrieval by representing each page with hundreds of patch-level vectors. This fine-grained representation, however, makes indexing and query-time scoring substantially more expensive, while existing compression methods often rely on backbone fine-tuning or attention-based proxies that ar",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2612.38426",
       "title": "FiT-QA: A Crop-Calendar Visual Question Answering Resource for Agricultural Document Understanding",
       "kind": "paper",
@@ -50,21 +134,64 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2608.26949",
-      "title": "A Table Is Worth 64 Tokens: Pixel-level Compression for Multi-Table Document Question Answering",
+      "id": "arxiv:2612.43463",
+      "title": "RightCall: Routing Agentic Vision by Track Record, Not Tool Descriptions",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2608.26949",
-      "published": "2026-08-27T10:50:13Z",
-      "updated": "2026-12-16T10:23:28Z",
+      "url": "https://arxiv.org/abs/2612.43463",
+      "published": "2026-12-27T11:32:05Z",
+      "updated": "2026-12-27T11:32:05Z",
       "topics": [
-        "docqa"
+        "eval"
       ],
-      "sourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
+      "sourceFingerprint": "76ad8abd86f2645f888a6449545bcae32189a4c6b34c7bff2cba0b2498c2a061",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Answering questions over real-world documents requires processing long inputs that interleave text with tables. Optical context compression, which represents context as images, promises to reduce token cost, but its effect on table understanding remains unclear. We study pixel-level table compression for question answering over documents with multiple tables, evaluating seven V",
+      "summary": "Vision is turning agentic: rather than answer in one pass, a multimodal model plans, calls specialist vision tools, and reasons over what they return. The premise is that more specialists make a more capable agent. We show that it can fail. Given the same 9B backbone and 59 tools, two recent frameworks, OctoTools and ToolScope, average below the backbone alone; and the backbone",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "e1688d9ee028344f0bb42a8ae3fd2850ac3ae8f34dff0f2053d32148b0b011f2",
+      "summarySourceFingerprint": "76ad8abd86f2645f888a6449545bcae32189a4c6b34c7bff2cba0b2498c2a061",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.41507",
+      "title": "When the Shape Is Right but the Dots Are Wrong: A Small Verifier and a Real Benchmark for Sindhi OCR Errors",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.41507",
+      "published": "2026-12-24T19:59:33Z",
+      "updated": "2026-12-24T19:59:33Z",
+      "topics": [
+        "ocr"
+      ],
+      "sourceFingerprint": "40d211eb5713ab4dfc3dd86ccdad6d3ed5bd86b9919d3e38426db994d20d3671",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Many Sindhi letters differ only by their dots: one basic shape can stand for four or more letters. OCR engines often read the shape correctly and the dots wrongly, and many such errors still produce valid words that a spell checker cannot flag. We present Sindhi-Jev, a 7.1M-parameter verifier that compares a scanned word crop with a rendering of its OCR text and scores both the",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "40d211eb5713ab4dfc3dd86ccdad6d3ed5bd86b9919d3e38426db994d20d3671",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
+      "id": "arxiv:2612.43150",
+      "title": "Caspian OCR Mini: High-Accuracy Document OCR on CPUs",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.43150",
+      "published": "2026-12-22T07:55:03Z",
+      "updated": "2026-12-22T07:55:03Z",
+      "topics": [
+        "layout",
+        "ocr"
+      ],
+      "sourceFingerprint": "980138eafcc2e9fd03c71dab168a6bc4507e7c6ca939f87b15e04cd3921c87c6",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "We introduce Caspian OCR Mini, a compact optical character recognition (OCR) system for CPUs and the first release in the Caspian family of open-weight models. The system returns a transcript in reading order together with a confidence score and a polygon for each word. A shared detector extracts text lines from the page. For each line, a router combines the visual evidence in ",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "980138eafcc2e9fd03c71dab168a6bc4507e7c6ca939f87b15e04cd3921c87c6",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -92,142 +219,10 @@
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2605.03903",
-      "title": "CC-OCR V2: Fine-Grained Attribution of LMM Failures in Real-World Visual Document Understanding",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2605.03903",
-      "published": "2026-05-05T15:56:12Z",
-      "updated": "2026-12-23T06:36:12Z",
-      "topics": [
-        "docqa",
-        "ocr"
-      ],
-      "sourceFingerprint": "7588544af792f4b95cdf93cc68de8d74a09934be7a990490a629ff687cd47efd",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Recent Large Multimodal Models (LMMs) have achieved remarkable progress on OCR-centric document understanding and processing tasks. Existing benchmarks primarily evaluate LMMs across diverse tasks to reflect practical document-processing workflows or analyze how document characteristics influence model performance. However, they provide limited insight into the reliability of L",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "7588544af792f4b95cdf93cc68de8d74a09934be7a990490a629ff687cd47efd",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.39360",
-      "title": "Inthanon OCR: Thai Document and Handwriting Recognition with a 0.85B-Parameter Model",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.39360",
-      "published": "2026-12-23T15:36:44Z",
-      "updated": "2026-12-23T15:36:44Z",
-      "topics": [
-        "eval",
-        "ocr"
-      ],
-      "sourceFingerprint": "b55aceaaf620effcf238717df9951720ecbc7c38edfe2837cdb43b311ca3b4d9",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "We describe Inthanon OCR, a vision-language model with 853M parameters that reads Thai documents, Thai handwriting and marked regions of a page. It is the open parser OvisOCR3, fine-tuned on public, synthetic and private school data and then trained with three small rounds of reinforcement learning. On ThaiOCRBench, with small images enlarged for all systems, it scores 69.02, a",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "b55aceaaf620effcf238717df9951720ecbc7c38edfe2837cdb43b311ca3b4d9",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.39435",
-      "title": "KU$^{2}$OCR: Efficient OCR for Japanese Historical Books",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.39435",
-      "published": "2026-12-22T12:40:30Z",
-      "updated": "2026-12-22T12:40:30Z",
-      "topics": [
-        "layout",
-        "ocr"
-      ],
-      "sourceFingerprint": "f757eb063e137564fcecc17eadbcb85b164d2130568421a06caaeaf78108da55",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Optical character recognition (OCR) can transcribe Kuzushiji, the cursive forms of Japanese writing found in historical books, into machine-readable text. Differences in annotation granularity hinder the joint use of publicly available Kuzushiji OCR datasets for training. This work presents KU$^{2}$OCR, a Kuzushiji OCR system trained using character- and line-level annotations ",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "f757eb063e137564fcecc17eadbcb85b164d2130568421a06caaeaf78108da55",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.33950",
-      "title": "BlackHoleMerge: Content-Adaptive Visual Token Compression from Within Document Parsing VLMs",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.33950",
-      "published": "2026-12-21T03:54:42Z",
-      "updated": "2026-12-21T03:54:42Z",
-      "topics": [
-        "eval",
-        "ocr"
-      ],
-      "sourceFingerprint": "a4a7d59f0f25a44195a04b63c408c1f8aeaba9081f54e74341c15dd12c99e47a",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "High-resolution document parsing VLMs typically encode thousands of visual tokens per page, yet the content of a document page is highly non-uniform: text, formulas, and tables carry most of the semantic information, while blank margins and background regions occupy large portions of the page. Existing compression strategies -- fixed downsampling, token pruning, and fixed-ratio",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "a4a7d59f0f25a44195a04b63c408c1f8aeaba9081f54e74341c15dd12c99e47a",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.31885",
-      "title": "DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Question Answering",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.31885",
-      "published": "2026-12-19T03:26:22Z",
-      "updated": "2026-12-19T03:26:22Z",
-      "topics": [
-        "docqa",
-        "ocr"
-      ],
-      "sourceFingerprint": "a3f4fc309bc19989a385269281aac0cb0952bd7afdcfa45d2ce8de47beb5a13b",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Visually rich document question answering requires fine-grained evidence from text, figures, tables, and cross-page structures in long documents, often requiring a model to compose page retrieval, region cropping, and OCR actions with explicit prerequisites. Because high-quality expert tool-use trajectories are costly and non-unique, cold-start reinforcement learning driven onl",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "a3f4fc309bc19989a385269281aac0cb0952bd7afdcfa45d2ce8de47beb5a13b",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.34107",
-      "title": "Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.34107",
-      "published": "2026-12-21T06:19:54Z",
-      "updated": "2026-12-21T06:19:54Z",
-      "topics": [
-        "eval",
-        "ocr"
-      ],
-      "sourceFingerprint": "856a3641d205c10516198af1005607a94fd0186f5ec459f09fde296c390ab150",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "Modern document parsing models perform well on clean images but remain vulnerable to real-world visual degradations, motivating input enhancement to improve robustness across parsers. Yet document-dependent enhancement effects and potentially erroneous tool choices call for adaptive policies that can reassess intermediate results and explore alternative paths. We propose Percei",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "856a3641d205c10516198af1005607a94fd0186f5ec459f09fde296c390ab150",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
     }
   ],
-  "pendingCount": 326,
-  "sourceLastAttempt": "2026-12-28T11:31:16Z",
+  "pendingCount": 327,
+  "sourceLastAttempt": "2026-12-29T10:58:46Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -243,7 +238,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-28",
+    "day": "2026-12-29",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
