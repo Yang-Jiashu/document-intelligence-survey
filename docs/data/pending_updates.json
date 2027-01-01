@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-31",
+  "lastChecked": "2027-01-01",
   "items": [
     {
       "adapter": "OCRBenchV2Adapter",
@@ -11,7 +11,7 @@
       "errorKind": "http",
       "status": "needs-review",
       "message": "http: fetch failed for https://99franklin.github.io/ocrbench_v2/: HTTP 404",
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     }
   ]
 }
