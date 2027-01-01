@@ -3,15 +3,6 @@
   "scope": "document-intelligence",
   "entries": {},
   "budgetLedger": {
-    "2026-11-26": {
-      "modelRequests": 0,
-      "summaryRequests": 0,
-      "embeddingRequests": 0,
-      "inputTokensReserved": 0,
-      "outputTokensReserved": 0,
-      "blocked": false,
-      "blockedReason": "unavailable"
-    },
     "2026-11-27": {
       "modelRequests": 0,
       "summaryRequests": 0,
@@ -310,6 +301,15 @@
       "blockedReason": "unavailable"
     },
     "2026-12-31": {
+      "modelRequests": 0,
+      "summaryRequests": 0,
+      "embeddingRequests": 0,
+      "inputTokensReserved": 0,
+      "outputTokensReserved": 0,
+      "blocked": false,
+      "blockedReason": "unavailable"
+    },
+    "2027-01-01": {
       "modelRequests": 0,
       "summaryRequests": 0,
       "embeddingRequests": 0,

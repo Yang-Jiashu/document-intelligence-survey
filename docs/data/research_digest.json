@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "document-intelligence",
-  "generatedAt": "2026-12-31T10:56:38Z",
+  "generatedAt": "2027-01-01T11:05:59Z",
   "mode": "source-excerpts",
   "status": "unconfigured",
   "items": [
@@ -29,21 +29,22 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.42942",
-      "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
+      "id": "arxiv:2612.51009",
+      "title": "SLIDE: Semantic Layout Information Decodability and Evolution in Vision-Language Models for Document Understanding",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.42942",
-      "published": "2026-12-26T17:19:56Z",
-      "updated": "2026-12-26T17:19:56Z",
+      "url": "https://arxiv.org/abs/2612.51009",
+      "published": "2026-12-31T17:56:47Z",
+      "updated": "2026-12-31T17:56:47Z",
       "topics": [
-        "docqa"
+        "docqa",
+        "layout"
       ],
-      "sourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
+      "sourceFingerprint": "3e4a15afae92c52d498146d3d8cef9a3dc733c4455b375cd3ddba638bc264197",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are used to get an answer. We study convention consistency in multi-document financial reasoning, developin",
+      "summary": "Despite the growing capabilities of Vision-Language Models (VLMs) in document understanding, how they internally represent document layout remains poorly understood. We investigate the layer-wise decodability of geometric and logical layout information across all core modules of three VLMs using dense, question-independent linear probing at the individual patch level on DocLayN",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
+      "summarySourceFingerprint": "3e4a15afae92c52d498146d3d8cef9a3dc733c4455b375cd3ddba638bc264197",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -93,21 +94,21 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.42790",
-      "title": "SAGE-I: Salience-Aware, Geometry-Free Compression of Multi-Vector Document Indexes",
+      "id": "arxiv:2612.42942",
+      "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.42790",
-      "published": "2026-12-26T13:19:21Z",
-      "updated": "2026-12-26T13:19:21Z",
+      "url": "https://arxiv.org/abs/2612.42942",
+      "published": "2026-12-26T17:19:56Z",
+      "updated": "2026-12-26T17:19:56Z",
       "topics": [
-        "docrag"
+        "docqa"
       ],
-      "sourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "sourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Late-interaction vision-language retrievers such as ColPali achieve strong visual document retrieval by representing each page with hundreds of patch-level vectors. This fine-grained representation, however, makes indexing and query-time scoring substantially more expensive, while existing compression methods often rely on backbone fine-tuning or attention-based proxies that ar",
+      "summary": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are used to get an answer. We study convention consistency in multi-document financial reasoning, developin",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "summarySourceFingerprint": "65994b7627ed2f4fb163b8011ebd792698467d5020435e34da030463719914a5",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
@@ -157,6 +158,27 @@
       "evidenceQuotes": []
     },
     {
+      "id": "arxiv:2612.42790",
+      "title": "SAGE-I: Salience-Aware, Geometry-Free Compression of Multi-Vector Document Indexes",
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2612.42790",
+      "published": "2026-12-26T13:19:21Z",
+      "updated": "2026-12-26T13:19:21Z",
+      "topics": [
+        "docrag"
+      ],
+      "sourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "sourceBasis": "arxiv-abstract",
+      "summary": "Late-interaction vision-language retrievers such as ColPali achieve strong visual document retrieval by representing each page with hundreds of patch-level vectors. This fine-grained representation, however, makes indexing and query-time scoring substantially more expensive, while existing compression methods often rely on backbone fine-tuning or attention-based proxies that ar",
+      "contributions": [],
+      "summaryKind": "source-excerpt",
+      "summarySourceFingerprint": "5f63ee593f918dacef54394da34946fea0d4f135f33599f3eaf772398194d84a",
+      "summaryGeneratedAt": null,
+      "stale": false,
+      "summaryStatus": "fallback",
+      "evidenceQuotes": []
+    },
+    {
       "id": "arxiv:2612.41708",
       "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
       "kind": "paper",
@@ -178,50 +200,31 @@
       "evidenceQuotes": []
     },
     {
-      "id": "arxiv:2612.44530",
-      "title": "Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision",
+      "id": "arxiv:2612.19987",
+      "title": "DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding",
       "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.44530",
-      "published": "2026-12-28T09:12:47Z",
-      "updated": "2026-12-28T09:12:47Z",
+      "url": "https://arxiv.org/abs/2612.19987",
+      "published": "2026-12-12T14:17:25Z",
+      "updated": "2026-12-23T07:35:59Z",
       "topics": [
-        "eval"
-      ],
-      "sourceFingerprint": "98f1db67e1fcd70a1cbf517fa932f5ba1f456ef08770770681f485bfa521e8cc",
-      "sourceBasis": "arxiv-abstract",
-      "summary": "The latent space of a VAE is crucial for diffusion model convergence. Existing methods seek to facilitate downstream diffusion training by enhancing latent semantics, but fail to incorporate rich semantic supervision while preserving reconstruction fidelity. In this paper, we find that supervision from a vision-language model (VLM) can not only provide a better balance between ",
-      "contributions": [],
-      "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "98f1db67e1fcd70a1cbf517fa932f5ba1f456ef08770770681f485bfa521e8cc",
-      "summaryGeneratedAt": null,
-      "stale": false,
-      "summaryStatus": "fallback",
-      "evidenceQuotes": []
-    },
-    {
-      "id": "arxiv:2612.41507",
-      "title": "When the Shape Is Right but the Dots Are Wrong: A Small Verifier and a Real Benchmark for Sindhi OCR Errors",
-      "kind": "paper",
-      "url": "https://arxiv.org/abs/2612.41507",
-      "published": "2026-12-24T19:59:33Z",
-      "updated": "2026-12-24T19:59:33Z",
-      "topics": [
+        "docqa",
+        "docrag",
         "ocr"
       ],
-      "sourceFingerprint": "40d211eb5713ab4dfc3dd86ccdad6d3ed5bd86b9919d3e38426db994d20d3671",
+      "sourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
       "sourceBasis": "arxiv-abstract",
-      "summary": "Many Sindhi letters differ only by their dots: one basic shape can stand for four or more letters. OCR engines often read the shape correctly and the dots wrongly, and many such errors still produce valid words that a spell checker cannot flag. We present Sindhi-Jev, a 7.1M-parameter verifier that compares a scanned word crop with a rendering of its OCR text and scores both the",
+      "summary": "OCR-free multi-page document question answering requires a model to both route evidence across pages and ground answers to fine-grained visual regions. Existing post-training methods for this setting often rely on question-answer supervision or teacher-distilled reasoning traces, which are costly to obtain and may transfer poorly beyond the training task. We propose DocRLVR, a ",
       "contributions": [],
       "summaryKind": "source-excerpt",
-      "summarySourceFingerprint": "40d211eb5713ab4dfc3dd86ccdad6d3ed5bd86b9919d3e38426db994d20d3671",
+      "summarySourceFingerprint": "9e2ab8a9eb9d8e3cf981a51e452940c558d294886f798191532e300288749a96",
       "summaryGeneratedAt": null,
       "stale": false,
       "summaryStatus": "fallback",
       "evidenceQuotes": []
     }
   ],
-  "pendingCount": 328,
-  "sourceLastAttempt": "2026-12-31T10:56:13Z",
+  "pendingCount": 330,
+  "sourceLastAttempt": "2027-01-01T11:05:35Z",
   "model": {
     "provider": "cloudflare-workers-ai",
     "summary": "@cf/zai-org/glm-4.7-flash",
@@ -237,7 +240,7 @@
     "embeddingRequests": 0,
     "inputTokensReserved": 0,
     "outputTokensReserved": 0,
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "timezone": "UTC",
     "maxRequests": 8,
     "maxSummaries": 8,
